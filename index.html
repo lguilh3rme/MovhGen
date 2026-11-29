@@ -940,6 +940,18 @@ body.rn .tb::after{content:'';position:absolute;left:0;right:0;bottom:-1px;heigh
 .hm-it .t{margin-left:auto;font-size:11px;color:var(--t3);white-space:nowrap}
 .hm-it.n3{color:#FF8A93}.hm-it.n2{color:#FFB37A}
 .hm-vz{color:var(--t3);font-size:12px;padding:6px 0}
+.hm-k .s{display:none}
+@media(max-width:700px){
+#page-home .pg-head{margin-bottom:8px!important;gap:8px}#page-home .pg-title{font-size:20px!important;line-height:1.15}#page-home .pg-sub{font-size:11.5px!important}#page-home .pg-sub::first-letter{text-transform:uppercase}
+.hm-kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;margin-bottom:8px!important}
+.hm-k{display:flex!important;align-items:baseline;gap:5px;padding:6px 8px!important;min-width:0}.hm-k b{font-size:17px!important;display:inline!important}
+.hm-k .l{display:none}.hm-k .s{display:block;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.hm-grid,.hm-col{gap:8px!important}.hm-c{padding:10px 12px!important}.hm-c h3{margin-bottom:4px}.hm-gh{margin:8px 0 0}
+.hm-it{gap:6px;padding:6px 0}.hm-it>span:nth-child(2){flex:1 1 0;min-width:0;line-height:1.25}
+.hm-it br{display:none}.hm-it small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10.5px}
+.hm-it .t{display:flex!important;gap:4px!important;flex:0 0 auto;margin-left:auto}
+.hm-it .btn{font-size:11px!important;padding:4px 8px!important;white-space:nowrap}.hm-it .bt,#page-home .pg-head .bt{display:none}
+}
 .hm-dia{font-size:11px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.08em;margin:8px 0 4px}
 .hm-chip{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;margin:0 4px 3px 0;background:color-mix(in srgb,var(--cc,#888) 22%,transparent);border:1px solid color-mix(in srgb,var(--cc,#888) 45%,transparent)}
 /* Notas */
@@ -1001,7 +1013,7 @@ body.rn .tb::after{content:'';position:absolute;left:0;right:0;bottom:-1px;heigh
 
 <!-- INÍCIO -->
 <div class="page active" id="page-home">
-  <div class="pg-head"><div><div class="pg-title" id="home-title">Início</div><div class="pg-sub" id="home-sub"></div></div><div><button class="btn bs" onclick="homeCarregar()">↻ Atualizar</button></div></div>
+  <div class="pg-head"><div><div class="pg-title" id="home-title">Início</div><div class="pg-sub" id="home-sub"></div></div><div><button class="btn bs" onclick="homeCarregar()" title="Atualizar">↻<span class="bt"> Atualizar</span></button></div></div>
   <div class="hm-kpis" id="home-kpis"></div>
   <div class="hm-grid" id="home-grid"></div>
 </div>
@@ -4317,7 +4329,7 @@ function personalPubRender(){
 }
 
 // ══ v59: Início (dashboard), barra superior, Notas, abas da Configuração, Aparência ══
-var MOVH_VER = 'v70.1 · 27/11';
+var MOVH_VER = 'v70.2 · 28/11';
 function verAplicar(){ const e = document.querySelector('.sb-ver'); if (e) e.textContent = MOVH_VER; }
 
 // ── Visual (Rubro-Negro translúcido | Clean | Clássico) e tema ──
@@ -4391,7 +4403,7 @@ async function homeAgendaCarregar(){
   homeAg = ag;
 }
 // Cache do último render da Início: aparece na hora e é trocado pelo dado novo quando chega.
-var homeVivo = false, HOME_CK = 'movh-home-cache-v2';
+var homeVivo = false, HOME_CK = 'movh-home-cache-v3';
 function homeCacheSalvar(){
   try { if (!mbProfessor) return; localStorage.setItem(HOME_CK, JSON.stringify({ pid: mbProfessor.id, ts: Date.now(), t: (document.getElementById('home-title') || {}).textContent || '', k: document.getElementById('home-kpis').innerHTML, g: document.getElementById('home-grid').innerHTML })); } catch(e){}
 }
@@ -4440,8 +4452,8 @@ function homeVencerHTML(at){
   const b=(cls,txt,aid,modo,tt)=>'<button type="button" class="btn '+cls+'" style="font-size:10.5px;padding:4px 10px" data-id="'+escAttr(aid)+'" data-m="'+modo+'" onclick="event.stopPropagation();homeAbrirFase(this.dataset.id,this.dataset.m)" title="'+escAttr(tt)+'">'+txt+'</button>';
   const linhas=L.map(x=>{
     const n=(x.a.nome||'Aluno').split(' ');const nm=n[0]+(n[1]?' '+n[1]:'');
-    const prim=x.tem?b('bp','🗂️ Editar próxima fase','' + x.a.id,'prox','Abre a próxima fase do treino no Quadro'):x.rasc?(b('bp','📝 Revisar rascunho','' + x.a.id,'rasc','Abre o rascunho pronto no Quadro já comparando com o treino ativo')):b('bp','✨ Próxima fase','' + x.a.id,'prox','Gera o rascunho da próxima fase (inativo) e abre no Quadro');
-    return '<div class="hm-it n3" style="cursor:default"><span>🏁</span><span><b>'+escAttr(nm)+'</b> · '+(x.f.d<=0?'treino venceu':'acaba em '+x.f.d+'d')+(x.rasc?'<br><small style="color:#1fb583">'+(x.rasc.ativar_em?'⏰ agendado para '+escAttr(String(x.rasc.ativar_em).split('-').reverse().join('/')):'rascunho pronto')+': '+escAttr(x.rasc.nome||'próxima fase')+'</small>':(x.nome?'<br><small style="color:var(--t3)">fase atual: '+escAttr(x.nome)+'</small>':''))+'</span><span class="t" style="display:flex;gap:6px;align-items:center">'+prim+'<span class="btn bs" style="font-size:10.5px;padding:4px 10px" data-id="'+escAttr(x.a.id)+'" onclick="event.stopPropagation();mbCobrar(this.dataset.id)" title="Cobrar renovação">💰 Cobrar</span><details class="pb-more" onclick="event.stopPropagation()"><summary class="btn bs" style="font-size:10.5px;padding:4px 9px" title="Mais">⋯</summary><div class="pb-pop">'+b('bs','✏️ Fase atual','' + x.a.id,'atual','Abre a fase atual no Quadro')+'</div></details></span></div>';
+    const prim=x.tem?b('bp','🗂️ Editar<span class="bt"> próxima fase</span>','' + x.a.id,'prox','Abre a próxima fase do treino no Quadro'):x.rasc?(b('bp','📝 Revisar<span class="bt"> rascunho</span>','' + x.a.id,'rasc','Abre o rascunho pronto no Quadro já comparando com o treino ativo')):b('bp','✨ Próxima fase','' + x.a.id,'prox','Gera o rascunho da próxima fase (inativo) e abre no Quadro');
+    return '<div class="hm-it n3" style="cursor:default"><span>🏁</span><span><b>'+escAttr(nm)+'</b> · '+(x.f.d<=0?'treino venceu':'acaba em '+x.f.d+'d')+(x.rasc?'<br><small style="color:#1fb583">'+(x.rasc.ativar_em?'⏰ agendado para '+escAttr(String(x.rasc.ativar_em).split('-').reverse().join('/')):'rascunho pronto')+': '+escAttr(x.rasc.nome||'próxima fase')+'</small>':(x.nome?'<br><small style="color:var(--t3)">fase atual: '+escAttr(x.nome)+'</small>':''))+'</span><span class="t" style="display:flex;gap:6px;align-items:center">'+prim+'<span class="btn bs" style="font-size:10.5px;padding:4px 10px" data-id="'+escAttr(x.a.id)+'" onclick="event.stopPropagation();mbCobrar(this.dataset.id)" title="Cobrar renovação">💰<span class="bt"> Cobrar</span></span><details class="pb-more" onclick="event.stopPropagation()"><summary class="btn bs" style="font-size:10.5px;padding:4px 9px" title="Mais">⋯</summary><div class="pb-pop">'+b('bs','✏️ Fase atual','' + x.a.id,'atual','Abre a fase atual no Quadro')+'</div></details></span></div>';
   }).join('');
   return linhas;
 }
@@ -4500,9 +4512,9 @@ function homeRender(){
   const outros = alertas.filter(x => HM_DEM.indexOf(x.i) < 0 && !(x.i === '🏁' && x.n === 3));
   const semSinal = outros.filter(x => x.i === '🔴'), resto = outros.filter(x => x.i !== '🔴');
   const treinHoje = at.filter(a => { try { return mbPresenca(a).nv === 'ok'; } catch(e){ return false; } }).length;
-  const kp = (cls, n, l) => '<button type="button" class="hm-k ' + cls + '" onclick="nav(\'alunos\')"><b>' + n + '</b><span>' + l + '</span></button>';
-  K.innerHTML = kp('g', at.length, 'alunos ativos') + kp('g', treinHoje, 'treinaram hoje') + kp('r', v7, 'vencendo em até 7 dias') + kp('o', v14, 'vencendo em 8–14 dias') + kp(dem.length ? 'o' : '', dem.length, 'demandas') + kp('m', semSinal.length, 'sem sinal há 5d+');
-  const it = (x) => '<button type="button" class="hm-it n' + x.n + '" data-id="' + escAttr(x.aid || '') + '" onclick="homeIrAluno(this.dataset.id)"><span>' + x.i + '</span><span>' + escAttr(x.t) + '</span>' + ((x.i === '⏰' || x.i === '🏁' || x.i === '💠') ? '<span class="t"><span class="btn bp" style="font-size:9.5px;padding:2px 8px" data-id="' + escAttr(x.aid || '') + '" onclick="event.stopPropagation();mbCobrar(this.dataset.id)">💰 Cobrar</span></span>' : (x.i === '⚠️' ? '<span class="t"><span class="btn bs" style="font-size:9.5px;padding:2px 8px" data-id="' + escAttr(x.aid || '') + '" onclick="event.stopPropagation();homeDorVista(this.dataset.id)" title="Já conversei: tira o alerta de dor da lista">✔ Visto</span></span>' : '')) + '</button>';
+  const kp = (cls, n, l, sh) => '<button type="button" class="hm-k ' + cls + '" onclick="nav(\'alunos\')"><b>' + n + '</b><span class="l">' + l + '</span><span class="s">' + sh + '</span></button>';
+  K.innerHTML = kp('g', at.length, 'alunos ativos', 'ativos') + kp('g', treinHoje, 'treinaram hoje', 'hoje') + kp('r', v7, 'vencendo em até 7 dias', 'vence ≤7d') + kp('o', v14, 'vencendo em 8–14 dias', 'vence 8–14d') + kp(dem.length ? 'o' : '', dem.length, 'demandas', 'demandas') + kp('m', semSinal.length, 'sem sinal há 5d+', 'sem sinal');
+  const it = (x) => '<button type="button" class="hm-it n' + x.n + '" data-id="' + escAttr(x.aid || '') + '" onclick="homeIrAluno(this.dataset.id)"><span>' + x.i + '</span><span>' + escAttr(x.t) + '</span>' + ((x.i === '⏰' || x.i === '🏁' || x.i === '💠') ? '<span class="t"><span class="btn bp" style="font-size:9.5px;padding:2px 8px" data-id="' + escAttr(x.aid || '') + '" onclick="event.stopPropagation();mbCobrar(this.dataset.id)">💰<span class="bt"> Cobrar</span></span></span>' : (x.i === '⚠️' ? '<span class="t"><span class="btn bs" style="font-size:9.5px;padding:2px 8px" data-id="' + escAttr(x.aid || '') + '" onclick="event.stopPropagation();homeDorVista(this.dataset.id)" title="Já conversei: tira o alerta de dor da lista">✔ Visto</span></span>' : '')) + '</button>';
   const idsV = {}; homeVencerLista(at).forEach(x => { idsV[x.a.id] = 1; });
   const rascs = at.filter(a => !idsV[a.id]).map(a => ({ a:a, r:mbRascunhoDe(a) })).filter(x => x.r);
   const rascIt = x => { const n = (x.a.nome || 'Aluno').split(' '); return '<div class="hm-it n1" style="cursor:default"><span>📝</span><span><b>' + escAttr(n[0] + (n[1] ? ' ' + n[1] : '')) + '</b> · ' + (x.r.ativar_em ? 'ativa em ' + escAttr(String(x.r.ativar_em).split('-').reverse().join('/')) : 'rascunho para revisar') + '</span><span class="t"><button type="button" class="btn bp" style="font-size:9.5px;padding:2px 8px" data-id="' + escAttr(x.a.id) + '" data-m="rasc" onclick="event.stopPropagation();homeAbrirFase(this.dataset.id,this.dataset.m)">Revisar</button></span></div>'; };
