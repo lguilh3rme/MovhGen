@@ -952,6 +952,7 @@ body.rn .tb::after{content:'';position:absolute;left:0;right:0;bottom:-1px;heigh
 .hm-it .t{display:flex!important;gap:4px!important;flex:0 0 auto;margin-left:auto}
 .hm-it .btn{font-size:11px!important;padding:4px 8px!important;white-space:nowrap}.hm-it .bt,#page-home .pg-head .bt{display:none}
 }
+@keyframes hmPulse{0%,100%{background:transparent}50%{background:color-mix(in srgb,var(--P) 30%,transparent)}}.hm-pulse{animation:hmPulse .9s ease-in-out 3;border-radius:8px}
 .pc-box{display:flex;flex-direction:column;gap:8px;flex-basis:100%;background:var(--cl);border-radius:10px;padding:8px}.pc-f,.pc-r{display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;font-size:12px}.pc-f label{display:inline-flex;gap:4px;align-items:center;font-size:11.5px}.pc-f input,.pc-f select{font-size:12px;padding:3px 6px;width:auto}
 .pc-cal{display:flex;flex-wrap:wrap;gap:4px}.pc-sp{flex-basis:100%;height:0}.pc-d{font:inherit;font-size:11.5px;padding:4px 8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}.pc-d.ok{border-color:#1A9E72;background:color-mix(in srgb,#1A9E72 22%,transparent)}.pc-d.falta{border-color:#E11D2E;background:color-mix(in srgb,#E11D2E 18%,transparent)}.pc-d.pre{opacity:.6}.pc-d.hj{outline:1px solid var(--P)}
 .hm-dia{font-size:11px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.08em;margin:8px 0 4px}
@@ -3436,6 +3437,22 @@ function pcPainelHtml(al){
   h += '<div class="pc-cal">' + chips + '</div><div style="font-size:10.5px;color:var(--t3)">Toque na data: ✅ aula dada → ❌ faltou (não conta, sem reposição) → vazio. Em dupla vale para os dois. As datas antes do início do pacote (esmaecidas) são a adaptação.</div></div>';
   return h;
 }
+function homePulsar(b){
+  const ids = (b.dataset.ids || '').split(',').filter(Boolean); if (!ids.length) { notify('Nada para mostrar.'); return; }
+  document.querySelectorAll('#home-grid .hm-pulse').forEach(e => e.classList.remove('hm-pulse'));
+  const els = []; document.querySelectorAll('#home-grid [data-id]').forEach(e => { if (ids.indexOf(e.dataset.id) >= 0) { const r = e.closest('.hm-it') || e; if (els.indexOf(r) < 0) els.push(r); } });
+  if (!els.length) { nav('alunos'); return; }
+  els.forEach(r => { const d = r.closest('details'); if (d) d.open = true; });
+  els.forEach(r => { r.classList.remove('hm-pulse'); void r.offsetWidth; r.classList.add('hm-pulse'); });
+  try { els[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch(e){}
+  setTimeout(() => els.forEach(r => r.classList.remove('hm-pulse')), 3200);
+}
+async function homePcHoje(id){
+  const hoje = pcIso(new Date()), st = pcStatus(id); if (!st) return;
+  const nx = pcEstado(id, hoje) === 'ok' ? null : 'ok';
+  for (const a of [id].concat(st.par ? [st.par] : [])) await pcMarcar(a, hoje, nx);
+  homeRender(); homeVivo = true; try { homeCacheSalvar(); } catch(e){}
+}
 function homeIrAulas(id){ pcQuerPainel = true; homeIrPersonal(id); }
 function personalPainelToggle(p){ personalPainel = (personalPainel === p) ? null : p; coletivasRenderModo(); }
 function personalPainelHtml(al){
@@ -4411,7 +4428,7 @@ function personalPubRender(){
 }
 
 // ══ v59: Início (dashboard), barra superior, Notas, abas da Configuração, Aparência ══
-var MOVH_VER = 'v70.3 · 30/11';
+var MOVH_VER = 'v70.4 · 30/11';
 function verAplicar(){ const e = document.querySelector('.sb-ver'); if (e) e.textContent = MOVH_VER; }
 
 // ── Visual (Rubro-Negro translúcido | Clean | Clássico) e tema ──
@@ -4587,7 +4604,7 @@ function homeRender(){
   const K = document.getElementById('home-kpis'), G = document.getElementById('home-grid');
   if (!mbProfessor) { K.innerHTML = ''; G.innerHTML = '<div class="card hm-c" style="grid-column:1/-1"><h3>🔐 Entre na sua conta</h3><div class="hm-vz">O Início mostra seus alunos, demandas e agenda depois do login. Vá em Configuração › Geral.</div><button class="btn bp" onclick="nav(\'config\')">Ir para Configuração</button></div>'; return; }
   const al = (mbPainelAlunos || []).filter(a => !a._lixeira), at = al.filter(a => a.ativo !== false);
-  let v7 = 0, v14 = 0; at.forEach(a => { const f = mbFimAvisos(a); if (f.some(x => x.n === 3)) v7++; else if (f.some(x => x.n === 2)) v14++; });
+  let v7 = 0, v14 = 0; const v7i = [], v14i = []; at.forEach(a => { const f = mbFimAvisos(a); if (f.some(x => x.n === 3)) { v7++; v7i.push(a.id); } else if (f.some(x => x.n === 2)) { v14++; v14i.push(a.id); } });
   const semT = at.filter(a => !a.protocoloAtivo), sess = at.reduce((s, a) => s + (a.sessoesMes || 0), 0);
   let alertas = []; try { alertas = mbAlertas(); } catch(e){}
   const dem = alertas.filter(x => HM_DEM.indexOf(x.i) >= 0), idsDem = {}; dem.forEach(x => idsDem[x.aid] = 1);
@@ -4595,8 +4612,8 @@ function homeRender(){
   const outros = alertas.filter(x => HM_DEM.indexOf(x.i) < 0 && !(x.i === '🏁' && x.n === 3));
   const semSinal = outros.filter(x => x.i === '🔴'), resto = outros.filter(x => x.i !== '🔴');
   const treinHoje = at.filter(a => { try { return mbPresenca(a).nv === 'ok'; } catch(e){ return false; } }).length;
-  const kp = (cls, n, l, sh) => '<button type="button" class="hm-k ' + cls + '" onclick="nav(\'alunos\')"><b>' + n + '</b><span class="l">' + l + '</span><span class="s">' + sh + '</span></button>';
-  K.innerHTML = kp('g', at.length, 'alunos ativos', 'ativos') + kp('g', treinHoje, 'treinaram hoje', 'hoje') + kp('r', v7, 'vencendo em até 7 dias', 'vence ≤7d') + kp('o', v14, 'vencendo em 8–14 dias', 'vence 8–14d') + kp(dem.length ? 'o' : '', dem.length, 'demandas', 'demandas') + kp('m', semSinal.length, 'sem sinal há 5d+', 'sem sinal');
+  const kp = (cls, n, l, sh, ids) => '<button type="button" class="hm-k ' + cls + '"' + (ids ? ' data-ids="' + escAttr(ids.join(',')) + '" onclick="homePulsar(this)" title="Mostra na lista quem é"' : ' onclick="nav(\'alunos\')"') + '><b>' + n + '</b><span class="l">' + l + '</span><span class="s">' + sh + '</span></button>';
+  K.innerHTML = kp('g', at.length, 'alunos ativos', 'ativos') + kp('g', treinHoje, 'treinaram hoje', 'hoje') + kp('r', v7, 'vencendo em até 7 dias', 'vence ≤7d', v7i) + kp('o', v14, 'vencendo em 8–14 dias', 'vence 8–14d', v14i) + kp(dem.length ? 'o' : '', dem.length, 'demandas', 'demandas', dem.map(x => x.aid)) + kp('m', semSinal.length, 'sem sinal há 5d+', 'sem sinal', semSinal.map(x => x.aid));
   const it = (x) => '<button type="button" class="hm-it n' + x.n + '" data-id="' + escAttr(x.aid || '') + '" onclick="homeIrAluno(this.dataset.id)"><span>' + x.i + '</span><span>' + escAttr(x.t) + '</span>' + ((x.i === '⏰' || x.i === '🏁' || x.i === '💠') ? '<span class="t"><span class="btn bp" style="font-size:9.5px;padding:2px 8px" data-id="' + escAttr(x.aid || '') + '" onclick="event.stopPropagation();mbCobrar(this.dataset.id)">💰<span class="bt"> Cobrar</span></span></span>' : (x.i === '⚠️' ? '<span class="t"><span class="btn bs" style="font-size:9.5px;padding:2px 8px" data-id="' + escAttr(x.aid || '') + '" onclick="event.stopPropagation();homeDorVista(this.dataset.id)" title="Já conversei: tira o alerta de dor da lista">✔ Visto</span></span>' : '')) + '</button>';
   const idsV = {}; homeVencerLista(at).forEach(x => { idsV[x.a.id] = 1; });
   const rascs = at.filter(a => !idsV[a.id]).map(a => ({ a:a, r:mbRascunhoDe(a) })).filter(x => x.r);
@@ -4609,7 +4626,7 @@ function homeRender(){
   const vL = homeVencerHTML(at), nV = homeVencerLista(at).length;
   const nT = demT.length + nV + rascs.length + restoT.length, nD = pix.length + acesso.length + pacAl.length + (semData ? 1 : 0);
   const grp = (tit, n, corpo, vz) => '<div class="hm-gh">' + tit + ' <span class="sp"></span><small>' + n + '</small></div>' + (corpo || '<div class="hm-vz">' + vz + '</div>');
-  const corpoT = demT.slice(0, 6).map(it).join('') + vL + rascs.slice(0, 5).map(rascIt).join('') + (rascs.length > 5 ? '<details class="hm-sem"><summary>+ ' + (rascs.length - 5) + ' rascunho(s)</summary>' + rascs.slice(5).map(rascIt).join('') + '</details>' : '') + restoT.slice(0, 6).map(it).join('');
+  const corpoT = demT.slice(0, 6).map(it).join('') + vL + (rascs.length > 2 ? '<details class="hm-sem hm-rasc"><summary>📝 <b>' + rascs.length + ' rascunhos para revisar</b> · ' + rascs.slice(0, 3).map(x => escAttr((x.a.nome || '').split(' ')[0])).join(', ') + (rascs.length > 3 ? '…' : '') + '</summary>' + rascs.map(rascIt).join('') + '</details>' : rascs.map(rascIt).join('')) + restoT.slice(0, 6).map(it).join('');
   const corpoD = pix.map(it).join('') + pacIt.join('') + acesso.slice(0, 6).map(it).join('') + (semData ? '<button type="button" class="hm-it n0" onclick="nav(\'alunos\')"><span>📅</span><span>' + semData + ' aluno' + (semData > 1 ? 's' : '') + ' sem data de acesso · o aviso diário só vale com ela</span></button>' : '');
   const semH = semSinal.length ? '<details class="hm-sem"><summary>😴 <b>' + semSinal.length + ' aluno' + (semSinal.length > 1 ? 's' : '') + ' sem sinal há 5d+</b> · ' + semSinal.slice(0, 4).map(x => escAttr(x.t.split(' · ')[0])).join(', ') + (semSinal.length > 4 ? '…' : '') + '</summary>' + semSinal.map(it).join('') + '</details>' : '';
   const semApp = at.filter(a => a.auth_id && !a.app_instalado_em && !/teste|lguilh3rme/i.test(a.nome || ''));
@@ -4632,8 +4649,9 @@ function homeRender(){
   const cNo = '<section class="card hm-c"><h3>📝 Notas fixadas <span class="sp"></span>' + notasBtn('geral', '', 'Geral') + '</h3>' + (!notasOk ? '<div class="hm-vz">⚠️ Falta rodar o SQL de Notas (Configuração › Geral › Copiar SQL das policies RLS).</div>' : (fix.length ? fix.map(n => '<button type="button" class="hm-it" data-i="' + escAttr(n.id) + '" onclick="notasAbrirNota(this.dataset.i)"><span style="width:4px;align-self:stretch;border-radius:3px;background:' + (n.cor || 'var(--bd)') + '"></span><span><b>' + escAttr(n.titulo || '') + '</b> ' + escAttr(String(n.texto || '').split('\n')[0].slice(0, 80)) + '</span></button>').join('') : '<div class="hm-vz">Fixe uma nota (📌) para ela aparecer aqui.</div>')) + '</section>';
   const slim = (h, t) => '<section class="card hm-c hm-slim"><h3>' + h + ' <span class="sp"></span><small style="color:var(--t3);font-weight:500">' + t + '</small></h3></section>';
   const cAcF = gr.length ? cAc : slim('🔔 Alunos recentes', 'sem atividade'), cAgF = (cAg.split('Nada programado.').length === 3) ? slim('🗓️ Agenda', 'nada hoje nem amanhã') : cAg;
-  const cPac = pacs.length ? '<section class="card hm-c"><h3>🏋️ Pacotes do personal <span class="sp"></span><small style="color:var(--t3);font-weight:500">' + pacs.length + '</small></h3>' + pacs.map(x => '<button type="button" class="hm-it' + ((x.st.rest <= 1 || x.st.dias <= 7) ? ' n2' : '') + '" data-id="' + escAttr(x.a.id) + '" onclick="homeIrAulas(this.dataset.id)"><span>🏋️</span><span><b>' + escAttr((x.a.nome || 'Aluno').split(' ')[0]) + '</b> · ' + x.st.dadas + '/' + x.st.total + ' aulas · vence ' + pcBR(x.st.fim) + '</span><span class="t">' + x.st.rest + ' rest.</span></button>').join('') + '</section>' : '';
-  G.innerHTML = '<div class="hm-col">' + cTar + cAgF + cPac + '</div><div class="hm-col">' + cAcF + cNo + '</div>';
+  const cPac = pacs.length ? '<section class="card hm-c"><h3>🏋️ Pacotes do personal <span class="sp"></span><small style="color:var(--t3);font-weight:500">' + pacs.length + '</small></h3>' + pacs.map(x => '<button type="button" class="hm-it' + ((x.st.rest <= 1 || x.st.dias <= 7) ? ' n2' : '') + '" data-id="' + escAttr(x.a.id) + '" onclick="homeIrAulas(this.dataset.id)"><span>🏋️</span><span><b>' + escAttr((x.a.nome || 'Aluno').split(' ')[0]) + '</b> · ' + x.st.dadas + '/' + x.st.total + ' aulas · vence ' + pcBR(x.st.fim) + '</span><span class="t">' + x.st.rest + ' rest. <span class="btn ' + (pcEstado(x.a.id, pcIso(new Date())) === 'ok' ? 'bs' : 'bp') + '" style="font-size:10.5px;padding:3px 8px" data-id="' + escAttr(x.a.id) + '" onclick="event.stopPropagation();homePcHoje(this.dataset.id)" title="Marca (ou desmarca) a aula de hoje; em dupla vale para os dois">' + (pcEstado(x.a.id, pcIso(new Date())) === 'ok' ? '✓ hoje' : '✅ Hoje') + '</span></span></button>').join('') + '</section>' : '';
+  const agTopo = cAgF === cAg && dia(0, 'Hoje').indexOf('Nada programado.') < 0;
+  G.innerHTML = '<div class="hm-col">' + (agTopo ? cAg + cTar : cTar + cAgF) + cPac + '</div><div class="hm-col">' + cAcF + cNo + '</div>';
 }
 
 // ── Notas (por contexto: geral, aluno, dia, exercício) + atalho para o Google Keep ──

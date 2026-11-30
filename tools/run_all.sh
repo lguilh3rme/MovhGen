@@ -56,6 +56,7 @@ chk app_personal 3 0 python3 $T/app_personal.py $X/app/app.html
 chk anamnese_v2 11 0 python3 $T/anamnese_v2.py $X/app/app.html
 chk inicio_tarefas 9 0 python3 $T/inicio_tarefas.py $R/index.html
 chk aulas_personal 8 0 python3 $T/aulas_personal.py $R/index.html
+chk inicio_v2 7 0 python3 $T/inicio_v2.py $R/index.html
 chk t.py_link 1 1 python3 $T/t.py $X/app/app.html   # 1 FAIL esperado (caminho de erro de propósito)
 [ $FAIL = 0 ] && echo "== TUDO OK ==" || echo "== HÁ FALHAS =="
 exit $FAIL
