@@ -952,6 +952,8 @@ body.rn .tb::after{content:'';position:absolute;left:0;right:0;bottom:-1px;heigh
 .hm-it .t{display:flex!important;gap:4px!important;flex:0 0 auto;margin-left:auto}
 .hm-it .btn{font-size:11px!important;padding:4px 8px!important;white-space:nowrap}.hm-it .bt,#page-home .pg-head .bt{display:none}
 }
+.pc-box{display:flex;flex-direction:column;gap:8px;flex-basis:100%;background:var(--cl);border-radius:10px;padding:8px}.pc-f,.pc-r{display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;font-size:12px}.pc-f label{display:inline-flex;gap:4px;align-items:center;font-size:11.5px}.pc-f input,.pc-f select{font-size:12px;padding:3px 6px;width:auto}
+.pc-cal{display:flex;flex-wrap:wrap;gap:4px}.pc-sp{flex-basis:100%;height:0}.pc-d{font:inherit;font-size:11.5px;padding:4px 8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}.pc-d.ok{border-color:#1A9E72;background:color-mix(in srgb,#1A9E72 22%,transparent)}.pc-d.falta{border-color:#E11D2E;background:color-mix(in srgb,#E11D2E 18%,transparent)}.pc-d.pre{opacity:.6}.pc-d.hj{outline:1px solid var(--P)}
 .hm-dia{font-size:11px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.08em;margin:8px 0 4px}
 .hm-chip{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;margin:0 4px 3px 0;background:color-mix(in srgb,var(--cc,#888) 22%,transparent);border:1px solid color-mix(in srgb,var(--cc,#888) 45%,transparent)}
 /* Notas */
@@ -3303,7 +3305,7 @@ async function personalCarregar(){
   const el = document.getElementById('coletivas-wrap');
   if (!personalAlunoId) { try { personalAlunoId = localStorage.getItem('movh_personal_aluno') || null; } catch(e){} }
   if (!(mbAlunos || []).some(a => a.id === personalAlunoId)) personalAlunoId = (mbAlunos && mbAlunos[0]) ? mbAlunos[0].id : null;
-  personalPainel = null;
+  personalPainel = null; if (pcQuerPainel) { personalPainel = 'aulas'; pcQuerPainel = false; } pcNovo = false;
   coletivasSujo = false; coletivasSemanaAtual = coletivasSegundaDaSemana(new Date()); coletivasDiaSel = null;
   if (!personalAlunoId) { coletivasData = {}; personalPainel = 'novo'; renderColetivas(); if (el) el.innerHTML = '<div class="cl-vazio">Nenhum aluno ainda. Use "＋ Novo aluno" acima.</div>'; return; }
   if (el) el.innerHTML = '<div style="padding:20px;text-align:center;color:var(--t3)">Carregando…</div>';
@@ -3316,6 +3318,7 @@ async function personalCarregar(){
     coletivasData = {};
     notify(personalMsgSql(e) || ('Erro ao carregar treinos do aluno: ' + e.message));
   }
+  await pcCarregar();
   renderColetivas();
 }
 function coletivasTrocarModo(modo){
@@ -3336,6 +3339,7 @@ function coletivasRenderModo(){
   box.innerHTML = '<button type="button" class="btn ' + (per ? 'bs' : 'bp') + '" style="font-size:11px;padding:4px 10px" onclick="coletivasTrocarModo(\'coletivas\')">🤸 Coletivas</button>' +
     '<button type="button" class="btn ' + (per ? 'bp' : 'bs') + '" style="font-size:11px;padding:4px 10px" onclick="coletivasTrocarModo(\'personal\')">🏋️ Personal</button>' +
     (per ? '<select style="width:auto;max-width:200px;font-size:12px;padding:4px 8px" onchange="personalTrocarAluno(this.value)">' + (mbAlunos || []).map(a => '<option value="' + escAttr(a.id) + '"' + (a.id === personalAlunoId ? ' selected' : '') + '>' + escAttr(a.nome || '') + (a.auth_id ? '' : ' ·') + '</option>').join('') + '</select>' +
+      '<button type="button" class="btn ' + (personalPainel === 'aulas' ? 'bp' : 'bs') + '" style="font-size:11px;padding:4px 10px" title="Pacote e aulas dadas deste aluno" onclick="personalPainelToggle(\'aulas\')">📋 Aulas</button>' +
       '<button type="button" class="btn bs" style="font-size:11px;padding:4px 10px" title="Copia a semana (ou só o dia) para outro aluno" onclick="personalPainelToggle(\'copiar\')">👥 Copiar p/ outro aluno</button>' +
       '<details class="cl-more"><summary class="btn bs" style="font-size:11px;padding:4px 10px">⋯ Mais</summary><div class="cl-more-m">' +
         '<button type="button" class="btn bs" onclick="personalPainelToggle(\'novo\')">＋ Novo aluno</button>' +
@@ -3356,8 +3360,86 @@ function coletivasRenderModo(){
   const nv = document.getElementById('nav-personal'); if (nv) nv.classList.toggle('active', per);
   const nc = document.getElementById('nav-coletivas'); if (nc && per) nc.classList.remove('active');
 }
+// ── Controle de aulas do Personal: pacote + aulas dadas. Guarda em personal_registros (sem tabela nova):
+//    chave 'aula' (data da aula; feito=true dada, false falta, nao conta e nao repoe) e 'pacote' (data=inicio, exercicio=total, carga=valor, obs=id do par na dupla)
+var pcAulas = [], pcNovo = false, pcQuerPainel = false;
+async function pcCarregar(){
+  if (!mbProfessor) return;
+  try { const r = await mbClient.from('personal_registros').select('aluno_id,data,chave,exercicio,carga,obs,feito').eq('professor_id', mbProfessor.id).in('chave', ['aula', 'pacote']).limit(3000); if (r.error) throw r.error; pcAulas = r.data || []; } catch(e){ pcAulas = []; }
+}
+function pcIso(d){ return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function pcDt(iso){ return new Date(iso + 'T12:00:00'); }
+function pcSoma(iso, n){ const d = pcDt(iso); d.setDate(d.getDate() + n); return pcIso(d); }
+function pcDif(a, b){ return Math.round((pcDt(a) - pcDt(b)) / 86400000); }
+function pcBR(iso){ return String(iso).slice(8, 10) + '/' + String(iso).slice(5, 7); }
+function pcPacote(aid){ return pcAulas.filter(x => x.chave === 'pacote' && x.aluno_id === aid).sort((a, b) => a.data < b.data ? 1 : -1)[0] || null; }
+function pcStatus(aid){
+  const p = pcPacote(aid); if (!p) return null;
+  const total = parseInt(p.exercicio, 10) || 8, hoje = pcIso(new Date());
+  const L = pcAulas.filter(x => x.chave === 'aula' && x.aluno_id === aid && x.data >= p.data);
+  const dadas = L.filter(x => x.feito).length, fim = pcSoma(p.data, 30);
+  const antes = pcAulas.filter(x => x.chave === 'aula' && x.aluno_id === aid && x.feito && x.data < p.data).length;
+  return { p: p, total: total, dadas: dadas, faltas: L.length - dadas, rest: Math.max(0, total - dadas), antes: antes, fim: fim, dias: pcDif(fim, hoje), par: p.obs || '', valor: p.carga || '' };
+}
+function pcEstado(aid, data){ const x = pcAulas.find(r => r.chave === 'aula' && r.aluno_id === aid && r.data === data); return x ? (x.feito ? 'ok' : 'falta') : null; }
+async function pcMarcar(aid, data, est){
+  const i = pcAulas.findIndex(r => r.chave === 'aula' && r.aluno_id === aid && r.data === data);
+  if (est === null) { if (i >= 0) pcAulas.splice(i, 1); await mbClient.from('personal_registros').delete().eq('aluno_id', aid).eq('data', data).eq('chave', 'aula'); return; }
+  const row = { professor_id: mbProfessor.id, aluno_id: aid, data: data, chave: 'aula', exercicio: '', carga: '', obs: '', feito: est === 'ok', atualizado_em: new Date().toISOString() };
+  if (i >= 0) pcAulas[i] = Object.assign({}, pcAulas[i], { feito: row.feito }); else pcAulas.push(row);
+  const r = await mbClient.from('personal_registros').upsert(row, { onConflict: 'aluno_id,data,chave' });
+  if (r && r.error) { notify('Erro ao salvar a aula: ' + r.error.message); }
+}
+async function pcToggle(data){
+  const aid = personalAlunoId, st = pcStatus(aid), cur = pcEstado(aid, data), nx = cur === null ? 'ok' : (cur === 'ok' ? 'falta' : null);
+  const ids = [aid]; if (st && st.par) ids.push(st.par);
+  for (const id of ids) await pcMarcar(id, data, nx);
+  try { homeCacheLimpar(); } catch(e){}
+  coletivasRenderModo();
+}
+async function pcIniciar(){
+  const aid = personalAlunoId, g = id => (document.getElementById(id) || {}).value || '';
+  const ini = g('pc-ini'), tot = g('pc-tot') || '8', val = g('pc-val'), par = g('pc-par');
+  if (!ini) { notify('Informe a data da 1ª aula do pacote.'); return; }
+  const mk = (a, outro) => ({ professor_id: mbProfessor.id, aluno_id: a, data: ini, chave: 'pacote', exercicio: String(tot), carga: String(val), obs: outro || '', feito: true, atualizado_em: new Date().toISOString() });
+  const rows = [mk(aid, par)]; if (par) rows.push(mk(par, aid));
+  const r = await mbClient.from('personal_registros').upsert(rows, { onConflict: 'aluno_id,data,chave' });
+  if (r && r.error) { notify('Erro ao salvar o pacote: ' + r.error.message); return; }
+  pcAulas = pcAulas.filter(x => !(x.chave === 'pacote' && x.data === ini && rows.some(y => y.aluno_id === x.aluno_id))).concat(rows);
+  pcNovo = false; try { homeCacheLimpar(); } catch(e){} notify('Pacote iniciado.'); coletivasRenderModo();
+}
+function pcNovoToggle(){ pcNovo = !pcNovo; coletivasRenderModo(); }
+function pcPainelHtml(al){
+  const aid = al.id, st = pcStatus(aid), hoje = pcIso(new Date()), dn = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+  let h = '<div class="pc-box">';
+  if (!st || pcNovo) {
+    const ini = (pcAulas.filter(x => x.chave === 'aula' && x.aluno_id === aid && x.feito).map(x => x.data).sort().pop()) || hoje;
+    h += '<div class="pc-f"><b>' + (st ? 'Novo pacote' : 'Iniciar pacote') + ' · ' + escAttr(al.nome || '') + '</b>' +
+      '<label>1ª aula do pacote <input id="pc-ini" type="date" value="' + ini + '"/></label>' +
+      '<label>Aulas <select id="pc-tot"><option>8</option><option>12</option><option>4</option></select></label>' +
+      '<label>Valor (R$) <input id="pc-val" type="number" inputmode="decimal" placeholder="528" style="width:80px"/></label>' +
+      '<label>Dupla com <select id="pc-par"><option value="">— individual</option>' + (mbAlunos || []).filter(a => a.id !== aid && a.ativo !== false).map(a => '<option value="' + escAttr(a.id) + '">' + escAttr(a.nome || '') + '</option>').join('') + '</select></label>' +
+      '<button type="button" class="btn bp" style="font-size:11px;padding:4px 10px" onclick="pcIniciar()">Salvar pacote</button>' + (st ? '<button type="button" class="btn bs" style="font-size:11px;padding:4px 10px" onclick="pcNovoToggle()">Cancelar</button>' : '') + '</div>';
+  } else {
+    const cor = (st.rest <= 1 || st.dias <= 7) ? '#FF8A93' : '#4DCBA0';
+    h += '<div class="pc-r"><b style="color:' + cor + '">' + st.dadas + '/' + st.total + ' aulas</b> · restam ' + st.rest + (st.faltas ? ' · ' + st.faltas + ' falta(s)' : '') + ' · vence ' + pcBR(st.fim) + (st.dias < 0 ? ' (venceu há ' + (-st.dias) + 'd)' : ' (em ' + st.dias + 'd)') + (st.antes ? ' · antes do pacote: ' + st.antes : '') + (st.par ? ' · em dupla' : '') +
+      '<button type="button" class="btn bs" style="font-size:11px;padding:3px 9px;margin-left:auto" onclick="pcNovoToggle()">＋ Novo pacote</button></div>';
+  }
+  const ds = Object.keys(coletivasData || {}).sort(), pk = st ? st.p.data : '', aulasDatas = pcAulas.filter(x => x.chave === 'aula' && x.aluno_id === aid).map(x => x.data);
+  let ini = [ds[0], pk, aulasDatas.sort()[0]].filter(Boolean).sort()[0] || hoje; if (pcDif(hoje, ini) > 70) ini = pcSoma(hoje, -70);
+  let chips = '';
+  for (let d = ini; d <= hoje; d = pcSoma(d, 1)) {
+    const w = pcDt(d).getDay(); if (w === 0) continue;
+    const e = pcEstado(aid, d), pre = pk && d < pk;
+    chips += (w === 1 ? '<span class="pc-sp"></span>' : '') + '<button type="button" class="pc-d' + (e ? ' ' + e : '') + (pre ? ' pre' : '') + (d === hoje ? ' hj' : '') + '" onclick="pcToggle(\'' + d + '\')" title="' + (pre ? 'Antes do pacote (adaptação)' : '') + '">' + dn[w] + ' ' + pcBR(d) + (e === 'ok' ? ' ✅' : (e === 'falta' ? ' ❌' : '')) + '</button>';
+  }
+  h += '<div class="pc-cal">' + chips + '</div><div style="font-size:10.5px;color:var(--t3)">Toque na data: ✅ aula dada → ❌ faltou (não conta, sem reposição) → vazio. Em dupla vale para os dois. As datas antes do início do pacote (esmaecidas) são a adaptação.</div></div>';
+  return h;
+}
+function homeIrAulas(id){ pcQuerPainel = true; homeIrPersonal(id); }
 function personalPainelToggle(p){ personalPainel = (personalPainel === p) ? null : p; coletivasRenderModo(); }
 function personalPainelHtml(al){
+  if (personalPainel === 'aulas' && al) return pcPainelHtml(al);
   if (personalPainel === 'copiar' && al) {
     const outros = (mbAlunos || []).filter(a => a.id !== al.id);
     if (!outros.length) return '<div style="font-size:11.5px;color:var(--t3);background:var(--cl);border-radius:10px;padding:8px">Cadastre outro aluno primeiro (⋯ Mais → Novo aluno).</div>';
@@ -4329,7 +4411,7 @@ function personalPubRender(){
 }
 
 // ══ v59: Início (dashboard), barra superior, Notas, abas da Configuração, Aparência ══
-var MOVH_VER = 'v70.2 · 28/11';
+var MOVH_VER = 'v70.3 · 30/11';
 function verAplicar(){ const e = document.querySelector('.sb-ver'); if (e) e.textContent = MOVH_VER; }
 
 // ── Visual (Rubro-Negro translúcido | Clean | Clássico) e tema ──
@@ -4432,6 +4514,7 @@ async function homeCarregar(){
   await Promise.all([
     mbCarregarPainelAlunos().catch(function(){}),
     homeAgendaCarregar().catch(function(){}),
+    pcCarregar().catch(function(){}),
     notasCarregar().catch(function(){})
   ]);
   homeBusy = false; homeVivo = true; homeUltimoLoad = Date.now(); homeRender(); tbBadge(); homeCacheSalvar();
@@ -4520,12 +4603,14 @@ function homeRender(){
   const rascIt = x => { const n = (x.a.nome || 'Aluno').split(' '); return '<div class="hm-it n1" style="cursor:default"><span>📝</span><span><b>' + escAttr(n[0] + (n[1] ? ' ' + n[1] : '')) + '</b> · ' + (x.r.ativar_em ? 'ativa em ' + escAttr(String(x.r.ativar_em).split('-').reverse().join('/')) : 'rascunho para revisar') + '</span><span class="t"><button type="button" class="btn bp" style="font-size:9.5px;padding:2px 8px" data-id="' + escAttr(x.a.id) + '" data-m="rasc" onclick="event.stopPropagation();homeAbrirFase(this.dataset.id,this.dataset.m)">Revisar</button></span></div>'; };
   const demT = dem.filter(x => x.i !== '💠'), pix = dem.filter(x => x.i === '💠');
   const restoT = resto.filter(x => x.i !== '⏰' && x.i !== '💠'), acesso = resto.filter(x => x.i === '⏰');
+  const pacs = at.map(a => ({ a: a, st: pcStatus(a.id) })).filter(x => x.st), pacAl = pacs.filter(x => x.st.rest <= 1 || x.st.dias <= 7);
+  const pacIt = pacAl.map(x => it({ n: 2, i: '⏰', aid: x.a.id, t: (x.a.nome || 'Aluno').split(' ')[0] + ' · ' + x.st.dadas + '/' + x.st.total + ' aulas · ' + (x.st.dias < 0 ? 'pacote venceu' : 'renovar até ' + pcBR(x.st.fim)) }));
   const semData = at.filter(a => !a.acesso_fim).length;
   const vL = homeVencerHTML(at), nV = homeVencerLista(at).length;
-  const nT = demT.length + nV + rascs.length + restoT.length, nD = pix.length + acesso.length + (semData ? 1 : 0);
+  const nT = demT.length + nV + rascs.length + restoT.length, nD = pix.length + acesso.length + pacAl.length + (semData ? 1 : 0);
   const grp = (tit, n, corpo, vz) => '<div class="hm-gh">' + tit + ' <span class="sp"></span><small>' + n + '</small></div>' + (corpo || '<div class="hm-vz">' + vz + '</div>');
   const corpoT = demT.slice(0, 6).map(it).join('') + vL + rascs.slice(0, 5).map(rascIt).join('') + (rascs.length > 5 ? '<details class="hm-sem"><summary>+ ' + (rascs.length - 5) + ' rascunho(s)</summary>' + rascs.slice(5).map(rascIt).join('') + '</details>' : '') + restoT.slice(0, 6).map(it).join('');
-  const corpoD = pix.map(it).join('') + acesso.slice(0, 6).map(it).join('') + (semData ? '<button type="button" class="hm-it n0" onclick="nav(\'alunos\')"><span>📅</span><span>' + semData + ' aluno' + (semData > 1 ? 's' : '') + ' sem data de acesso · o aviso diário só vale com ela</span></button>' : '');
+  const corpoD = pix.map(it).join('') + pacIt.join('') + acesso.slice(0, 6).map(it).join('') + (semData ? '<button type="button" class="hm-it n0" onclick="nav(\'alunos\')"><span>📅</span><span>' + semData + ' aluno' + (semData > 1 ? 's' : '') + ' sem data de acesso · o aviso diário só vale com ela</span></button>' : '');
   const semH = semSinal.length ? '<details class="hm-sem"><summary>😴 <b>' + semSinal.length + ' aluno' + (semSinal.length > 1 ? 's' : '') + ' sem sinal há 5d+</b> · ' + semSinal.slice(0, 4).map(x => escAttr(x.t.split(' · ')[0])).join(', ') + (semSinal.length > 4 ? '…' : '') + '</summary>' + semSinal.map(it).join('') + '</details>' : '';
   const semApp = at.filter(a => a.auth_id && !a.app_instalado_em && !/teste|lguilh3rme/i.test(a.nome || ''));
   const semAppH = semApp.length ? '<details class="hm-sem"><summary>📲 <b>' + semApp.length + ' aluno' + (semApp.length > 1 ? 's' : '') + ' sem o app instalado</b> · ' + semApp.slice(0, 4).map(a => escAttr((a.nome || '').split(' ')[0])).join(', ') + (semApp.length > 4 ? '…' : '') + '</summary>' + semApp.map(a => '<button type="button" class="hm-it n0" data-id="' + escAttr(a.id || '') + '" onclick="homeIrAluno(this.dataset.id)"><span>📲</span><span>' + escAttr(a.nome || 'Aluno') + ' · pedir para instalar o app</span></button>').join('') + '</details>' : '';
@@ -4547,7 +4632,8 @@ function homeRender(){
   const cNo = '<section class="card hm-c"><h3>📝 Notas fixadas <span class="sp"></span>' + notasBtn('geral', '', 'Geral') + '</h3>' + (!notasOk ? '<div class="hm-vz">⚠️ Falta rodar o SQL de Notas (Configuração › Geral › Copiar SQL das policies RLS).</div>' : (fix.length ? fix.map(n => '<button type="button" class="hm-it" data-i="' + escAttr(n.id) + '" onclick="notasAbrirNota(this.dataset.i)"><span style="width:4px;align-self:stretch;border-radius:3px;background:' + (n.cor || 'var(--bd)') + '"></span><span><b>' + escAttr(n.titulo || '') + '</b> ' + escAttr(String(n.texto || '').split('\n')[0].slice(0, 80)) + '</span></button>').join('') : '<div class="hm-vz">Fixe uma nota (📌) para ela aparecer aqui.</div>')) + '</section>';
   const slim = (h, t) => '<section class="card hm-c hm-slim"><h3>' + h + ' <span class="sp"></span><small style="color:var(--t3);font-weight:500">' + t + '</small></h3></section>';
   const cAcF = gr.length ? cAc : slim('🔔 Alunos recentes', 'sem atividade'), cAgF = (cAg.split('Nada programado.').length === 3) ? slim('🗓️ Agenda', 'nada hoje nem amanhã') : cAg;
-  G.innerHTML = '<div class="hm-col">' + cTar + cAgF + '</div><div class="hm-col">' + cAcF + cNo + '</div>';
+  const cPac = pacs.length ? '<section class="card hm-c"><h3>🏋️ Pacotes do personal <span class="sp"></span><small style="color:var(--t3);font-weight:500">' + pacs.length + '</small></h3>' + pacs.map(x => '<button type="button" class="hm-it' + ((x.st.rest <= 1 || x.st.dias <= 7) ? ' n2' : '') + '" data-id="' + escAttr(x.a.id) + '" onclick="homeIrAulas(this.dataset.id)"><span>🏋️</span><span><b>' + escAttr((x.a.nome || 'Aluno').split(' ')[0]) + '</b> · ' + x.st.dadas + '/' + x.st.total + ' aulas · vence ' + pcBR(x.st.fim) + '</span><span class="t">' + x.st.rest + ' rest.</span></button>').join('') + '</section>' : '';
+  G.innerHTML = '<div class="hm-col">' + cTar + cAgF + cPac + '</div><div class="hm-col">' + cAcF + cNo + '</div>';
 }
 
 // ── Notas (por contexto: geral, aluno, dia, exercício) + atalho para o Google Keep ──
