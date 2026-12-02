@@ -3293,6 +3293,13 @@ async function mbCarregarAulasColetivas(){
 // e o link público é <Gerador>?personal=TOKEN (página só de leitura, hospedada junto do Gerador).
 let coletivasModo = 'coletivas';
 let personalAlunoId = null;
+let personalIds = null; // alunos que já têm treino de personal (chips do topo)
+function personalLista(){
+  const ids = new Set(personalIds ? Array.from(personalIds) : []);
+  (pcAulas || []).forEach(x => { if (x.chave === 'pacote') ids.add(x.aluno_id); });
+  if (personalAlunoId) ids.add(personalAlunoId);
+  return (mbAlunos || []).filter(a => ids.has(a.id)).sort((a, b) => String(a.nome || '').localeCompare(String(b.nome || ''), 'pt'));
+}
 let personalTokens = {};
 let personalTokenProf = null;
 let personalPainel = null;
@@ -3304,8 +3311,9 @@ function personalMsgSql(e){
 function personalAbrir(){ coletivasModo = 'personal'; nav('coletivas'); }
 async function personalCarregar(){
   const el = document.getElementById('coletivas-wrap');
+  try { const q = await mbClient.from('treinos_personal').select('aluno_id').eq('professor_id', mbProfessor.id); if (!q.error) personalIds = new Set((q.data || []).map(x => x.aluno_id)); } catch(e){}
   if (!personalAlunoId) { try { personalAlunoId = localStorage.getItem('movh_personal_aluno') || null; } catch(e){} }
-  if (!(mbAlunos || []).some(a => a.id === personalAlunoId)) personalAlunoId = (mbAlunos && mbAlunos[0]) ? mbAlunos[0].id : null;
+  if (!(mbAlunos || []).some(a => a.id === personalAlunoId)) { const p0 = personalLista()[0] || (mbAlunos && mbAlunos[0]); personalAlunoId = p0 ? p0.id : null; }
   personalPainel = null; if (pcQuerPainel) { personalPainel = 'aulas'; pcQuerPainel = false; } pcNovo = false;
   coletivasSujo = false; coletivasSemanaAtual = coletivasSegundaDaSemana(new Date()); coletivasDiaSel = null;
   if (!personalAlunoId) { coletivasData = {}; personalPainel = 'novo'; renderColetivas(); if (el) el.innerHTML = '<div class="cl-vazio">Nenhum aluno ainda. Use "＋ Novo aluno" acima.</div>'; return; }
@@ -3339,11 +3347,12 @@ function coletivasRenderModo(){
   const al = (mbAlunos || []).find(a => a.id === personalAlunoId);
   box.innerHTML = '<button type="button" class="btn ' + (per ? 'bs' : 'bp') + '" style="font-size:11px;padding:4px 10px" onclick="coletivasTrocarModo(\'coletivas\')">🤸 Coletivas</button>' +
     '<button type="button" class="btn ' + (per ? 'bp' : 'bs') + '" style="font-size:11px;padding:4px 10px" onclick="coletivasTrocarModo(\'personal\')">🏋️ Personal</button>' +
-    (per ? '<select style="width:auto;max-width:200px;font-size:12px;padding:4px 8px" onchange="personalTrocarAluno(this.value)">' + (mbAlunos || []).map(a => '<option value="' + escAttr(a.id) + '"' + (a.id === personalAlunoId ? ' selected' : '') + '>' + escAttr(a.nome || '') + (a.auth_id ? '' : ' ·') + '</option>').join('') + '</select>' +
+    (per ? personalLista().map(a => { const st = pcStatus(a.id); return '<button type="button" class="btn ' + (a.id === personalAlunoId ? 'bp' : 'bs') + '" style="font-size:11px;padding:4px 10px" onclick="personalTrocarAluno(\'' + escAttr(a.id) + '\')">' + escAttr(a.nome || '') + (st ? ' <small style="opacity:.75">' + st.dadas + '/' + st.total + '</small>' : '') + '</button>'; }).join('') +
+      '<button type="button" class="btn bs" style="font-size:11px;padding:4px 10px" title="Incluir um aluno já cadastrado (ou criar novo)" onclick="personalPainelToggle(\'novo\')">＋ Incluir</button>' +
       '<button type="button" class="btn ' + (personalPainel === 'aulas' ? 'bp' : 'bs') + '" style="font-size:11px;padding:4px 10px" title="Pacote e aulas dadas deste aluno" onclick="personalPainelToggle(\'aulas\')">📋 Aulas</button>' +
       '<button type="button" class="btn bs" style="font-size:11px;padding:4px 10px" title="Copia a semana (ou só o dia) para outro aluno" onclick="personalPainelToggle(\'copiar\')">👥 Copiar p/ outro aluno</button>' +
       '<details class="cl-more"><summary class="btn bs" style="font-size:11px;padding:4px 10px">⋯ Mais</summary><div class="cl-more-m">' +
-        '<button type="button" class="btn bs" onclick="personalPainelToggle(\'novo\')">＋ Novo aluno</button>' +
+        '<button type="button" class="btn bs" onclick="personalPainelToggle(\'novo\')">＋ Incluir aluno</button>' +
         ((al && !al.auth_id) ? '<button type="button" class="btn bs" title="Juntar este cadastro ao aluno que se cadastrou no app" onclick="personalPainelToggle(\'unificar\')">🔗 Unificar com cadastro do app</button>' : '') +
         '<button type="button" class="btn bs" onclick="coletivasCopiarLinkPublico()">🔗 Link de leitura (mostra todos os alunos)</button>' +
         '<button type="button" class="btn bs" title="Gera outro link e invalida o antigo" onclick="personalRegerarLink()">↻ Novo link</button>' +
@@ -3467,7 +3476,10 @@ function personalPainelHtml(al){
       '<button type="button" class="btn bp" style="font-size:11px;padding:4px 10px" onclick="personalCopiarPara()">Copiar</button>' +
       '<span style="flex-basis:100%;font-size:10.5px;color:var(--t3)">Vai para as mesmas datas e leva o que está na tela agora (mesmo sem salvar). Cargas e observações de cada aluno continuam separadas.</span></div>';
   }
-  if (personalPainel === 'novo') return '<div style="flex-basis:100%;display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:var(--cl);border-radius:10px;padding:8px"><input id="pn-nome" type="text" placeholder="Nome do aluno" style="flex:1 1 150px;font-size:12px"/><input id="pn-email" type="email" placeholder="E-mail (opcional)" style="flex:1 1 170px;font-size:12px"/><button type="button" class="btn bp" style="font-size:11px;padding:4px 10px" onclick="personalCriarAluno()">Criar</button><span style="flex-basis:100%;font-size:10.5px;color:var(--t3)">Só o nome já basta. Se informar o e-mail e o aluno se cadastrar no app com ele, o cadastro se junta sozinho.</span></div>';
+  if (personalPainel === 'novo') {
+    const dentro = new Set(personalLista().map(a => a.id)), fora = (mbAlunos || []).filter(a => !dentro.has(a.id));
+    return '<div style="flex-basis:100%;display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:var(--cl);border-radius:10px;padding:8px"><input id="pn-nome" type="text" list="pn-lista" placeholder="Buscar aluno cadastrado ou digitar novo nome" style="flex:1 1 190px;font-size:12px"/><datalist id="pn-lista">' + fora.map(a => '<option value="' + escAttr(a.nome || '') + '"></option>').join('') + '</datalist><input id="pn-email" type="email" placeholder="E-mail (só p/ novo, opcional)" style="flex:1 1 170px;font-size:12px"/><button type="button" class="btn bp" style="font-size:11px;padding:4px 10px" onclick="personalCriarAluno()">Incluir</button><span style="flex-basis:100%;font-size:10.5px;color:var(--t3)">Escolha um aluno da lista para incluir no Personal. Se o nome não existir, cria um cadastro novo (avisa se já houver nome parecido).</span></div>';
+  }
   if (personalPainel === 'unificar' && al) {
     const cand = (mbAlunos || []).filter(a => a.auth_id && a.id !== al.id);
     if (!cand.length) return '<div style="flex-basis:100%;font-size:11.5px;color:var(--t3);background:var(--cl);border-radius:10px;padding:8px">Ainda não há aluno com conta no app para juntar a "' + escAttr(al.nome || '') + '".</div>';
@@ -3480,11 +3492,18 @@ async function personalCriarAluno(){
   const nome = ((document.getElementById('pn-nome') || {}).value || '').trim();
   const email = ((document.getElementById('pn-email') || {}).value || '').trim().toLowerCase() || null;
   if (!nome) { notify('Digite o nome do aluno.'); return; }
+  const ex = (mbAlunos || []).find(a => mvKey(a.nome) === mvKey(nome));
+  if (ex) {
+    personalIds = personalIds || new Set(); personalIds.add(ex.id); personalAlunoId = ex.id; try { localStorage.setItem('movh_personal_aluno', ex.id); } catch(e){}
+    coletivasSujo = false; personalPainel = null; notify('✅ ' + ex.nome + ' incluído no Personal.'); personalCarregar(); return;
+  }
+  const sim = (mbAlunos || []).filter(a => { const k = mvKey(a.nome).split(' ')[0]; return k && k === mvKey(nome).split(' ')[0]; });
+  if (sim.length && !confirm('Já existe cadastro parecido: ' + sim.map(a => a.nome).join(', ') + '.\nCriar outro mesmo assim? (Cancelar para escolher o existente)')) return;
   try {
     const { data, error } = await mbClient.from('alunos').insert({ professor_id: mbProfessor.id, nome: nome, email: email }).select('id').maybeSingle();
     if (error) throw error;
     await mbCarregarAlunos();
-    if (data && data.id) { personalAlunoId = data.id; try { localStorage.setItem('movh_personal_aluno', data.id); } catch(e){} }
+    if (data && data.id) { personalAlunoId = data.id; personalIds = personalIds || new Set(); personalIds.add(data.id); try { localStorage.setItem('movh_personal_aluno', data.id); } catch(e){} }
     coletivasSujo = false; personalPainel = null;
     notify('✅ Aluno criado. Já pode montar o treino.');
     personalCarregar();
@@ -4428,7 +4447,7 @@ function personalPubRender(){
 }
 
 // ══ v59: Início (dashboard), barra superior, Notas, abas da Configuração, Aparência ══
-var MOVH_VER = 'v70.4 · 30/11';
+var MOVH_VER = 'v70.5 · 02/12';
 function verAplicar(){ const e = document.querySelector('.sb-ver'); if (e) e.textContent = MOVH_VER; }
 
 // ── Visual (Rubro-Negro translúcido | Clean | Clássico) e tema ──
