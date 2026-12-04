@@ -3341,6 +3341,19 @@ function personalTrocarAluno(id){
   personalAlunoId = id; try { localStorage.setItem('movh_personal_aluno', id); } catch(e){}
   personalCarregar();
 }
+// ── Jornada (docs/sistema-movh.md): ciclo de 12 semanas em 3 blocos + alavanca da semana. Ciclo 1 das coletivas começa em 07/12/2026.
+const JORNADA_INI = '2026-12-07';
+const JORNADA_SEM = [['Base','reps base e placar'],['Base','densidade'],['Base','carga ou variante'],['Base','reteste e alívio'],['Construção','carga'],['Construção','variante N2/N3'],['Construção','carga'],['Construção','reteste e alívio'],['Consolidação','densidade'],['Consolidação','ritmo'],['Consolidação','alívio'],['Consolidação','teste']];
+function jornadaHtml(semIso, ini, titulo){
+  const n = Math.floor(pcDif(semIso, ini) / 7) + 1;
+  const box = 'flex-basis:100%;background:var(--cl);border-radius:10px;padding:8px';
+  if (n < 1 || n > 12) return '<div style="' + box + ';font-size:11.5px;color:var(--t3)">' + titulo + ': fora do ciclo (a semana 1 começa em ' + ini.split('-').reverse().slice(0, 2).join('/') + ').</div>';
+  const cor = { 'Base': '#3580D8', 'Construção': '#8A5CD0', 'Consolidação': '#1A9E72' };
+  const cel = JORNADA_SEM.map((x, i) => '<span title="Semana ' + (i + 1) + ' · ' + x[0] + ' · ' + x[1] + '" style="flex:1;height:' + (i + 1 === n ? 12 : 8) + 'px;border-radius:3px;background:' + cor[x[0]] + ';opacity:' + (i + 1 === n ? 1 : (i + 1 < n ? .55 : .25)) + (i % 4 === 3 ? ';margin-right:5px' : '') + '"></span>').join('');
+  const w = JORNADA_SEM[n - 1];
+  return '<div style="' + box + '"><div style="display:flex;gap:3px;align-items:flex-end">' + cel + '</div><div style="font-size:11.5px;margin-top:6px"><b>' + titulo + ' · semana ' + n + ' de 12</b> · ' + w[0] + ' · alavanca: ' + w[1] + '</div></div>';
+}
+function colJornadaHtml(){ return jornadaHtml(pcIso(coletivasSemanaAtual || coletivasSegundaDaSemana(new Date())), JORNADA_INI, 'Coletivas'); }
 function coletivasRenderModo(){
   const box = document.getElementById('coletivas-modo'); if (!box) return;
   const per = coletivasModo === 'personal';
@@ -3359,7 +3372,7 @@ function coletivasRenderModo(){
         notasBtn('aluno', personalAlunoId, al ? al.nome : '') +
       '</div></details>' : '');
   const pn = document.getElementById('coletivas-painel');
-  if (pn) { pn.innerHTML = per ? personalPainelHtml(al) : ''; pn.style.display = (per && pn.innerHTML) ? 'block' : 'none'; }
+  if (pn) { pn.innerHTML = per ? personalPainelHtml(al) : colJornadaHtml(); pn.style.display = pn.innerHTML ? 'block' : 'none'; }
   const pgc = document.getElementById('page-coletivas'); if (pgc) pgc.classList.toggle('per', per);
   const t = document.getElementById('coletivas-titulo'), sb = document.getElementById('coletivas-sub'), lk = document.getElementById('coletivas-link-btn');
   if (t) t.textContent = per ? ('🏋️ Personal' + (al ? ' — ' + al.nome : '')) : '🤸 Aulas Coletivas';
@@ -4447,7 +4460,7 @@ function personalPubRender(){
 }
 
 // ══ v59: Início (dashboard), barra superior, Notas, abas da Configuração, Aparência ══
-var MOVH_VER = 'v70.5 · 02/12';
+var MOVH_VER = 'v70.6 · 03/12';
 function verAplicar(){ const e = document.querySelector('.sb-ver'); if (e) e.textContent = MOVH_VER; }
 
 // ── Visual (Rubro-Negro translúcido | Clean | Clássico) e tema ──
