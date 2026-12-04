@@ -42,6 +42,9 @@ Status: **resumo conferido** = li o resumo/página da revista, não o texto comp
 | Lesões no CrossFit, *German J Sports Med* 2021 (nº 7) | Taxa de lesão comparável a levantamento de peso e powerlifting. | Segurança do formato | resumo conferido |
 | HIFT em atletas, *PLOS ONE* 2024. doi:10.1371/journal.pone.0295531 | Efeitos positivos em força, potência e desempenho específico. | Método funcional de alta intensidade | resumo conferido |
 | Kettlebell: revisão NSCA 2014; scoping review *BMC Sports Sci Med Rehabil* 2019. doi:10.1186/s13102-019-0130-z; Falatic et al. 2015, *J Strength Cond Res* 29:1943-7. doi:10.1519/JSC.0000000000000845 | Melhora a potência; força e aptidão aeróbica têm evidência equívoca; snatch 15s/15s elevou VO2máx. | Swing/snatch nas coletivas; formato 40'/20' | resumo conferido |
+| Periodização com volume igualado, meta-análise, *Sports Med* 2022;52(7):1647-1666 (35 estudos) | Periodizado > não periodizado em força máxima (ES 0,31); hipertrofia sem diferença; ondulatória > linear em força só em treinados (ES 0,61, borderline), sem diferença em destreinados. | Escolher ondulação semanal para turma aberta; não prometer superioridade | resumo conferido (PubMed 35044672); autores não conferidos |
+| Kassiano et al. 2022, *J Strength Cond Res* 36(6):1753-1762 (8 estudos, 241 homens jovens) | Variação sistemática de exercícios pode ajudar hipertrofia regional e força; variação excessiva/aleatória e estímulo redundante podem atrapalhar. | Âncoras + rotativos; trocar âncora só na virada de bloco | resumo conferido (PubMed 35438660); só homens |
+| Feito et al. 2018, *Sports* 6(3):76. doi:10.3390/sports6030076 | Define HIFT (multimodal, funcional, alta intensidade escalada); variação constante; alerta de risco, individualização e benchmarks que fogem de princípios de força; sem prescrição de séries/reps. | Repertório de formatos das coletivas; cuidados de segurança | resumo conferido (PMC6162410, primeira parte do texto) |
 
 Formatos de WOD (for time, AMRAP, EMOM), acrescentado em 23/11:
 | Fonte | O que diz | Sustenta | Status |
@@ -66,6 +69,7 @@ Leitura honesta: o método funcional/CrossFit tem a evidência DIRETA mais fraca
 4. Livros: guardar só resumo próprio com capítulo/página; não copiar trechos.
 
 ## Diário de leitura (acrescentar no topo)
+- 03/12: lidos (resumo) meta-análise de periodização 2022, Kassiano 2022 (variação de exercícios) e Feito 2018 (HIFT) para a estrutura de coletivas em ciclos de 12 semanas (docs/coletivas-estrutura.md §4 e §7). Limites: nada disso prescreve circuito em grupo; a estrutura é hipótese a validar com os placares.
 - 14/11/2026: ciclo 2 / progressão após o 1º bloco: ACSM 2009 (posição oficial, progression models) e Williams 2017 (meta-análise periodizado × não periodizado, Sports Med 47:2083). Lidos por resumo; fonte de deload NÃO lida (página bloqueada). Detalhe em `docs/jornada-aluno.md` seção 6.
 - 14/11/2026: progressão de iniciantes na corrida (lacuna "gestão de carga"): NHS Couch to 5K, Buist 2008 (RCT, regra dos 10% não reduziu lesão), Nielsen 2014 (coorte, >30% em 2 sem sem diferença significativa). Lidos por resumo; detalhe em `docs/jornada-aluno.md` seção 4.
 - 09/11/2026: primeira curadoria (14 áreas de fonte acima). Nenhum texto completo lido.
