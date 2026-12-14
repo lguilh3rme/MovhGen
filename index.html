@@ -15485,7 +15485,7 @@ const aUI = {
     nao_identificou_hoje: 'Não foi possível identificar o treino de hoje.',
     confira_semana: 'Confira a semana completa abaixo.',
     dia_descanso_titulo: 'Hoje é dia de descanso',
-    dia_descanso_desc: 'Aproveite para recuperar — confira a semana completa se quiser adiantar algo.',
+    dia_descanso_desc: 'Aproveite para recuperar.',
     serie: 'série', series: 'séries',
     repeticao: 'repetição', repeticoes: 'repetições',
     ate: 'a',
@@ -15519,7 +15519,7 @@ const aUI = {
     nao_identificou_hoje: 'Couldn\\'t identify today\\'s workout.',
     confira_semana: 'Check the full week below.',
     dia_descanso_titulo: 'Today is a rest day',
-    dia_descanso_desc: 'Take the time to recover — check the full week if you want to get ahead.',
+    dia_descanso_desc: 'Take the time to recover.',
     serie: 'set', series: 'sets',
     repeticao: 'rep', repeticoes: 'reps',
     ate: 'to',
@@ -16435,7 +16435,7 @@ async function aBoot(sessionParam){
   // Verificar Anamnese (obrigatória no 1º acesso)
   // v60.2: as 7 consultas rodam em paralelo (antes eram em sequência); as não críticas falham em silêncio
   const _sf = function(p){ return Promise.resolve(p).then(function(r){ return r || { data: null }; }, function(){ return { data: null }; }); };
-  const [_rAn, _rPr, _rRg, _rRp, _rTe, _rEx, _rAv, _rCp] = await Promise.all([
+  const [_rAn, _rPr, _rRg, _rRp, _rTe, _rEx, _rAv, _rCp, _rDt] = await Promise.all([
     aClient.from('anamneses')
     .select('id, tipo, respostas, solicitado_em')
     .eq('aluno_id', aAlunoRow.id)
@@ -16468,8 +16468,13 @@ async function aBoot(sessionParam){
     .order('created_at', { ascending: false })),
     _sf(aClient.from('exercicios')
     .select('nome, nome_pt, carga_padrao')
-    .eq('professor_id', aAlunoRow.professor_id))
+    .eq('professor_id', aAlunoRow.professor_id)),
+    _sf(aClient.from('rpe_sessoes')
+    .select('criado_em').eq('aluno_id', aAlunoRow.id)
+    .gte('criado_em', new Date(Date.now() - 21*24*60*60*1000).toISOString()))
   ]);
+  aDatasTreinadas = new Set(((_rDt && _rDt.data) || []).map(function(x){ return aDataParaChave(new Date(x.criado_em)); }));
+  ((_rRg && _rRg.data) || []).forEach(function(x){ if (x.data_sessao) aDatasTreinadas.add(String(x.data_sessao).slice(0,10)); });
   const { data: anamneses } = _rAn;
   // carga padrão por sexo: sexo da anamnese mais recente que o tenha respondido (sem sexo = sem sugestão padrão)
   try {
@@ -17607,6 +17612,7 @@ async function aRegistrarSessaoConcluidaSeNecessario(){
     }).select('id').single();
     if (error || !data) throw error || new Error('sem retorno');
     aSessaoRegistroId = data.id;
+    aDatasTreinadas.add(aDataParaChave(new Date()));
     aSessaoSalvar();
     const elOk = document.getElementById('sc-registro-status');
     if (elOk) {
@@ -18397,6 +18403,36 @@ function aExecutarDiaSubstituto(){
   const cont = document.getElementById('tDashConteudo');
   if (cont) cont.innerHTML = aMontarDashboardHoje(aSemanasAtual, aAgendaAtual);
 }
+// Dia sem treino: não sugere adiantar. Só oferece recuperar quando um treino
+// desta semana (segunda em diante) passou sem registro.
+let aDatasTreinadas = new Set();
+function aResumoDescanso(semana){
+  const hoje = new Date(); hoje.setHours(0,0,0,0);
+  const ref = aDataSelecionadaISO ? new Date(aDataSelecionadaISO + 'T00:00:00') : hoje;
+  const pos = function(dow){ return (dow + 6) % 7; };
+  const posRef = pos(ref.getDay());
+  const marcados = (semana.dias || []).map(function(d){ const n = aDiaSemanaEfetivo(d); return { d: d, p: pos(DIAS_SEMANA_ORDEM.indexOf(n)), nome: n }; })
+    .filter(function(x){ return x.nome; }).sort(function(a,b){ return a.p - b.p; });
+  const prox = marcados.find(function(x){ return x.p > posRef; }) || marcados[0] || null;
+  const res = { proximo: prox ? prox.nome : null, pendente: null, emDia: false };
+  // só vale para hoje e para quem costuma registrar o treino no app
+  if (aDataSelecionadaISO || !aDatasTreinadas.size) return res;
+  const inicio = aProtoAtual && aProtoAtual.data_inicio ? new Date(aProtoAtual.data_inicio + 'T00:00:00') : null;
+  const segunda = aAddDias(hoje, -posRef);
+  const chave = function(p){ return aDataParaChave(aAddDias(segunda, p)); };
+  const passados = marcados.filter(function(x){ return x.p < posRef && (!inicio || aAddDias(segunda, x.p) >= inicio); });
+  let feitos = 0;
+  for (let i = 0; i <= posRef; i++) if (aDatasTreinadas.has(chave(i))) feitos++;
+  if (feitos < passados.length) res.pendente = passados.find(function(x){ return !aDatasTreinadas.has(chave(x.p)); }) || null;
+  else res.emDia = passados.length > 0;
+  return res;
+}
+function aFazerPendente(id){
+  aDiaSubstituto = id;
+  const cont = document.getElementById('tDashConteudo');
+  if (cont) cont.innerHTML = aMontarDashboardHoje(aSemanasAtual, aAgendaAtual);
+  aSessaoRestaurar();
+}
 function aMontarDashboardHoje(semanas, agenda){
   const dataCompacta = aDataCompacta();
 
@@ -18416,24 +18452,33 @@ function aMontarDashboardHoje(semanas, agenda){
     usandoSubstituto = !!diaHoje;
   }
   if (!diaHoje) {
+    const en = aLang === 'en';
+    const r = aResumoDescanso(semanaAtual);
+    const nomeDia = function(n){ return String(aDiaExibicao(n)).toLowerCase(); };
+    const proximo = r.proximo ? (en ? 'Next: ' : 'Próximo: ') + nomeDia(r.proximo) : '';
+    let card;
+    if (r.pendente) {
+      const dia = nomeDia(r.pendente.nome);
+      card = '<div class="dash-empty"><div class="ic">🔁</div><b>' + (en ? 'No record for ' + dia + ' yet' : 'O treino de ' + dia + ' ficou sem registro') + '</b><br>' +
+        (en ? 'You can do it today and keep the rest of the week.' : 'Dá para fazer hoje e manter o resto da semana.') +
+        '<button class="btn bs" style="width:100%;margin-top:12px;padding:10px" onclick="aFazerPendente(\\'' + aEsc(r.pendente.d.id) + '\\')">' + (en ? 'Do the ' + dia + ' workout' : 'Fazer o treino de ' + dia) + '</button>' +
+        '<div style="font-size:12px;color:var(--t3);margin-top:10px">' + (en ? 'Or rest. ' : 'Ou descanse. ') + proximo + '</div></div>';
+    } else {
+      card = '<div class="dash-empty"><div class="ic">😌</div>' + aT('dia_descanso_titulo') + '<br>' + (r.emDia ? (en ? 'You are on track this week. ' : 'Sua semana está em dia. ') : '') + aT('dia_descanso_desc') +
+        (proximo ? '<div style="margin-top:10px;font-weight:700">' + proximo + '</div>' : '') + '</div>';
+    }
+    // treinar fora da rotina continua possível, mas recolhido (sem sugerir)
     const opcoesSub = (semanaAtual.dias || []).map(d => '<option value="' + aEsc(d.id) + '">' + aEsc(d.nome) + '</option>').join('');
-    // Nem todo dia sem treino previsto é "descanso de propósito" — às vezes a
-    // rotina muda na semana e o aluno quer/precisa treinar mesmo assim. Deixa
-    // escolher um treino de outro dia pra rodar hoje, sem perder o controle
-    // de que dia realmente foi feito (a sessão é registrada com a data de
-    // hoje, não a do dia copiado).
     const seletorSub = opcoesSub ? (
-      '<div style="margin-top:14px;max-width:320px;margin-left:auto;margin-right:auto">' +
-        '<div style="font-size:11px;color:var(--t3);margin-bottom:6px">' + (aLang==='en'?'Want to run a different workout today anyway?':'Saiu da rotina? Dá pra puxar outro treino pra hoje mesmo assim:') + '</div>' +
-        '<select id="dia-substituto-sel" style="font-size:12px;padding:7px 9px;width:100%;margin-bottom:8px"><option value="">' + (aLang==='en'?'— choose a workout —':'— escolher um treino —') + '</option>' + opcoesSub + '</select>' +
-        '<button class="btn bs" style="width:100%;font-size:12px;padding:8px" onclick="aExecutarDiaSubstituto()">' + (aLang==='en'?'▶ Run this workout today':'▶ Executar este treino hoje') + '</button>' +
-      '</div>'
+      '<details style="margin:12px auto 0;max-width:320px;text-align:center"><summary style="font-size:12px;color:var(--t3);cursor:pointer">' + (en ? 'I want to train anyway' : 'Quero treinar mesmo assim') + '</summary>' +
+        '<select id="dia-substituto-sel" style="font-size:12px;padding:7px 9px;width:100%;margin:8px 0"><option value="">' + (en ? '— choose a workout —' : '— escolher um treino —') + '</option>' + opcoesSub + '</select>' +
+        '<button class="btn bs" style="width:100%;font-size:12px;padding:8px" onclick="aExecutarDiaSubstituto()">' + (en ? '▶ Run this workout today' : '▶ Executar este treino hoje') + '</button>' +
+      '</details>'
     ) : '';
     return aMontarLinhaBadges(semanaAtual) +
       aMontarCardFase(semanaAtual, agenda.semanaDentroFase, 'dash') +
       aMontarTimelinePeriodizacao(semanas, agenda.semanaGlobal, 'dash') +
-      '<div class="dash-empty"><div class="ic">😌</div>' + aT('dia_descanso_titulo') + '<br>' + aT('dia_descanso_desc') + '</div>' +
-      seletorSub;
+      card + seletorSub;
   }
 
   let h = aMontarLinhaBadges(semanaAtual);
