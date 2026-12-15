@@ -7,7 +7,7 @@ E=lambda n,s,r="1'":{'nome':n,'series':s,'rest':r}
 SEM={'nome':'Base','fase':'base','dias':[{'nome':'Lower','blocos':[{'id':'pri','exercicios':[E('Leg Press','3×10-12',"2'"),E('Elevação Lateral','3×10-12')]}]},{'nome':'Pull','blocos':[{'id':'pri','exercicios':[E('Supino Maquina','3×10-12',"2'"),E('Rosca Direta','3×10-12')]}]}]}
 JS="""([sem,ctx])=>{ const r=pfProgredir(JSON.parse(JSON.stringify(sem)),{fase:'base',nome:'Base'},ctx); return r; }"""
 JS2="""([sem,ctx])=>{ const s=JSON.parse(JSON.stringify(sem)); const al=pfProgredir(s,{fase:'base',nome:'Base'},ctx); return {s:s,al:al}; }"""
-H="""(args)=>{ const [ini,hoje,comRasc]=args; const a={id:'a1',nome:'Iasmim Santos',ativo:true,protocoloAtivo:{id:'p0',data_inicio:ini,conteudo:{semanas:[{nome:'Base',duracaoSemanas:6,dias:[]}]}},protosInativos:comRasc?[{id:'r1',nome:'Treino v2 (rascunho)',data_inicio:hoje}]:[],registrosCarga:[],rpeMes:[]}; return homeVencerHTML([a]); }"""
+H="""(args)=>{ const [ini,hoje,comRasc]=args; const a={id:'a1',nome:'Iasmim Santos',ativo:true,protocoloAtivo:{id:'p0',data_inicio:ini,conteudo:{semanas:[{nome:'Base',duracaoSemanas:6,dias:[]}]}},protosInativos:comRasc?[{id:'r1',nome:'Treino v2 (rascunho)',data_inicio:hoje}]:[],registrosCarga:[],rpeMes:[]}; mbPainelAlunos=[a]; return homeTreinosHTML([a]); }"""
 with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page(); errs=[]
     pg.on('pageerror',lambda e:errs.append(str(e)))
@@ -23,7 +23,7 @@ with sync_playwright() as p:
     R2=pg.evaluate(JS2,[SEM,{'dor':True,'ader':90,'sobe':[],'joelho':False}])['s']
     assert not any(e.get('_troca') for d in R2['dias'] for b in d['blocos'] for e in b['exercicios']) and R2['dias'][0]['blocos'][0]['exercicios'][0]['series']=='4×8-10'; print('OK com dor: progride a carga/reps mas não troca variante')
     h1=pg.evaluate(H,[ini,hoje,True]); h0=pg.evaluate(H,[ini,hoje,False])
-    import re; assert re.search(r'Revisar(<span[^>]*>)? rascunho',h1) and 'Próxima fase</button>' not in h1 and '✨ Próxima fase' in h0,(h1[:200],h0[:200]); print('OK Início: com rascunho mostra Revisar rascunho; sem, Próxima fase')
+    import re; assert '>Revisar</button>' in h1 and 'Próx. fase' not in h1 and '>Próx. fase</button>' in h0,(h1[:200],h0[:200]); print('OK Início: com rascunho mostra Revisar; sem, Próx. fase')
     D=pg.evaluate(JS2,[SEM,{'dor':False,'ader':90,'sobe':[],'joelho':False,'deload':['RPE 9 e 9 nas 2 últimas sessões']}])
     assert D['s']['fase']=='deload' and D['s']['duracaoSemanas']==1 and D['s']['dias'][0]['blocos'][0]['exercicios'][0]['series']=='2×10-12',D['s']['dias'][0]['blocos'][0]['exercicios'][0]; print('OK deload reativo: 1 sem, séries x0,6')
     assert not any(e.get('_troca') for d in D['s']['dias'] for b in d['blocos'] for e in b['exercicios']); print('OK deload não troca variante')
