@@ -955,6 +955,39 @@ body.rn .hm-hero{background:linear-gradient(135deg,color-mix(in srgb,var(--P) 26
 .page.active{padding-bottom:76px!important}.notif{bottom:72px}#bulkbar{bottom:64px}
 }
 @media print{#mobnav{display:none}}
+.hg:empty{display:none}.hm-2c>div{min-width:0}
+@media(min-width:1100px){
+#home-grid.hm-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);align-items:start;gap:12px}
+.hg-hero{grid-column:1;grid-row:1}.hg-ag{grid-column:1;grid-row:2}.hg-no{grid-column:1;grid-row:3}
+.hg-tar{grid-column:2;grid-row:1/4}.hg-ac{grid-column:3;grid-row:1/3}.hg-pac{grid-column:3;grid-row:3}.hg-tr{grid-column:1/-1;grid-row:4}
+.hm-2c{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.hm-trl{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:8px;max-height:none;overflow:visible}
+.hm-tr{border:1px solid var(--bd)!important;border-radius:12px;padding:9px 12px;background:var(--cl)}
+.hm-tr:hover{border-color:color-mix(in srgb,var(--P) 55%,var(--bd))!important}
+.hm-hero>b{font-size:17px}
+}
+/* ── Modo TV ── */
+#tv{position:fixed;inset:0;z-index:2000;background:#090a0f;color:#f3f3f6;display:none;flex-direction:column;padding:2.2vh 2.6vw;font-family:var(--font-d,inherit);cursor:default}
+#tv.on{display:flex}#tv.idle{cursor:none}#tv.idle .tv-ctl{opacity:0;pointer-events:none}
+body.tv-on{overflow:hidden}
+.tv-top{display:flex;align-items:center;gap:2vw;min-height:0}.tv-ti{flex:1;min-width:0}.tv-ti h1{font-size:4.4vh;line-height:1.1;margin:0}.tv-ti small{font-size:2.3vh;color:#9a9ca8}
+.tv-chips{display:flex;gap:.8vh;flex-wrap:wrap;margin-top:1vh}.tv-chips button{font:inherit;font-size:2vh;padding:.5vh 1.2vh;border-radius:99px;border:1px solid #2c2f3a;background:none;color:#c4c6d0;cursor:pointer}.tv-chips button.on{background:#f3f3f6;color:#090a0f;border-color:#f3f3f6}
+.tv-rd{text-align:center;line-height:1}.tv-rd b{display:block;font-size:7vh}.tv-rd small{font-size:2vh;color:#9a9ca8}
+.tv-ring{--p:0;--c:#d8202f;width:var(--sz,24vh);height:var(--sz,24vh);border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),#232632 0);display:grid;place-items:center;flex:none}
+.tv-ring>div{width:82%;height:82%;border-radius:50%;background:#090a0f;display:grid;place-items:center;text-align:center}
+.tv-ring .tm{font-size:calc(var(--sz,24vh)*.27);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}.tv-ring .fz{font-size:calc(var(--sz,24vh)*.085);font-weight:600;color:var(--c)}
+.tv-body{flex:1;min-height:0;margin:2vh 0}
+.tv-a{column-gap:1.6vw;height:100%;overflow:hidden}.tv-blk{break-inside:avoid;margin-bottom:1.6vh;background:#13151d;border:1px solid #232632;border-top:.6vh solid var(--bc,#3580D8);border-radius:1.6vh;padding:1.2vh 1.4vw;cursor:pointer}
+.tv-blk h2{font-size:calc(var(--u)*.55);margin:0 0 .6vh;color:var(--bc,#9a9ca8);font-weight:700}
+.tv-ex{display:flex;align-items:baseline;gap:1.2vw;padding:calc(var(--u)*.14) .6vw;border-radius:1vh;font-size:var(--u);line-height:1.15}
+.tv-ex b{flex:none;min-width:3.4em;color:#ff5a66;font-variant-numeric:tabular-nums}.tv-ex span{min-width:0;font-weight:600}.tv-ex.now{background:#3a0d14;outline:.35vh solid #d8202f}.tv-ex.done{opacity:.4}
+.tv-b{display:grid;gap:1.6vh 1.4vw;height:100%}.tv-card{background:#13151d;border:1px solid #232632;border-radius:2vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:1vh 1vw}
+.tv-card b{font-size:11vh;line-height:1.05;color:#ff5a66}.tv-card span{font-size:3.8vh;font-weight:600}.tv-card small{font-size:2.2vh;color:#9a9ca8}.tv-card.now{background:#3a0d14;border-color:#d8202f;box-shadow:0 0 0 .4vh #d8202f}
+.tv-c{display:grid;grid-template-columns:1.7fr 1fr;gap:3vw;height:100%}.tv-cur{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.tv-cur small{font-size:3vh;color:#ff5a66;font-weight:600}.tv-cur b{font-size:25vh;line-height:1;color:#ff5a66}.tv-cur span{font-size:9vh;font-weight:700;line-height:1.1}
+.tv-side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh}.tv-nx{width:100%;display:flex;flex-direction:column;gap:1vh}.tv-nx div{display:flex;gap:1.2vw;background:#13151d;border-radius:1.4vh;padding:1.3vh 1.4vw;font-size:3.2vh}.tv-nx b{color:#ffa35a;min-width:3.2em}
+.tv-ctl{display:flex;gap:1vh;flex-wrap:wrap;align-items:center;transition:opacity .3s;font-size:1.9vh}
+.tv-ctl button,.tv-ctl select,.tv-ctl input{font:inherit;color:#f3f3f6;background:#171a24;border:1px solid #2c2f3a;border-radius:1vh;padding:.9vh 1.4vh}.tv-ctl button{cursor:pointer}.tv-ctl button.on{background:#d8202f;border-color:#d8202f}.tv-ctl input{width:5.4em}.tv-ctl label{display:flex;gap:.6vh;align-items:center;color:#9a9ca8}.tv-ctl .sp{flex:1}
+@media(prefers-reduced-motion:no-preference){.tv-card.now,.tv-ex.now{transition:background .25s}}
 @media(max-width:700px){
 #page-alunos .pg-sub,#page-coletivas .pg-sub{display:none}
 #page-alunos .pg-head,#page-coletivas .pg-head{flex-direction:column;align-items:stretch;gap:6px;margin-bottom:8px}
@@ -1600,6 +1633,7 @@ body.rn .hm-hero{background:linear-gradient(135deg,color-mix(in srgb,var(--P) 26
   <div class="pg-head">
     <div><div class="pg-title" id="coletivas-titulo">🤸 Aulas Coletivas</div><div class="pg-sub" id="coletivas-sub">Cada dia é independente — defina o treino de uma data específica, sem repetir automaticamente nas outras semanas. Sem vídeo, só a lista de blocos/exercícios pra quem vai dar a aula. Fica salvo no banco e pode ser mostrado no app pra alunos específicos (aba Alunos → botão 🤸).</div></div>
     <div style="display:flex;gap:6px;align-self:flex-start">
+      <button class="btn bs" onclick="tvAbrir()" title="Tela cheia para a TV: lista, estações ou foco, com cronômetro">📺 Modo TV</button>
       <button class="btn bs" id="coletivas-link-btn" onclick="coletivasCopiarLinkPublico()" title="Link público das aulas coletivas (sem login)">🔗 Copiar link</button>
       <button class="btn bs" onclick="coletivasAbrirColar()">📋 Colar plano da semana</button>
       <button class="btn bs" onclick="coletivasAbrirColar();setTimeout(function(){var u=document.getElementById('col-docs-url');if(u&&u.value)mbImportarDocs('col-docs-url','col-docs-btn','coletivas-colar-texto',coletivasPreviewColar);else if(u)u.focus();},60)">📄 Importar do Docs</button>
@@ -3711,6 +3745,105 @@ function coletivasIrParaData(key){
 let coletivasDiaSel = null;
 function coletivasAuto(el){ el.style.height = 'auto'; el.style.height = Math.max(el.scrollHeight + 2, parseInt(el.dataset.min || '60', 10)) + 'px'; }
 function coletivasSelDia(key){ coletivasDiaSel = key; renderColetivas(); }
+// ══ Modo TV das aulas (só no Gerador; tela cheia): 3 formatos + cronômetro por intervalos ou por reps ══
+var TV={lay:'a',modo:'tempo',w:40,t:15,d:60,r:3,pre:10,som:true,all:true,bi:0,key:'',bl:[],steps:[],k:0,acc:0,ini:0,rod:false,tick:null,splits:[],idle:null,fs:false};
+function tvCfg(sv){try{if(sv)localStorage.setItem('movh-tv-v1',JSON.stringify({lay:TV.lay,modo:TV.modo,w:TV.w,t:TV.t,d:TV.d,r:TV.r,som:TV.som}));else{const o=JSON.parse(localStorage.getItem('movh-tv-v1')||'{}');Object.keys(o).forEach(k=>{TV[k]=o[k];});}}catch(e){}}
+function tvAbrir(key){
+  key=key||(typeof coletivasDiaSel!=='undefined'&&coletivasDiaSel)||coletivasDateKey(new Date());
+  const src=(typeof coletivasData==='object'&&coletivasData&&coletivasData[key])||(typeof homeAg==='object'&&homeAg&&homeAg.col&&homeAg.col[key])||[];
+  const bl=src.filter(b=>(b.exercicios||[]).length);
+  if(!bl.length){notify('Essa data ainda não tem aula montada.');return;}
+  tvCfg();TV.key=key;TV.bl=bl;
+  let bi=bl.findIndex(b=>/metcon|funcional|circuito|principal|forca|força/i.test(b.nome||'')&&b.exercicios.length>1);
+  if(bi<0){bi=0;bl.forEach((b,i)=>{if(b.exercicios.length>bl[bi].exercicios.length)bi=i;});}
+  TV.bi=bi;TV.all=true;tvReset();
+  let o=document.getElementById('tv');if(!o){o=document.createElement('div');o.id='tv';document.body.appendChild(o);o.addEventListener('mousemove',tvIdle);o.addEventListener('click',tvIdle);}
+  o.classList.add('on');document.body.classList.add('tv-on');
+  try{if(o.requestFullscreen){TV.fs=false;o.requestFullscreen().then(()=>{TV.fs=true;}).catch(()=>{});}}catch(e){}
+  document.addEventListener('keydown',tvKey);document.addEventListener('fullscreenchange',tvFsChange);
+  tvRender();tvIdle();
+}
+function tvFsChange(){if(TV.fs&&!document.fullscreenElement)tvFechar();}
+function tvFechar(){clearInterval(TV.tick);TV.rod=false;const o=document.getElementById('tv');if(o)o.classList.remove('on');document.body.classList.remove('tv-on');document.removeEventListener('keydown',tvKey);document.removeEventListener('fullscreenchange',tvFsChange);TV.fs=false;try{if(document.fullscreenElement)document.exitFullscreen();}catch(e){}}
+function tvIdle(){const o=document.getElementById('tv');if(!o)return;o.classList.remove('idle');clearTimeout(TV.idle);TV.idle=setTimeout(()=>{if(o.classList.contains('on')&&TV.rod)o.classList.add('idle');},3500);}
+function tvKey(e){
+  if(e.target&&/INPUT|SELECT/.test(e.target.tagName)&&e.key!=='Escape')return;
+  if(e.key===' '){e.preventDefault();tvPlay();}else if(e.key==='Enter'||e.key==='ArrowRight'){e.preventDefault();tvProx();}else if(e.key==='ArrowLeft'){tvAnt();}
+  else if(e.key==='1'||e.key==='2'||e.key==='3'){TV.lay='abc'[+e.key-1];tvCfg(1);tvRender();}else if(e.key==='Escape'){tvFechar();}
+  tvIdle();
+}
+function tvSteps(){
+  const n=TV.bl[TV.bi].exercicios.length,S=[];
+  if(TV.pre>0)S.push({t:'prep',i:0,r:1,dur:TV.pre});
+  for(let r=1;r<=TV.r;r++){
+    if(TV.modo==='reps')S.push({t:'trab',i:-1,r:r,dur:0});
+    else for(let i=0;i<n;i++){S.push({t:'trab',i:i,r:r,dur:TV.w});if(i<n-1&&TV.t>0)S.push({t:'trans',i:i+1,r:r,dur:TV.t});}
+    if(r<TV.r&&TV.d>0)S.push({t:'desc',i:0,r:r+1,dur:TV.d});
+  }
+  S.push({t:'fim',i:-1,r:TV.r,dur:0});return S;
+}
+function tvReset(){clearInterval(TV.tick);TV.rod=false;TV.steps=tvSteps();TV.k=0;TV.acc=0;TV.splits=[];}
+function tvEl(){return TV.acc+(TV.rod?Date.now()-TV.ini:0);}
+function tvBip(k){if(!TV.som)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;TV.ac=TV.ac||new C();const a=TV.ac,o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);const d=k==='tick'?.12:.4;o.frequency.value={tick:880,go:1320,low:520,fim:660}[k]||880;g.gain.setValueAtTime(.3,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.start();o.stop(a.currentTime+d);}catch(e){}}
+function tvPlay(){
+  if(TV.steps[TV.k].t==='fim'){tvReset();}
+  if(TV.rod){TV.acc=tvEl();TV.rod=false;clearInterval(TV.tick);}else{TV.ini=Date.now();TV.rod=true;TV.tick=setInterval(tvTick,200);tvBip('low');}
+  tvRender();
+}
+function tvIr(k){TV.k=Math.max(0,Math.min(TV.steps.length-1,k));TV.acc=0;TV.ini=Date.now();TV.bipK='';const s=TV.steps[TV.k];
+  if(s.t==='fim'){TV.rod=false;clearInterval(TV.tick);tvBip('fim');}else tvBip(s.t==='trab'?'go':'low');tvRender();}
+function tvProx(){const s=TV.steps[TV.k];if(s.t==='trab'&&s.dur===0)TV.splits.push(tvEl());tvIr(TV.k+1);}
+function tvAnt(){tvIr(TV.k-1);}
+function tvTick(){
+  const s=TV.steps[TV.k];if(!s)return;
+  if(s.dur>0){const rest=s.dur*1000-tvEl(),sec=Math.ceil(rest/1000),kk=sec+':'+TV.k;
+    if(sec<=3&&sec>0&&TV.bipK!==kk){TV.bipK=kk;tvBip('tick');}
+    if(rest<=0){tvProx();return;}}
+  tvDraw();
+}
+function tvFmt(ms){const t=Math.max(0,Math.ceil(ms/1000));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');}
+function tvFase(s){return {prep:['Prepare-se','#8a8d9a'],trab:['Trabalho','#d8202f'],trans:['Troca','#ffa35a'],desc:['Descanso','#2A9DB5'],fim:['Fim','#1fb583']}[s.t];}
+function tvRingHtml(sz){return '<div class="tv-ring" id="tv-ring" style="--sz:'+sz+'"><div><div><div class="tm" id="tv-tm"></div><div class="fz" id="tv-fz"></div></div></div></div>';}
+function tvDraw(){
+  const s=TV.steps[TV.k],r=document.getElementById('tv-ring');if(!s||!r)return;
+  const f=tvFase(s),el=tvEl();let pct=0,txt;
+  if(s.dur>0){pct=Math.min(100,100*el/(s.dur*1000));txt=tvFmt(s.dur*1000-el);}else if(s.t==='fim'){pct=100;txt='✓';}else{txt=tvFmt(el).replace(/^/,'');pct=100;}
+  if(s.dur===0&&s.t==='trab'){txt=Math.floor(el/60000)+':'+String(Math.floor(el/1000)%60).padStart(2,'0');}
+  r.style.setProperty('--p',pct);r.style.setProperty('--c',f[1]);
+  document.getElementById('tv-tm').textContent=txt;document.getElementById('tv-fz').textContent=f[0];
+}
+function tvRepsTxt(e){return colSRTxt(e)||'•';}
+function tvExRows(b,now,u){return b.exercicios.map((e,i)=>'<div class="tv-ex'+(now===i?' now':'')+'"><b>'+escAttr(tvRepsTxt(e))+'</b><span>'+escAttr(e.nome||'')+'</span></div>').join('');}
+function tvRender(){
+  const o=document.getElementById('tv');if(!o)return;
+  const s=TV.steps[TV.k],bl=TV.bl,b=bl[TV.bi],now=s.t==='fim'?-1:s.i;
+  const d=new Date(TV.key+'T12:00:00'),tit=(bl[0].foco||'')||'Aula coletiva';
+  const lab=COLETIVAS_DOW_LABEL[d.getDay()]+', '+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
+  const chips=(TV.lay==='a'?'<button type="button" class="'+(TV.all?'on':'')+'" onclick="TV.all=true;tvRender()">Aula toda</button>':'')+bl.map((x,i)=>'<button type="button" class="'+((!TV.all||TV.lay!=='a')&&i===TV.bi?'on':'')+'" onclick="tvSel('+i+')">'+escAttr(x.nome||'Bloco')+'</button>').join('');
+  const rd=TV.modo==='reps'&&TV.splits.length?'<small>'+TV.splits.map((m,i)=>'R'+(i+1)+' '+tvFmt(m)).join(' · ')+'</small>':'';
+  const rnd='<div class="tv-rd"><small>Round</small><b>'+Math.min(s.r,TV.r)+'/'+TV.r+'</b>'+rd+'</div>';
+  let body;
+  if(TV.lay==='a'){
+    const vis=TV.all?bl:[b],tot=vis.reduce((a,x)=>a+x.exercicios.length,0),cols=tot<=6?1:tot<=14?2:3,rows=Math.ceil(tot/cols)+vis.length/cols*1.1;
+    const u=Math.max(2.4,Math.min(6.4,74/(rows*1.5)));
+    body='<div class="tv-a" style="column-count:'+cols+';--u:'+u+'vh">'+vis.map(x=>{const i=bl.indexOf(x);return '<div class="tv-blk" style="--bc:'+(colCorAuto(x)||'#d8202f')+'" onclick="tvSel('+i+',1)"><h2>'+escAttr(x.nome||'Bloco')+'</h2>'+tvExRows(x,i===TV.bi?now:-1)+'</div>';}).join('')+'</div>';
+  }else if(TV.lay==='b'){
+    const n=b.exercicios.length,c=n<=2?n:n<=4?2:3;
+    body='<div class="tv-b" style="grid-template-columns:repeat('+c+',1fr)">'+b.exercicios.map((e,i)=>'<div class="tv-card'+(now===i?' now':'')+'"><small>Estação '+(i+1)+'</small><b>'+escAttr(tvRepsTxt(e))+'</b><span>'+escAttr(e.nome||'')+'</span></div>').join('')+'</div>';
+  }else{
+    if(now<0&&s.t!=='fim'&&TV.modo==='reps'||s.t==='fim'){body='<div class="tv-a" style="column-count:1;--u:'+Math.max(2.8,Math.min(7,72/(b.exercicios.length*1.6)))+'vh"><div class="tv-blk" style="--bc:'+(colCorAuto(b)||'#d8202f')+'"><h2>'+escAttr(b.nome||'')+'</h2>'+tvExRows(b,-1)+'</div></div>';}
+    else{const i=Math.max(0,now),e=b.exercicios[i],nx=b.exercicios.slice(i+1,i+4);
+      body='<div class="tv-c"><div class="tv-cur"><small>'+(s.t==='trans'?'Troca · ':'')+'Movimento '+(i+1)+' de '+b.exercicios.length+'</small><b>'+escAttr(tvRepsTxt(e))+'</b><span>'+escAttr(e.nome||'')+'</span></div><div class="tv-side">'+tvRingHtml('34vh')+(nx.length?'<div class="tv-nx">'+nx.map(x=>'<div><b>'+escAttr(tvRepsTxt(x))+'</b>'+escAttr(x.nome||'')+'</div>').join('')+'</div>':'')+'</div></div>';}
+  }
+  const inp=(k,l,mx)=>'<label>'+l+'<input type="number" min="0" max="'+mx+'" value="'+TV[k]+'" onchange="TV.'+k+'=Math.max(0,+this.value||0);tvCfg(1);tvReset();tvRender()"></label>';
+  const lay=(k,l)=>'<button type="button" class="'+(TV.lay===k?'on':'')+'" onclick="TV.lay=\''+k+'\';tvCfg(1);tvRender()">'+l+'</button>';
+  o.innerHTML='<div class="tv-top"><div class="tv-ti"><h1>'+escAttr(tit)+'</h1><small>'+lab+'</small><div class="tv-chips">'+chips+'</div></div>'+rnd+(TV.lay==='c'&&body.indexOf('tv-cur')>0?'':tvRingHtml('24vh'))+'</div><div class="tv-body">'+body+'</div>'+
+    '<div class="tv-ctl">'+lay('a','Lista')+lay('b','Estações')+lay('c','Foco')+'<select onchange="TV.modo=this.value;tvCfg(1);tvReset();tvRender()"><option value="tempo"'+(TV.modo==='tempo'?' selected':'')+'>Por tempo</option><option value="reps"'+(TV.modo==='reps'?' selected':'')+'>Por reps (toque p/ round)</option></select>'+
+    (TV.modo==='tempo'?inp('w','Trabalho s',600)+inp('t','Troca s',120):'')+inp('d','Descanso s',600)+inp('r','Rounds',20)+
+    '<span class="sp"></span><button type="button" onclick="tvAnt()" title="Anterior (←)">⏮</button><button type="button" class="'+(TV.rod?'':'on')+'" onclick="tvPlay()" title="Espaço">'+(TV.rod?'⏸ Pausar':'▶ Iniciar')+'</button><button type="button" onclick="tvProx()" title="Próximo (Enter)">'+(TV.modo==='reps'&&s.t==='trab'?'✔ Round feito':'⏭')+'</button><button type="button" onclick="tvReset();tvRender()">↺</button><button type="button" onclick="TV.som=!TV.som;tvCfg(1);tvRender()">'+(TV.som?'🔊':'🔇')+'</button><button type="button" onclick="tvFechar()">✕ Sair</button></div>';
+  tvDraw();
+}
+function tvSel(i,all){TV.bi=i;TV.all=!!all&&TV.lay==='a';tvReset();tvRender();}
 // Link público das coletivas (sem login): <URL do app>/coletivas — lido pela função get_coletivas_publico.
 function personalBaseUrl(){
   const l = window.location;
@@ -4507,7 +4640,7 @@ function personalPubRender(){
 }
 
 // ══ v59: Início (dashboard), barra superior, Notas, abas da Configuração, Aparência ══
-var MOVH_VER = 'v70.8 · 14/12';
+var MOVH_VER = 'v70.9 · 15/12';
 function verAplicar(){ const e = document.querySelector('.sb-ver'); if (e) e.textContent = MOVH_VER; }
 
 // ── Visual (Rubro-Negro translúcido | Clean | Clássico) e tema ──
@@ -4671,7 +4804,7 @@ function homeHeroHTML(){
     const per=(homeAg.per||[]).filter(x=>x.dados&&(x.dados[k]||[]).length).map(x=>(mbPainelAlunos||[]).find(a=>a.id===x.aluno_id)).filter(Boolean);
     if(!col.length&&!per.length)continue;
     let tit,bts='';
-    if(col.length){tit='Coletiva · '+col.slice(0,3).map(b=>b.nome||'Bloco').join(' + ');bts='<button type="button" class="btn bp" data-k="'+k+'" onclick="homeIrColetiva(this.dataset.k)">Abrir aula</button>';}
+    if(col.length){tit='Coletiva · '+col.slice(0,3).map(b=>b.nome||'Bloco').join(' + ');bts='<button type="button" class="btn bp" data-k="'+k+'" onclick="homeIrColetiva(this.dataset.k)">Abrir aula</button><button type="button" class="btn bs" data-k="'+k+'" onclick="tvAbrir(this.dataset.k)">📺 Modo TV</button>';}
     else{const a=per[0];tit='Personal · '+(a.nome||'Aluno');bts='<button type="button" class="btn bp" data-id="'+escAttr(a.id)+'" onclick="homeIrPersonal(this.dataset.id)">Abrir aula</button>';
       if(!off&&pcStatus(a.id))bts+='<button type="button" class="btn bs" data-id="'+escAttr(a.id)+'" onclick="homePcHoje(this.dataset.id)">'+(pcEstado(a.id,pcIso(new Date()))==='ok'?'✅ Presença dada':'✅ Dar presença')+'</button>';}
     const mais=(col.length?per.length:per.length-1);
@@ -4759,7 +4892,7 @@ function homeRender(){
   const semH = semSinal.length ? '<details class="hm-sem"><summary>😴 <b>' + semSinal.length + ' aluno' + (semSinal.length > 1 ? 's' : '') + ' sem sinal há 5d+</b> · ' + semSinal.slice(0, 4).map(x => escAttr(x.t.split(' · ')[0])).join(', ') + (semSinal.length > 4 ? '…' : '') + '</summary>' + semSinal.map(it).join('') + '</details>' : '';
   const semApp = at.filter(a => a.auth_id && !a.app_instalado_em && !/teste|lguilh3rme/i.test(a.nome || ''));
   const semAppH = semApp.length ? '<details class="hm-sem"><summary>📲 <b>' + semApp.length + ' aluno' + (semApp.length > 1 ? 's' : '') + ' sem o app instalado</b> · ' + semApp.slice(0, 4).map(a => escAttr((a.nome || '').split(' ')[0])).join(', ') + (semApp.length > 4 ? '…' : '') + '</summary>' + semApp.map(a => '<button type="button" class="hm-it n0" data-id="' + escAttr(a.id || '') + '" onclick="homeIrAluno(this.dataset.id)"><span>📲</span><span>' + escAttr(a.nome || 'Aluno') + ' · pedir para instalar o app</span></button>').join('') + '</details>' : '';
-  const cTar = '<section class="card hm-c"><h3>✅ Tarefas de hoje <span class="sp"></span><small style="color:var(--t3);font-weight:500">' + (pg_.total ? pg_.feitas + ' de ' + pg_.total + ' feitas' : '0') + '</small></h3>' + barra + grp('🏋️ Treinos', nT, corpoT, 'Nada pendente. 🎉') + grp('💰 Pagamentos e vencimentos', nD, corpoD, 'Tudo em dia. 🎉') + semH + semAppH + '</section>';
+  const cTar = '<section class="card hm-c"><h3>✅ Tarefas de hoje <span class="sp"></span><small style="color:var(--t3);font-weight:500">' + (pg_.total ? pg_.feitas + ' de ' + pg_.total + ' feitas' : '0') + '</small></h3>' + barra + '<div class="hm-2c"><div>' + grp('🏋️ Treinos', nT, corpoT, 'Nada pendente. 🎉') + '</div><div>' + grp('💰 Pagamentos e vencimentos', nD, corpoD, 'Tudo em dia. 🎉') + '</div></div>' + semH + semAppH + '</section>';
   const dia = (off, rot) => {
     const d = new Date(); d.setDate(d.getDate() + off); const k = coletivasDateKey(d);
     const col = (homeAg.col && homeAg.col[k]) || [], per = (homeAg.per || []).filter(x => x.dados && (x.dados[k] || []).length);
@@ -4778,7 +4911,7 @@ function homeRender(){
   const slim = (h, t) => '<section class="card hm-c hm-slim"><h3>' + h + ' <span class="sp"></span><small style="color:var(--t3);font-weight:500">' + t + '</small></h3></section>';
   const cAcF = gr.length ? cAc : slim('🔔 Alunos recentes', 'sem atividade'), cAgF = (cAg.split('Nada programado.').length === 3) ? slim('🗓️ Agenda', 'nada hoje nem amanhã') : cAg;
   const cPac = pacs.length ? '<section class="card hm-c"><h3>🏋️ Pacotes do personal <span class="sp"></span><small style="color:var(--t3);font-weight:500">' + pacs.length + '</small></h3>' + pacs.map(x => '<button type="button" class="hm-it' + ((x.st.rest <= 1 || x.st.dias <= 7) ? ' n2' : '') + '" data-id="' + escAttr(x.a.id) + '" onclick="homeIrAulas(this.dataset.id)"><span>🏋️</span><span><b>' + escAttr((x.a.nome || 'Aluno').split(' ')[0]) + '</b> · ' + x.st.dadas + '/' + x.st.total + ' aulas · vence ' + pcBR(x.st.fim) + '</span><span class="t">' + x.st.rest + ' rest. <span class="btn ' + (pcEstado(x.a.id, pcIso(new Date())) === 'ok' ? 'bs' : 'bp') + '" style="font-size:10.5px;padding:3px 8px" data-id="' + escAttr(x.a.id) + '" onclick="event.stopPropagation();homePcHoje(this.dataset.id)" title="Marca (ou desmarca) a aula de hoje; em dupla vale para os dois">' + (pcEstado(x.a.id, pcIso(new Date())) === 'ok' ? '✓ hoje' : '✅ Hoje') + '</span></span></button>').join('') + '</section>' : '';
-  G.innerHTML = '<div class="hm-col">' + homeHeroHTML() + cTar + homeTreinosHTML(at) + cPac + '</div><div class="hm-col">' + cAgF + cAcF + cNo + '</div>';
+  G.innerHTML = '<div class="hg hg-hero">' + homeHeroHTML() + '</div><div class="hg hg-tar">' + cTar + '</div><div class="hg hg-tr">' + homeTreinosHTML(at) + '</div><div class="hg hg-pac">' + cPac + '</div><div class="hg hg-ag">' + cAgF + '</div><div class="hg hg-ac">' + cAcF + '</div><div class="hg hg-no">' + cNo + '</div>';
 }
 
 // ── Notas (por contexto: geral, aluno, dia, exercício) + atalho para o Google Keep ──
