@@ -17,8 +17,8 @@ JS = """async()=>{
  const calls=[]; const ch={eq:()=>ch}; ch.then=r=>r({}); mbClient.from=()=>({upsert:async r=>{calls.push(r.aluno_id);return {}},delete:()=>ch});
  homeVivo=true; homeRender();
  const g=document.getElementById('home-grid');
- const det=g.querySelector('details.hm-rasc');
- const out={rasc:!!det&&!det.open&&/4 rascunhos/.test(det.textContent), nrows:det?det.querySelectorAll('.hm-it').length:0};
+ const chip=g.querySelector('.hm-f button[data-f="r"]');
+ const out={rasc:!!chip&&/Rascunhos 4/.test(chip.textContent), nrows:g.querySelectorAll('.hm-tr[data-r="1"]').length};
  const k=[...document.querySelectorAll('#home-kpis .hm-k')].find(b=>/vence ≤7d/.test(b.textContent));
  out.kids=k.dataset.ids; k.click(); await new Promise(r=>setTimeout(r,200));
  out.pulso=g.querySelectorAll('.hm-pulse').length;
@@ -34,7 +34,7 @@ with sync_playwright() as p:
     pg.route('**/fonts.googleapis.com/**', lambda r: r.abort())
     pg.goto('file://' + sys.argv[1]); pg.wait_for_timeout(1200)
     o = pg.evaluate(JS)
-    ck('Rascunhos agrupados e recolhidos (4)', o['rasc'] and o['nrows'] == 4)
+    ck('Filtro Rascunhos com os 4 alunos', o['rasc'] and o['nrows'] == 4)
     ck('KPI vence ≤7d aponta o aluno (Paulo Marcelo)', o['kids'] == 'a5')
     ck('Clicar no KPI pulsa a linha do aluno', o['pulso'] >= 1)
     ck('Cartão de pacotes tem botão ✅ Hoje', o['temBtn'])

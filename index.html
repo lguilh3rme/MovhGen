@@ -940,6 +940,28 @@ body.rn .tb::after{content:'';position:absolute;left:0;right:0;bottom:-1px;heigh
 .hm-it .t{margin-left:auto;font-size:11px;color:var(--t3);white-space:nowrap}
 .hm-it.n3{color:#FF8A93}.hm-it.n2{color:#FFB37A}
 .hm-vz{color:var(--t3);font-size:12px;padding:6px 0}
+.hm-hero small{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--t3)}.hm-hero>b{display:block;font-size:14px;margin:3px 0 8px}.hm-hero>div{display:flex;gap:6px;flex-wrap:wrap}
+body.rn .hm-hero{background:linear-gradient(135deg,color-mix(in srgb,var(--P) 26%,var(--card)),var(--card))!important}
+.hm-bar{display:block;height:4px;border-radius:9px;background:var(--bd2);overflow:hidden}.hm-bar i{display:block;height:100%;border-radius:9px}
+.hm-f{display:flex;gap:5px;margin-bottom:4px;flex-wrap:wrap}.hm-f button{font:inherit;font-size:11px;padding:3px 10px;border-radius:99px;border:1px solid var(--bd);background:none;color:var(--t2);cursor:pointer}.hm-f button.on{background:var(--tx);color:var(--bg,#111);border-color:var(--tx)}
+.hm-trl{max-height:420px;overflow-y:auto}
+.hm-tr{display:flex;align-items:center;gap:8px;border-top:1px solid var(--bd2);padding:6px 0}.hm-tr[hidden]{display:none}
+.hm-tn{flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;color:var(--tx);font:inherit;cursor:pointer}.hm-tn b{display:block;font-size:12.5px}.hm-tn small{display:block;font-size:10.5px;color:var(--t3);margin-bottom:3px}
+.hm-tr>.btn{font-size:11px;padding:4px 10px;white-space:nowrap}
+#mobnav{display:none}
+@media(max-width:700px){
+#mobnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--card);border-top:1px solid var(--bd);padding:4px 0 calc(4px + env(safe-area-inset-bottom))}
+#mobnav button{flex:1;background:none;border:0;color:var(--t3);font:inherit;font-size:10px;cursor:pointer;min-height:44px}#mobnav button span{display:block;font-size:17px;line-height:1.2}#mobnav button.on{color:var(--P);font-weight:700}
+.page.active{padding-bottom:76px!important}.notif{bottom:72px}#bulkbar{bottom:64px}
+}
+@media print{#mobnav{display:none}}
+@media(max-width:700px){
+#page-alunos .pg-sub,#page-coletivas .pg-sub{display:none}
+#page-alunos .pg-head,#page-coletivas .pg-head{flex-direction:column;align-items:stretch;gap:6px;margin-bottom:8px}
+#page-alunos .pg-head>div:last-child,#page-coletivas .pg-head>div:last-child{flex-wrap:nowrap!important;overflow-x:auto;max-width:100%;align-self:stretch!important}
+#page-alunos .pg-head .btn,#page-coletivas .pg-head .btn{white-space:nowrap;flex:0 0 auto;font-size:11px!important;padding:6px 10px!important}
+#coletivas-save-btn{order:-1}
+}
 .hm-k .s{display:none}
 @media(max-width:700px){
 #page-home .pg-head{margin-bottom:8px!important;gap:8px}#page-home .pg-title{font-size:20px!important;line-height:1.15}#page-home .pg-sub{font-size:11.5px!important}#page-home .pg-sub::first-letter{text-transform:uppercase}
@@ -1015,6 +1037,12 @@ body.rn .tb::after{content:'';position:absolute;left:0;right:0;bottom:-1px;heigh
 <div class="cfg-tabs" id="cfg-tabs"><button type="button" class="cfg-tab on" data-t="geral" onclick="cfgTab('geral')">Geral</button><button type="button" class="cfg-tab" data-t="planos" onclick="cfgTab('planos')">Planos e cobrança</button><button type="button" class="cfg-tab" data-t="app" onclick="cfgTab('app')">App do aluno</button><button type="button" class="cfg-tab" data-t="aparencia" onclick="cfgTab('aparencia')">Aparência</button></div>
 
 <!-- INÍCIO -->
+<nav id="mobnav" aria-label="Navegação rápida">
+  <button type="button" data-n="home" class="on" onclick="mobIr('home')"><span>🏠</span>Início</button>
+  <button type="button" data-n="alunos" onclick="mobIr('alunos')"><span>👥</span>Alunos</button>
+  <button type="button" data-n="kb" onclick="mobIr('kb')"><span>🗂️</span>Quadro</button>
+  <button type="button" data-n="coletivas" onclick="mobIr('coletivas')"><span>🗓️</span>Aulas</button>
+</nav>
 <div class="page active" id="page-home">
   <div class="pg-head"><div><div class="pg-title" id="home-title">Início</div><div class="pg-sub" id="home-sub"></div></div><div><button class="btn bs" onclick="homeCarregar()" title="Atualizar">↻<span class="bt"> Atualizar</span></button></div></div>
   <div class="hm-kpis" id="home-kpis"></div>
@@ -1711,6 +1739,18 @@ body.rn .tb::after{content:'';position:absolute;left:0;right:0;bottom:-1px;heigh
     <h3 id="mb-protos-aluno-titulo">🗂 Protocolos</h3>
     <div id="mb-protos-aluno-body" style="max-height:55vh;overflow-y:auto"></div>
     <div class="mfoot"><button class="btn bp" onclick="closeM('modal-protos-aluno')">Fechar</button></div>
+  </div>
+</div>
+
+<!-- Modal: biblioteca de sessões (dias de todos os alunos) -->
+<div class="mbg" id="modal-sessoes">
+  <div class="modal" style="max-width:600px">
+    <h3>📚 Sessões prontas</h3>
+    <div style="font-size:11px;color:var(--t3);margin:-6px 0 8px">Entra uma cópia como dia novo. O treino de origem não muda.</div>
+    <input id="bs-q" type="search" placeholder="Aluno, dia ou exercício" oninput="bsRender()" style="width:100%;margin-bottom:6px"/>
+    <label style="display:flex;gap:6px;align-items:center;font-size:11px;margin-bottom:8px"><input type="checkbox" id="bs-ativos" onchange="bsRender()" style="width:auto"/> só treinos ativos</label>
+    <div id="bs-lista" style="max-height:52vh;overflow-y:auto"></div>
+    <div class="mfoot"><button class="btn bs" onclick="closeM('modal-sessoes')">Fechar</button></div>
   </div>
 </div>
 
@@ -2587,7 +2627,13 @@ function sincronizarExerciciosComBanco(){
 
 // ══ NAV ══
 function sbToggle(on){const sb=document.getElementById('sb'),bd=document.getElementById('sb-bd');const o=(typeof on==='boolean')?on:!sb.classList.contains('open');sb.classList.toggle('open',o);if(bd)bd.classList.toggle('open',o);}
+function mobIr(k){
+  if(k==='kb'){if(semanas[0])nav('kb-'+semanas[0].id);return;}
+  if(k==='coletivas')coletivasModo='coletivas';
+  const n=document.getElementById('nav-'+k);if(n&&k!=='home')n.click();else nav(k);
+}
 function nav(id){
+  document.querySelectorAll('#mobnav button').forEach(b=>b.classList.toggle('on',b.dataset.n===(id.indexOf('kb-')===0?'kb':id)));
   {const _a=document.querySelector('.app');if(_a){let f=false;try{f=id.indexOf('kb-')===0&&localStorage.getItem('movh_kb_foco')==='1';}catch(e){}_a.classList.toggle('foco',f);}}
   if(id==='kb-geral')renderKanbanGeral();else if(id.indexOf('kb-')===0)renderKanbanSemanaUm(id.slice(3));
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
@@ -2622,7 +2668,7 @@ function pbarHTML(sid,did,mode){
   const sems=semanas.length>1?semanas.map(x=>`<button class="pb-chip${x.id===sid?' on':''}" data-sid="${x.id}" onclick="pbGoSem(this.dataset.sid)">${escAttr((x.nome||'').replace(/^Semana\s*/i,'')||'·')}</button>`).join('')+'<span class="pb-sep"></span>':'';
   const dias=mode==='dia'?s.dias.map(d=>`<button class="pb-chip${(mode==='dia'&&d.id===did)?' on':''}" data-did="${d.id}" onclick="nav(this.dataset.did)">${escAttr(d.nome||'Dia')}</button>`).join(''):'';
   const _di=pbDestInfo();
-  return `<div class="pbar" data-sid="${sid}" data-did="${did}" data-mode="${mode}">${sems}${dias}${mode==='dia'?`<button class="pb-chip" data-sid="${sid}" onclick="addDia(this.dataset.sid)" title="Adicionar dia">＋</button>`:''}<span class="pb-sp"></span><button class="pb-btn${document.body.classList.contains('sel-mode')?' on':''}" onclick="selModeToggle()" title="Selecionar exercícios ou blocos para alterar em massa">☑ Em massa</button><button class="pb-btn" data-sid="${sid}" onclick="pbCalAbrir(this.dataset.sid)" title="Início, fim previsto e fases do treino do aluno (editável)">📅 Calendário</button>${mode==='kb'?'':`<button class="pb-btn" data-sid="${sid}" onclick="nav('kb-'+this.dataset.sid)">🗂️ Quadro</button>`}<details class="pb-more"><summary class="pb-btn" title="Mais opções">⋯</summary><div class="pb-pop"><button class="pb-btn" onclick="cmpAbrir()" title="Compara duas fases: o que entrou, saiu ou mudou (inclui o treino ativo do aluno)">🔍 Comparar fases</button><button class="pb-btn${mode==='kbg'?' on':''}" onclick="nav('kb-geral')" title="Todas as fases empilhadas de cima pra baixo, para comparar e ajustar">🧮 Quadro geral</button><button class="pb-btn${document.body.classList.contains('dock-open')?' on':''}" onclick="toggleDock()">📱 Como aluno</button><button class="pb-btn" onclick="nav('config')" title="Editor clássico (Configuração)">⚙️ Editor clássico</button></div></details>${(typeof mbProtoCarregadoId!=='undefined'&&mbProtoCarregadoId)?(_mbProtoAtivo?'<span class="pb-badge pb-ativo">🟢 No app'+(mbProtoDataInicio?' · '+mbPeriodoTxt(mbProtoDataInicio,{fimPrevisto:mbProtoFim,semanas:semanas}):'')+'</span>':mbBadgeProto(_mbProtoEstado, mbProtoDataInicio)+'<button class="pb-btn pf-prox" onclick="mbPublicarCarregado()" title="O aluno passa a ver este treino no app (o atual vai para o histórico)">🚀 Publicar para o aluno</button>'):''}${(typeof mbProtoCarregadoId!=='undefined'&&mbProtoCarregadoId&&_mbProtoAtivo&&typeof mbAlunoSelecionadoId!=='undefined'&&mbAlunoSelecionadoId)?'<button class="pb-btn pf-prox" onclick="pbProximaFase()" title="Gera um rascunho INATIVO da próxima fase a partir do treino ativo salvo">✨ Próxima fase</button>':''}<button class="pb-btn dest${_di.k==='novo'?' vazio':''}" onclick="pbSalvarComo()" title="Onde este treino será salvo — toque para trocar">${_di.k==='novo'?'👤 Escolher destino':escAttr(_di.txt)} ▾</button><button class="pb-btn sv${_pbDirty?' dirty':''}" onclick="pbSalvar()" title="Grava no destino indicado ao lado">${_di.acao}${_pbDirty?' ●':''}</button></div>`;
+  return `<div class="pbar" data-sid="${sid}" data-did="${did}" data-mode="${mode}">${sems}${dias}${mode==='dia'?`<button class="pb-chip" data-sid="${sid}" onclick="addDia(this.dataset.sid)" title="Adicionar dia">＋</button><button class="pb-chip" data-sid="${sid}" onclick="bsAbrir(this.dataset.sid)" title="Sessões prontas: copiar um dia de outro treino">📚</button>`:''}<span class="pb-sp"></span><button class="pb-btn${document.body.classList.contains('sel-mode')?' on':''}" onclick="selModeToggle()" title="Selecionar exercícios ou blocos para alterar em massa">☑ Em massa</button><button class="pb-btn" data-sid="${sid}" onclick="pbCalAbrir(this.dataset.sid)" title="Início, fim previsto e fases do treino do aluno (editável)">📅 Calendário</button>${mode==='kb'?'':`<button class="pb-btn" data-sid="${sid}" onclick="nav('kb-'+this.dataset.sid)">🗂️ Quadro</button>`}<details class="pb-more"><summary class="pb-btn" title="Mais opções">⋯</summary><div class="pb-pop"><button class="pb-btn" onclick="cmpAbrir()" title="Compara duas fases: o que entrou, saiu ou mudou (inclui o treino ativo do aluno)">🔍 Comparar fases</button><button class="pb-btn${mode==='kbg'?' on':''}" onclick="nav('kb-geral')" title="Todas as fases empilhadas de cima pra baixo, para comparar e ajustar">🧮 Quadro geral</button><button class="pb-btn${document.body.classList.contains('dock-open')?' on':''}" onclick="toggleDock()">📱 Como aluno</button><button class="pb-btn" onclick="nav('config')" title="Editor clássico (Configuração)">⚙️ Editor clássico</button></div></details>${(typeof mbProtoCarregadoId!=='undefined'&&mbProtoCarregadoId)?(_mbProtoAtivo?'<span class="pb-badge pb-ativo">🟢 No app'+(mbProtoDataInicio?' · '+mbPeriodoTxt(mbProtoDataInicio,{fimPrevisto:mbProtoFim,semanas:semanas}):'')+'</span>':mbBadgeProto(_mbProtoEstado, mbProtoDataInicio)+'<button class="pb-btn pf-prox" onclick="mbPublicarCarregado()" title="O aluno passa a ver este treino no app (o atual vai para o histórico)">🚀 Publicar para o aluno</button>'):''}${(typeof mbProtoCarregadoId!=='undefined'&&mbProtoCarregadoId&&_mbProtoAtivo&&typeof mbAlunoSelecionadoId!=='undefined'&&mbAlunoSelecionadoId)?'<button class="pb-btn pf-prox" onclick="pbProximaFase()" title="Gera um rascunho INATIVO da próxima fase a partir do treino ativo salvo">✨ Próxima fase</button>':''}<button class="pb-btn dest${_di.k==='novo'?' vazio':''}" onclick="pbSalvarComo()" title="Onde este treino será salvo — toque para trocar">${_di.k==='novo'?'👤 Escolher destino':escAttr(_di.txt)} ▾</button><button class="pb-btn sv${_pbDirty?' dirty':''}" onclick="pbSalvar()" title="Grava no destino indicado ao lado">${_di.acao}${_pbDirty?' ●':''}</button></div>`;
 }
 // ── Comparar fases (Quadro ⋯): diff de exercícios entre duas fases (do treino aberto e/ou do treino ATIVO do aluno) ──
 var _cmp = { fontes: [], a: 0, b: 1, todos: false };
@@ -3462,7 +3508,8 @@ function pcPainelHtml(al){
 function homePulsar(b){
   const ids = (b.dataset.ids || '').split(',').filter(Boolean); if (!ids.length) { notify('Nada para mostrar.'); return; }
   document.querySelectorAll('#home-grid .hm-pulse').forEach(e => e.classList.remove('hm-pulse'));
-  const els = []; document.querySelectorAll('#home-grid [data-id]').forEach(e => { if (ids.indexOf(e.dataset.id) >= 0) { const r = e.closest('.hm-it') || e; if (els.indexOf(r) < 0) els.push(r); } });
+  homeFiltro('t');
+  const els = []; document.querySelectorAll('#home-grid [data-id]').forEach(e => { if (ids.indexOf(e.dataset.id) >= 0) { const r = e.closest('.hm-it,.hm-tr') || e; if (els.indexOf(r) < 0) els.push(r); } });
   if (!els.length) { nav('alunos'); return; }
   els.forEach(r => { const d = r.closest('details'); if (d) d.open = true; });
   els.forEach(r => { r.classList.remove('hm-pulse'); void r.offsetWidth; r.classList.add('hm-pulse'); });
@@ -4460,7 +4507,7 @@ function personalPubRender(){
 }
 
 // ══ v59: Início (dashboard), barra superior, Notas, abas da Configuração, Aparência ══
-var MOVH_VER = 'v70.6 · 03/12';
+var MOVH_VER = 'v70.8 · 14/12';
 function verAplicar(){ const e = document.querySelector('.sb-ver'); if (e) e.textContent = MOVH_VER; }
 
 // ── Visual (Rubro-Negro translúcido | Clean | Clássico) e tema ──
@@ -4534,7 +4581,7 @@ async function homeAgendaCarregar(){
   homeAg = ag;
 }
 // Cache do último render da Início: aparece na hora e é trocado pelo dado novo quando chega.
-var homeVivo = false, HOME_CK = 'movh-home-cache-v3';
+var homeVivo = false, HOME_CK = 'movh-home-cache-v4';
 function homeCacheSalvar(){
   try { if (!mbProfessor) return; localStorage.setItem(HOME_CK, JSON.stringify({ pid: mbProfessor.id, ts: Date.now(), t: (document.getElementById('home-title') || {}).textContent || '', k: document.getElementById('home-kpis').innerHTML, g: document.getElementById('home-grid').innerHTML })); } catch(e){}
 }
@@ -4579,16 +4626,6 @@ function homeVencerLista(at){
   });
   return L.sort((x,y)=>x.f.d-y.f.d);
 }
-function homeVencerHTML(at){
-  const L=homeVencerLista(at);if(!L.length)return '';
-  const b=(cls,txt,aid,modo,tt)=>'<button type="button" class="btn '+cls+'" style="font-size:10.5px;padding:4px 10px" data-id="'+escAttr(aid)+'" data-m="'+modo+'" onclick="event.stopPropagation();homeAbrirFase(this.dataset.id,this.dataset.m)" title="'+escAttr(tt)+'">'+txt+'</button>';
-  const linhas=L.map(x=>{
-    const n=(x.a.nome||'Aluno').split(' ');const nm=n[0]+(n[1]?' '+n[1]:'');
-    const prim=x.tem?b('bp','🗂️ Editar<span class="bt"> próxima fase</span>','' + x.a.id,'prox','Abre a próxima fase do treino no Quadro'):x.rasc?(b('bp','📝 Revisar<span class="bt"> rascunho</span>','' + x.a.id,'rasc','Abre o rascunho pronto no Quadro já comparando com o treino ativo')):b('bp','✨ Próxima fase','' + x.a.id,'prox','Gera o rascunho da próxima fase (inativo) e abre no Quadro');
-    return '<div class="hm-it n3" style="cursor:default"><span>🏁</span><span><b>'+escAttr(nm)+'</b> · '+(x.f.d<=0?'treino venceu':'acaba em '+x.f.d+'d')+(x.rasc?'<br><small style="color:#1fb583">'+(x.rasc.ativar_em?'⏰ agendado para '+escAttr(String(x.rasc.ativar_em).split('-').reverse().join('/')):'rascunho pronto')+': '+escAttr(x.rasc.nome||'próxima fase')+'</small>':(x.nome?'<br><small style="color:var(--t3)">fase atual: '+escAttr(x.nome)+'</small>':''))+'</span><span class="t" style="display:flex;gap:6px;align-items:center">'+prim+'<span class="btn bs" style="font-size:10.5px;padding:4px 10px" data-id="'+escAttr(x.a.id)+'" onclick="event.stopPropagation();mbCobrar(this.dataset.id)" title="Cobrar renovação">💰<span class="bt"> Cobrar</span></span><details class="pb-more" onclick="event.stopPropagation()"><summary class="btn bs" style="font-size:10.5px;padding:4px 9px" title="Mais">⋯</summary><div class="pb-pop">'+b('bs','✏️ Fase atual','' + x.a.id,'atual','Abre a fase atual no Quadro')+'</div></details></span></div>';
-  }).join('');
-  return linhas;
-}
 async function homeAbrirFase(alunoId,modo){
   if(!(await mbCarregarProtoAluno(alunoId)))return;
   const idx=faseIdxHoje(kbFaseDatas());
@@ -4626,6 +4663,67 @@ async function homeDorVista(id){ await mbMarcarDorVista(id); homeRender(); try {
 async function homeIrAluno(id){ nav('alunos'); await mbCarregarPainelAlunos(); mbIrParaAluno(id); }
 async function homeIrColetiva(key){ coletivasModo = 'coletivas'; nav('coletivas'); await mbCarregarAulasColetivas(); coletivasIrParaData(key); }
 function homeIrPersonal(id){ personalAlunoId = id; try { localStorage.setItem('movh_personal_aluno', id); } catch(e){} personalAbrir(); }
+// Próxima aula (hoje, senão amanhã): 1 toque para abrir e, no personal com pacote, dar presença.
+function homeHeroHTML(){
+  for(let off=0;off<2;off++){
+    const d=new Date();d.setDate(d.getDate()+off);const k=coletivasDateKey(d),quando=off?'amanhã':'hoje';
+    const col=(homeAg.col&&homeAg.col[k])||[];
+    const per=(homeAg.per||[]).filter(x=>x.dados&&(x.dados[k]||[]).length).map(x=>(mbPainelAlunos||[]).find(a=>a.id===x.aluno_id)).filter(Boolean);
+    if(!col.length&&!per.length)continue;
+    let tit,bts='';
+    if(col.length){tit='Coletiva · '+col.slice(0,3).map(b=>b.nome||'Bloco').join(' + ');bts='<button type="button" class="btn bp" data-k="'+k+'" onclick="homeIrColetiva(this.dataset.k)">Abrir aula</button>';}
+    else{const a=per[0];tit='Personal · '+(a.nome||'Aluno');bts='<button type="button" class="btn bp" data-id="'+escAttr(a.id)+'" onclick="homeIrPersonal(this.dataset.id)">Abrir aula</button>';
+      if(!off&&pcStatus(a.id))bts+='<button type="button" class="btn bs" data-id="'+escAttr(a.id)+'" onclick="homePcHoje(this.dataset.id)">'+(pcEstado(a.id,pcIso(new Date()))==='ok'?'✅ Presença dada':'✅ Dar presença')+'</button>';}
+    const mais=(col.length?per.length:per.length-1);
+    return '<section class="card hm-c hm-hero"><small>Próxima aula · '+quando+(mais>0?' · +'+mais+' personal':'')+'</small><b>'+escAttr(tit)+'</b><div>'+bts+'</div></section>';
+  }
+  return '';
+}
+// Progresso do dia: feitas = tarefas vistas hoje neste navegador que já saíram da lista.
+function homeProgresso(ids){
+  const hoje=mbIsoLocal(new Date());let m=null;
+  try{m=JSON.parse(localStorage.getItem('movh-hoje-v1')||'null');}catch(e){}
+  if(!m||m.d!==hoje||m.p!==(mbProfessor&&mbProfessor.id))m={d:hoje,p:mbProfessor&&mbProfessor.id,v:[]};
+  ids.forEach(i=>{if(m.v.indexOf(i)<0)m.v.push(i);});
+  if(homeVivo)try{localStorage.setItem('movh-hoje-v1',JSON.stringify(m));}catch(e){}
+  return {total:m.v.length,feitas:m.v.filter(i=>ids.indexOf(i)<0).length};
+}
+var homeTrF='';
+function homeFiltro(f){
+  homeTrF=f;const c=document.getElementById('hm-treinos');if(!c)return;
+  c.querySelectorAll('.hm-f button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
+  c.querySelectorAll('.hm-tr').forEach(r=>{r.hidden=!(f==='t'||r.dataset[f]==='1');});
+}
+// Cartão Treinos: ciclo de cada aluno (semana X de Y) com a ação certa em 1 toque.
+function homeTreinosHTML(at){
+  const venc={};homeVencerLista(at).forEach(x=>{venc[x.a.id]=x;});
+  const fila={};mbFilaItens().forEach(x=>{fila[x.a.id]=x;});
+  const br=d=>escAttr(String(d).split('-').reverse().join('/'));
+  const L=at.map(a=>{
+    const f=fila[a.id],v=venc[a.id],r=v?v.rasc:mbRascunhoDe(a);
+    let info,pct=0,cor='#1fb583',m='',bt='Abrir',cls='bs',ord=9999;
+    if(!a.protocoloAtivo){info='sem treino';bt='Ver aluno';m='aluno';cls='bp';ord=-1;}
+    else{
+      if(f){info='semana '+f.sem+' de '+f.tot;pct=Math.round(100*f.sem/f.tot);ord=f.d;}else info='treino ativo';
+      if(v){cor=v.f.d<=0?'#d8202f':'#f0a35a';ord=v.f.d;info+=' · '+(v.f.d<=0?'treino venceu':'acaba em '+v.f.d+'d');}
+      if(r){info+=' · '+(r.ativar_em?'ativa em '+br(r.ativar_em):'rascunho pronto')+(r.nome?': '+escAttr(r.nome):'');bt='Revisar';m='rasc';cls='bp';}
+      else if(v){bt=v.tem?'Editar próxima':'Próx. fase';m='prox';cls='bp';}
+      else if(f&&f.loop)info+=' · em loop';
+      if(v&&!r&&v.nome)info+=' · '+escAttr(v.nome)+(v.prox?' → '+escAttr(v.prox):'');
+    }
+    return {a,info,pct,cor,m,bt,cls,ord,r,u:!!(v||r||!a.protocoloAtivo)};
+  }).sort((x,y)=>(y.u-x.u)||(x.ord-y.ord));
+  if(!L.length)return '';
+  const nU=L.filter(x=>x.u).length,nR=L.filter(x=>x.r).length;
+  let f=homeTrF||'a';if((f==='a'&&!nU)||(f==='r'&&!nR))f='t';
+  const chip=(k,t,n)=>'<button type="button" data-f="'+k+'" class="'+(f===k?'on':'')+'" onclick="homeFiltro(this.dataset.f)">'+t+' '+n+'</button>';
+  const linhas=L.map(x=>{
+    const n=(x.a.nome||'Aluno').split(' '),nm=n[0]+(n[1]?' '+n[1]:'');
+    const oc=x.m==='aluno'?'homeIrAluno(this.dataset.id)':'homeAbrirFase(this.dataset.id,this.dataset.m)';
+    return '<div class="hm-tr" data-id="'+escAttr(x.a.id)+'" data-a="'+(x.u?1:0)+'" data-r="'+(x.r?1:0)+'"'+((f==='t'||(f==='a'&&x.u)||(f==='r'&&x.r))?'':' hidden')+'><button type="button" class="hm-tn" data-id="'+escAttr(x.a.id)+'" onclick="homeIrAluno(this.dataset.id)"><b>'+escAttr(nm)+'</b><small>'+x.info+'</small>'+(x.pct?'<span class="hm-bar"><i style="width:'+x.pct+'%;background:'+x.cor+'"></i></span>':'')+'</button><button type="button" class="btn '+x.cls+'" data-id="'+escAttr(x.a.id)+'" data-m="'+x.m+'" onclick="'+oc+'">'+x.bt+'</button></div>';
+  }).join('');
+  return '<section class="card hm-c" id="hm-treinos"><h3>🏋️ Treinos <span class="sp"></span><small style="color:var(--t3);font-weight:500">por urgência</small></h3><div class="hm-f">'+chip('a','Atualizar',nU)+chip('r','Rascunhos',nR)+chip('t','Todos',L.length)+'</div><div class="hm-trl">'+linhas+'</div></section>';
+}
 var HM_DEM = ['💠','🔁','🆕','⚠️'];
 function homeRender(){
   const pg = document.getElementById('page-home'); if (!pg) return;
@@ -4647,23 +4745,21 @@ function homeRender(){
   const kp = (cls, n, l, sh, ids) => '<button type="button" class="hm-k ' + cls + '"' + (ids ? ' data-ids="' + escAttr(ids.join(',')) + '" onclick="homePulsar(this)" title="Mostra na lista quem é"' : ' onclick="nav(\'alunos\')"') + '><b>' + n + '</b><span class="l">' + l + '</span><span class="s">' + sh + '</span></button>';
   K.innerHTML = kp('g', at.length, 'alunos ativos', 'ativos') + kp('g', treinHoje, 'treinaram hoje', 'hoje') + kp('r', v7, 'vencendo em até 7 dias', 'vence ≤7d', v7i) + kp('o', v14, 'vencendo em 8–14 dias', 'vence 8–14d', v14i) + kp(dem.length ? 'o' : '', dem.length, 'demandas', 'demandas', dem.map(x => x.aid)) + kp('m', semSinal.length, 'sem sinal há 5d+', 'sem sinal', semSinal.map(x => x.aid));
   const it = (x) => '<button type="button" class="hm-it n' + x.n + '" data-id="' + escAttr(x.aid || '') + '" onclick="homeIrAluno(this.dataset.id)"><span>' + x.i + '</span><span>' + escAttr(x.t) + '</span>' + ((x.i === '⏰' || x.i === '🏁' || x.i === '💠') ? '<span class="t"><span class="btn bp" style="font-size:9.5px;padding:2px 8px" data-id="' + escAttr(x.aid || '') + '" onclick="event.stopPropagation();mbCobrar(this.dataset.id)">💰<span class="bt"> Cobrar</span></span></span>' : (x.i === '⚠️' ? '<span class="t"><span class="btn bs" style="font-size:9.5px;padding:2px 8px" data-id="' + escAttr(x.aid || '') + '" onclick="event.stopPropagation();homeDorVista(this.dataset.id)" title="Já conversei: tira o alerta de dor da lista">✔ Visto</span></span>' : '')) + '</button>';
-  const idsV = {}; homeVencerLista(at).forEach(x => { idsV[x.a.id] = 1; });
-  const rascs = at.filter(a => !idsV[a.id]).map(a => ({ a:a, r:mbRascunhoDe(a) })).filter(x => x.r);
-  const rascIt = x => { const n = (x.a.nome || 'Aluno').split(' '); return '<div class="hm-it n1" style="cursor:default"><span>📝</span><span><b>' + escAttr(n[0] + (n[1] ? ' ' + n[1] : '')) + '</b> · ' + (x.r.ativar_em ? 'ativa em ' + escAttr(String(x.r.ativar_em).split('-').reverse().join('/')) : 'rascunho para revisar') + '</span><span class="t"><button type="button" class="btn bp" style="font-size:9.5px;padding:2px 8px" data-id="' + escAttr(x.a.id) + '" data-m="rasc" onclick="event.stopPropagation();homeAbrirFase(this.dataset.id,this.dataset.m)">Revisar</button></span></div>'; };
   const demT = dem.filter(x => x.i !== '💠'), pix = dem.filter(x => x.i === '💠');
   const restoT = resto.filter(x => x.i !== '⏰' && x.i !== '💠'), acesso = resto.filter(x => x.i === '⏰');
   const pacs = at.map(a => ({ a: a, st: pcStatus(a.id) })).filter(x => x.st), pacAl = pacs.filter(x => x.st.rest <= 1 || x.st.dias <= 7);
   const pacIt = pacAl.map(x => it({ n: 2, i: '⏰', aid: x.a.id, t: (x.a.nome || 'Aluno').split(' ')[0] + ' · ' + x.st.dadas + '/' + x.st.total + ' aulas · ' + (x.st.dias < 0 ? 'pacote venceu' : 'renovar até ' + pcBR(x.st.fim)) }));
   const semData = at.filter(a => !a.acesso_fim).length;
-  const vL = homeVencerHTML(at), nV = homeVencerLista(at).length;
-  const nT = demT.length + nV + rascs.length + restoT.length, nD = pix.length + acesso.length + pacAl.length + (semData ? 1 : 0);
+  const nT = demT.length + restoT.length, nD = pix.length + acesso.length + pacAl.length + (semData ? 1 : 0);
   const grp = (tit, n, corpo, vz) => '<div class="hm-gh">' + tit + ' <span class="sp"></span><small>' + n + '</small></div>' + (corpo || '<div class="hm-vz">' + vz + '</div>');
-  const corpoT = demT.slice(0, 6).map(it).join('') + vL + (rascs.length > 2 ? '<details class="hm-sem hm-rasc"><summary>📝 <b>' + rascs.length + ' rascunhos para revisar</b> · ' + rascs.slice(0, 3).map(x => escAttr((x.a.nome || '').split(' ')[0])).join(', ') + (rascs.length > 3 ? '…' : '') + '</summary>' + rascs.map(rascIt).join('') + '</details>' : rascs.map(rascIt).join('')) + restoT.slice(0, 6).map(it).join('');
+  const corpoT = demT.slice(0, 6).map(it).join('') + (demT.length > 6 ? '<details class="hm-sem"><summary>ver mais ' + (demT.length - 6) + '</summary>' + demT.slice(6).map(it).join('') + '</details>' : '') + restoT.slice(0, 6).map(it).join('') + (restoT.length > 6 ? '<details class="hm-sem"><summary>ver mais ' + (restoT.length - 6) + '</summary>' + restoT.slice(6).map(it).join('') + '</details>' : '');
+  const pg_ = homeProgresso(demT.concat(restoT, pix).map(x => x.i + (x.aid || x.t)).concat(acesso.map(x => x.i + (x.aid || x.t)), pacAl.map(x => 'pc' + x.a.id)));
+  const barra = pg_.total ? '<div class="hm-bar" style="margin-bottom:6px"><i style="width:' + Math.round(100 * pg_.feitas / pg_.total) + '%;background:#1fb583"></i></div>' : '';
   const corpoD = pix.map(it).join('') + pacIt.join('') + acesso.slice(0, 6).map(it).join('') + (semData ? '<button type="button" class="hm-it n0" onclick="nav(\'alunos\')"><span>📅</span><span>' + semData + ' aluno' + (semData > 1 ? 's' : '') + ' sem data de acesso · o aviso diário só vale com ela</span></button>' : '');
   const semH = semSinal.length ? '<details class="hm-sem"><summary>😴 <b>' + semSinal.length + ' aluno' + (semSinal.length > 1 ? 's' : '') + ' sem sinal há 5d+</b> · ' + semSinal.slice(0, 4).map(x => escAttr(x.t.split(' · ')[0])).join(', ') + (semSinal.length > 4 ? '…' : '') + '</summary>' + semSinal.map(it).join('') + '</details>' : '';
   const semApp = at.filter(a => a.auth_id && !a.app_instalado_em && !/teste|lguilh3rme/i.test(a.nome || ''));
   const semAppH = semApp.length ? '<details class="hm-sem"><summary>📲 <b>' + semApp.length + ' aluno' + (semApp.length > 1 ? 's' : '') + ' sem o app instalado</b> · ' + semApp.slice(0, 4).map(a => escAttr((a.nome || '').split(' ')[0])).join(', ') + (semApp.length > 4 ? '…' : '') + '</summary>' + semApp.map(a => '<button type="button" class="hm-it n0" data-id="' + escAttr(a.id || '') + '" onclick="homeIrAluno(this.dataset.id)"><span>📲</span><span>' + escAttr(a.nome || 'Aluno') + ' · pedir para instalar o app</span></button>').join('') + '</details>' : '';
-  const cTar = '<section class="card hm-c"><h3>✅ Tarefas de hoje <span class="sp"></span><small style="color:var(--t3);font-weight:500">' + (nT + nD) + '</small></h3>' + grp('🏋️ Treinos', nT, corpoT, 'Nada pendente. 🎉') + grp('💰 Pagamentos e vencimentos', nD, corpoD, 'Tudo em dia. 🎉') + semH + semAppH + '</section>';
+  const cTar = '<section class="card hm-c"><h3>✅ Tarefas de hoje <span class="sp"></span><small style="color:var(--t3);font-weight:500">' + (pg_.total ? pg_.feitas + ' de ' + pg_.total + ' feitas' : '0') + '</small></h3>' + barra + grp('🏋️ Treinos', nT, corpoT, 'Nada pendente. 🎉') + grp('💰 Pagamentos e vencimentos', nD, corpoD, 'Tudo em dia. 🎉') + semH + semAppH + '</section>';
   const dia = (off, rot) => {
     const d = new Date(); d.setDate(d.getDate() + off); const k = coletivasDateKey(d);
     const col = (homeAg.col && homeAg.col[k]) || [], per = (homeAg.per || []).filter(x => x.dados && (x.dados[k] || []).length);
@@ -4682,8 +4778,7 @@ function homeRender(){
   const slim = (h, t) => '<section class="card hm-c hm-slim"><h3>' + h + ' <span class="sp"></span><small style="color:var(--t3);font-weight:500">' + t + '</small></h3></section>';
   const cAcF = gr.length ? cAc : slim('🔔 Alunos recentes', 'sem atividade'), cAgF = (cAg.split('Nada programado.').length === 3) ? slim('🗓️ Agenda', 'nada hoje nem amanhã') : cAg;
   const cPac = pacs.length ? '<section class="card hm-c"><h3>🏋️ Pacotes do personal <span class="sp"></span><small style="color:var(--t3);font-weight:500">' + pacs.length + '</small></h3>' + pacs.map(x => '<button type="button" class="hm-it' + ((x.st.rest <= 1 || x.st.dias <= 7) ? ' n2' : '') + '" data-id="' + escAttr(x.a.id) + '" onclick="homeIrAulas(this.dataset.id)"><span>🏋️</span><span><b>' + escAttr((x.a.nome || 'Aluno').split(' ')[0]) + '</b> · ' + x.st.dadas + '/' + x.st.total + ' aulas · vence ' + pcBR(x.st.fim) + '</span><span class="t">' + x.st.rest + ' rest. <span class="btn ' + (pcEstado(x.a.id, pcIso(new Date())) === 'ok' ? 'bs' : 'bp') + '" style="font-size:10.5px;padding:3px 8px" data-id="' + escAttr(x.a.id) + '" onclick="event.stopPropagation();homePcHoje(this.dataset.id)" title="Marca (ou desmarca) a aula de hoje; em dupla vale para os dois">' + (pcEstado(x.a.id, pcIso(new Date())) === 'ok' ? '✓ hoje' : '✅ Hoje') + '</span></span></button>').join('') + '</section>' : '';
-  const agTopo = cAgF === cAg && dia(0, 'Hoje').indexOf('Nada programado.') < 0;
-  G.innerHTML = '<div class="hm-col">' + (agTopo ? cAg + cTar : cTar + cAgF) + cPac + '</div><div class="hm-col">' + cAcF + cNo + '</div>';
+  G.innerHTML = '<div class="hm-col">' + homeHeroHTML() + cTar + homeTreinosHTML(at) + cPac + '</div><div class="hm-col">' + cAgF + cAcF + cNo + '</div>';
 }
 
 // ── Notas (por contexto: geral, aluno, dia, exercício) + atalho para o Google Keep ──
@@ -5165,7 +5260,7 @@ function renderKanbanSemanaUm(sid){
     ${pbarHTML(sid,'','kb')}
     <div class="pg-head">
       <div class="kb-ttl"><span class="pg-title">🗂️ ${escAttr(sem.nome)}</span><span class="kb-resumo">${escAttr(((kbAnaliseDados(sem).ctx||[]).find(r=>r[0]==='Treino')||[])[1]||'')}</span></div>
-      <div style="display:flex;gap:6px;flex-shrink:0"><button class="btn bs kb-foco-btn" style="font-size:11px;padding:6px 12px" onclick="kbToggleFoco()" title="Esconde o menu lateral para caber mais colunas (só neste Quadro)">⛶ Foco</button><details class="pb-more"><summary class="btn bs" style="font-size:11px;padding:6px 12px" title="Mais ações da fase">⋯</summary><div class="pb-pop"><button class="pb-btn" style="justify-content:flex-start" onclick="mbAbrirColarTreino('${sid}')" title="Cola um treino em texto (Treino A / nome do exercício / 3x reps) e ele vira dias novos automaticamente">📋 Colar treino</button><button class="pb-btn" style="justify-content:flex-start" onclick="mbCopiarParaDocs('${sid}')" title="Copia a semana como tabela colorida para colar no Google Docs">📄 Copiar p/ Docs</button><button class="pb-btn" style="justify-content:flex-start" onclick="mbModeloChegada('${sid}')" title="Adiciona o dia 'Treino de chegada': mobilidade, 1 exercício por padrão de movimento e 8 min leves. Semana 1 = repetir; a carga sobe a partir da semana 2">🆕 Treino de chegada</button></div></details></div>
+      <div style="display:flex;gap:6px;flex-shrink:0"><button class="btn bs bs-btn" style="font-size:11px;padding:6px 12px" onclick="bsAbrir('${sid}')" title="Reaproveitar um dia de outro treino ou aluno">📚 Sessões</button><button class="btn bs kb-foco-btn" style="font-size:11px;padding:6px 12px" onclick="kbToggleFoco()" title="Esconde o menu lateral para caber mais colunas (só neste Quadro)">⛶ Foco</button><details class="pb-more"><summary class="btn bs" style="font-size:11px;padding:6px 12px" title="Mais ações da fase">⋯</summary><div class="pb-pop"><button class="pb-btn" style="justify-content:flex-start" onclick="mbAbrirColarTreino('${sid}')" title="Cola um treino em texto (Treino A / nome do exercício / 3x reps) e ele vira dias novos automaticamente">📋 Colar treino</button><button class="pb-btn" style="justify-content:flex-start" onclick="mbCopiarParaDocs('${sid}')" title="Copia a semana como tabela colorida para colar no Google Docs">📄 Copiar p/ Docs</button><button class="pb-btn" style="justify-content:flex-start" onclick="mbModeloChegada('${sid}')" title="Adiciona o dia 'Treino de chegada': mobilidade, 1 exercício por padrão de movimento e 8 min leves. Semana 1 = repetir; a carga sobe a partir da semana 2">🆕 Treino de chegada</button></div></details></div>
     </div>
     ${kbDadosHTML()}
     <div id="kb-analise-wrap">${kbAnaliseHTML(sem)}</div>
@@ -5645,6 +5740,75 @@ function kbMoverBloco(sDid,sBi,tDid,tBi){
   if(sBi<tBi)insertAt=tBi-1;
   d.blocos.splice(insertAt,0,b);
   const sid=_kbSemDeDia(sDid);if(sid)renderKanbanSemana(sid);
+}
+// ══ Biblioteca de sessões: reaproveita um dia de qualquer protocolo (cópia; sem DDL, só leitura) ══
+var _bs={sid:null,itens:null,vis:[]};
+function bsNorm(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+function bsItens(protos,nomes){
+  const lista=[],vistos={};
+  protos.slice().sort((a,b)=>(b.ativo?1:0)-(a.ativo?1:0)||String(b.data_inicio||'').localeCompare(String(a.data_inicio||''))).forEach(p=>{
+    const aluno=nomes[p.aluno_id]||'Aluno';
+    ((p.conteudo||{}).semanas||[]).forEach(sm=>(sm.dias||[]).forEach(d=>{
+      const blocos=d.blocos||[],exs=[];
+      blocos.forEach(b=>(b.exercicios||[]).forEach(e=>{if(e.nome)exs.push((e.nome+' '+(e.series||'')).trim());}));
+      if(!exs.length)return;
+      const k=JSON.stringify(blocos.map(b=>(b.exercicios||[]).map(e=>[bsNorm(e.nome),e.series||'',e.rest||'',e.cj==null?'':e.cj])));
+      const rot=aluno+(p.ativo?'':' (inativo)');
+      let it=vistos[k];
+      if(!it){it=vistos[k]={dia:d,nome:d.nome||'Dia',fase:sm.nome||'',proto:p.nome||'',ativo:!!p.ativo,alunos:[],exs:exs,busca:''};lista.push(it);}
+      if(it.alunos.indexOf(rot)<0)it.alunos.push(rot);
+      it.busca+=' '+bsNorm([aluno,d.nome,sm.nome,p.nome,exs.join(' '),blocos.map(b=>b.nome).join(' ')].join(' '));
+    }));
+  });
+  return lista;
+}
+async function bsAbrir(sid){
+  if(!semanas.some(x=>x.id===sid))return;
+  _bs.sid=sid;_bs.itens=null;
+  const box=document.getElementById('bs-lista');
+  document.getElementById('bs-q').value='';
+  openM('modal-sessoes');
+  if(!mbClient||!mbProfessor){box.innerHTML='<div style="font-size:12px;color:var(--t3)">Entre na sua conta para ver as sessões dos alunos.</div>';return;}
+  box.innerHTML='<div style="font-size:12px;color:var(--t3)">Carregando…</div>';
+  try{
+    const [pr,al]=await Promise.all([
+      mbClient.from('protocolos').select('id, aluno_id, nome, ativo, data_inicio, conteudo'),
+      mbClient.from('alunos').select('id, nome')]);
+    if(pr.error)throw pr.error;
+    if(al.error)throw al.error;
+    const nomes={};(al.data||[]).forEach(a=>{nomes[a.id]=a.nome;});
+    _bs.itens=bsItens(pr.data||[],nomes);
+    bsRender();
+  }catch(e){box.innerHTML='<div style="font-size:12px;color:#c03030">Não consegui carregar: '+escAttr(e.message||e)+'</div>';}
+}
+function bsRender(){
+  const box=document.getElementById('bs-lista');if(!box||!_bs.itens)return;
+  const termos=bsNorm(document.getElementById('bs-q').value).split(/\s+/).filter(Boolean);
+  const so=document.getElementById('bs-ativos').checked;
+  const todos=_bs.itens.filter(x=>(!so||x.ativo)&&termos.every(t=>x.busca.indexOf(t)>=0));
+  _bs.vis=todos.slice(0,40);
+  box.innerHTML=_bs.vis.map((x,i)=>`<div class="bs-item" style="border:1px solid var(--bd2);border-radius:8px;padding:8px 10px;margin-bottom:6px">
+    <div style="display:flex;gap:8px;align-items:flex-start">
+      <div style="flex:1;min-width:0"><b style="font-size:13px">${escAttr(x.nome)}</b> <span style="font-size:11px;color:var(--t3)">${x.exs.length} exerc. · ${escAttr(x.fase)}</span>
+        <div style="font-size:11px;color:var(--t3)">${escAttr(x.alunos.slice(0,3).join(', '))}${x.alunos.length>3?' +'+(x.alunos.length-3):''}</div></div>
+      <button class="btn bp" style="font-size:11px;padding:5px 12px;flex-shrink:0" onclick="bsUsar(${i})">＋ Usar</button>
+    </div>
+    <details><summary style="font-size:11px;cursor:pointer;margin-top:4px">${escAttr(x.exs.slice(0,3).join(' · '))}${x.exs.length>3?' …':''}</summary><div style="font-size:11px;margin-top:4px">${x.exs.map(escAttr).join('<br>')}</div></details>
+  </div>`).join('')+(todos.length>40?`<div style="font-size:11px;color:var(--t3)">Mostrando 40 de ${todos.length}. Refine a busca.</div>`:'')||'<div style="font-size:12px;color:var(--t3)">Nenhuma sessão encontrada.</div>';
+}
+function bsUsar(i){
+  const it=_bs.vis[i],s=semanas.find(x=>x.id===_bs.sid);if(!it||!s)return;
+  const d=JSON.parse(JSON.stringify(it.dia));
+  d.id=s.id+'d'+dc++;
+  if(s.dias.some(x=>x.nome===d.nome))d.nome=d.nome+' (cópia)';
+  if(d.diaSemana&&s.dias.some(x=>x.diaSemana===d.diaSemana))d.diaSemana='';
+  s.dias.push(d);
+  closeM('modal-sessoes');
+  const noQuadro=!!document.querySelector('[id^="page-kb-"].active');
+  renderAll();
+  _pbDirty=true;pbRefreshDest();
+  nav(noQuadro?'kb-'+s.id:d.id);
+  notify('Sessão copiada: revise cargas e observações e salve.');
 }
 function kbAddDia(sid){
   addDia(sid);
@@ -6367,7 +6531,7 @@ function renderSB(){
         </span>
       </div>`;
     });
-    h+=`<div class="ni-add" onclick="addDia('${s.id}')">+ dia</div>`;
+    h+=`<div class="ni-add" onclick="addDia('${s.id}')">+ dia</div><div class="ni-add" onclick="bsAbrir('${s.id}')">📚 sessão pronta</div>`;
   });
   h+=`<div class="sep"></div><div class="ni-add" onclick="addSem()">+ mesociclo</div>`;
   if(semanas.length>1)h+=`<div class="ni-add del" onclick="rmSem()">− mesociclo</div>`;
