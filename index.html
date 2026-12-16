@@ -692,6 +692,11 @@ body.sel-mode .kb-card{cursor:pointer}body.sel-mode .kb-grupo-hd .sel-cb{margin-
 #page-coletivas .cl-blocos.pers .cl-bloco[data-cor]{border-color:color-mix(in srgb,var(--cc) 45%,var(--bd))!important}
 #page-coletivas .cl-blocos.pers .cl-conj{font-size:11px}
 #page-coletivas .cl-blocos.pers .cl-nome{min-width:120px;font-size:12.5px;padding:4px 6px}
+#page-coletivas .cl-blocos.pers .cl-bhd{flex-wrap:wrap}
+#page-coletivas .cl-blocos.pers .cl-bhd>*{order:4}#page-coletivas .cl-blocos.pers .cl-bhd>.cl-n{order:0}#page-coletivas .cl-blocos.pers .cl-bhd>.cl-nome,#page-coletivas .cl-blocos.pers .cl-bhd>span[style]{order:1;flex:1;min-width:0}
+#page-coletivas .cl-blocos.pers .cl-bhd>.cl-ib.x{order:2}#page-coletivas .cl-blocos.pers .cl-bhd::after{content:"";order:3;flex-basis:100%}
+#page-coletivas .cl-blocos.pers .cl-bhd select{width:auto}#page-coletivas .cl-blocos.pers .cl-bloco .cl-bhd .cl-ib{display:inline-block}
+#page-coletivas .cl-blocos.pers .cl-ex .cl-ib.x{display:inline-block}#page-coletivas .cl-blocos.pers .cl-exn{min-width:0}
 .cl-day-hd{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
 .cl-day-t{font-size:15px;font-weight:800}
 .cl-dup{width:auto!important;font-size:11px;padding:3px 6px}
@@ -956,10 +961,10 @@ body.rn .hm-hero{background:linear-gradient(135deg,color-mix(in srgb,var(--P) 26
 }
 @media print{#mobnav{display:none}}
 .hg:empty{display:none}.hm-2c>div{min-width:0}
-@media(max-width:1099px){.hcol{display:contents}.hg-hero{order:1}.hg-tar{order:2}.hg-tr{order:3}.hg-pac{order:4}.hg-ag{order:5}.hg-ac{order:6}.hg-no{order:7}}
+@media(max-width:1099px){.hcol{display:contents}.hg-hero{order:1}.hg-tar{order:2}.hg-tr{order:3}.hg-cob{order:4}.hg-pac{order:5}.hg-ac{order:6}.hg-ag{order:7}.hg-no{order:8}}
 @media(min-width:1100px){
 #home-grid.hm-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);align-items:start;gap:12px}
-.hcol{display:flex;flex-direction:column;gap:12px;min-width:0}.hg-tr{grid-column:1/-1}
+.hcol{display:flex;flex-direction:column;gap:12px;min-width:0}.hg-tr{min-width:0}
 .hm-2c{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
 .hm-trl{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:8px;max-height:none;overflow:visible}
 .hm-tr{border:1px solid var(--bd)!important;border-radius:12px;padding:9px 12px;background:var(--cl)}
@@ -1631,7 +1636,7 @@ body.tv-on{overflow:hidden}
 </div>
 <div class="page" id="page-coletivas">
   <div class="pg-head">
-    <div><div class="pg-title" id="coletivas-titulo">🤸 Aulas Coletivas</div><div class="pg-sub" id="coletivas-sub">Cada dia é independente — defina o treino de uma data específica, sem repetir automaticamente nas outras semanas. Sem vídeo, só a lista de blocos/exercícios pra quem vai dar a aula. Fica salvo no banco e pode ser mostrado no app pra alunos específicos (aba Alunos → botão 🤸).</div></div>
+    <div><div class="pg-title" id="coletivas-titulo">🤸 Aulas Coletivas</div><div class="pg-sub" id="coletivas-sub"></div></div>
     <div style="display:flex;gap:6px;align-self:flex-start">
       <button class="btn bs" onclick="tvAbrir()" title="Tela cheia para a TV: lista, estações ou foco, com cronômetro">📺 Modo TV</button>
       <button class="btn bs" id="coletivas-link-btn" onclick="coletivasCopiarLinkPublico()" title="Link público das aulas coletivas (sem login)">🔗 Copiar link</button>
@@ -4916,7 +4921,8 @@ function homeRender(){
   const semH = semSinal.length ? '<details class="hm-sem"><summary>😴 <b>' + semSinal.length + ' aluno' + (semSinal.length > 1 ? 's' : '') + ' sem sinal há 5d+</b> · ' + semSinal.slice(0, 4).map(x => escAttr(x.t.split(' · ')[0])).join(', ') + (semSinal.length > 4 ? '…' : '') + '</summary>' + semSinal.map(it).join('') + '</details>' : '';
   const semApp = at.filter(a => a.auth_id && !a.app_instalado_em && !/teste|lguilh3rme/i.test(a.nome || ''));
   const semAppH = semApp.length ? '<details class="hm-sem"><summary>📲 <b>' + semApp.length + ' aluno' + (semApp.length > 1 ? 's' : '') + ' sem o app instalado</b> · ' + semApp.slice(0, 4).map(a => escAttr((a.nome || '').split(' ')[0])).join(', ') + (semApp.length > 4 ? '…' : '') + '</summary>' + semApp.map(a => '<button type="button" class="hm-it n0" data-id="' + escAttr(a.id || '') + '" onclick="homeIrAluno(this.dataset.id)"><span>📲</span><span>' + escAttr(a.nome || 'Aluno') + ' · pedir para instalar o app</span></button>').join('') + '</details>' : '';
-  const cTar = '<section class="card hm-c"><h3>✅ Tarefas de hoje <span class="sp"></span><small style="color:var(--t3);font-weight:500">' + (pg_.total ? pg_.feitas + ' de ' + pg_.total + ' feitas' : '0') + '</small></h3>' + barra + '<div class="hm-2c"><div>' + grp('🏋️ Treinos', nT, corpoT, 'Nada pendente. 🎉') + '</div><div>' + grp('💰 Pagamentos e vencimentos', nD, corpoD, 'Tudo em dia. 🎉') + '</div></div>' + semH + semAppH + '</section>';
+  const cTar = '<section class="card hm-c"><h3>✅ Tarefas de hoje <span class="sp"></span><small style="color:var(--t3);font-weight:500">' + (pg_.total ? pg_.feitas + ' de ' + pg_.total + ' feitas' : '0') + '</small></h3>' + barra + grp('🏋️ Treinos', nT, corpoT, 'Nada pendente. 🎉') + semH + semAppH + '</section>';
+  const cCob = '<section class="card hm-c">' + grp('💰 Pagamentos e vencimentos', nD, corpoD, 'Tudo em dia. 🎉') + '</section>';
   const dia = (off, rot) => {
     const d = new Date(); d.setDate(d.getDate() + off); const k = coletivasDateKey(d);
     const col = (homeAg.col && homeAg.col[k]) || [], per = (homeAg.per || []).filter(x => x.dados && (x.dados[k] || []).length);
@@ -4935,7 +4941,8 @@ function homeRender(){
   const slim = (h, t) => '<section class="card hm-c hm-slim"><h3>' + h + ' <span class="sp"></span><small style="color:var(--t3);font-weight:500">' + t + '</small></h3></section>';
   const cAcF = gr.length ? cAc : slim('🔔 Alunos recentes', 'sem atividade'), cAgF = (cAg.split('Nada programado.').length === 3) ? slim('🗓️ Agenda', 'nada hoje nem amanhã') : cAg;
   const cPac = pacs.length ? '<section class="card hm-c"><h3>🏋️ Pacotes do personal <span class="sp"></span><small style="color:var(--t3);font-weight:500">' + pacs.length + '</small></h3>' + pacs.map(x => '<button type="button" class="hm-it' + ((x.st.rest <= 1 || x.st.dias <= 7) ? ' n2' : '') + '" data-id="' + escAttr(x.a.id) + '" onclick="homeIrAulas(this.dataset.id)"><span>🏋️</span><span><b>' + escAttr((x.a.nome || 'Aluno').split(' ')[0]) + '</b> · ' + x.st.dadas + '/' + x.st.total + ' aulas · vence ' + pcBR(x.st.fim) + '</span><span class="t">' + x.st.rest + ' rest. <span class="btn ' + (pcEstado(x.a.id, pcIso(new Date())) === 'ok' ? 'bs' : 'bp') + '" style="font-size:10.5px;padding:3px 8px" data-id="' + escAttr(x.a.id) + '" onclick="event.stopPropagation();homePcHoje(this.dataset.id)" title="Marca (ou desmarca) a aula de hoje; em dupla vale para os dois">' + (pcEstado(x.a.id, pcIso(new Date())) === 'ok' ? '✓ hoje' : '✅ Hoje') + '</span></span></button>').join('') + '</section>' : '';
-  G.innerHTML = '<div class="hcol"><div class="hg hg-hero">' + homeHeroHTML() + '</div><div class="hg hg-ag">' + cAgF + '</div><div class="hg hg-no">' + cNo + '</div></div><div class="hcol"><div class="hg hg-tar">' + cTar + '</div></div><div class="hcol"><div class="hg hg-ac">' + cAcF + '</div><div class="hg hg-pac">' + cPac + '</div></div><div class="hg hg-tr">' + homeTreinosHTML(at) + '</div>';
+  const hg = (c, h) => '<div class="hg hg-' + c + '">' + h + '</div>', hc = h => '<div class="hcol">' + h + '</div>';
+  G.innerHTML = hc(hg('hero', homeHeroHTML()) + hg('ac', cAcF) + hg('no', cNo)) + hc(hg('tar', cTar) + hg('tr', homeTreinosHTML(at)) + hg('cob', cCob)) + hc(hg('ag', cAgF) + hg('pac', cPac));
 }
 
 // ── Notas (por contexto: geral, aluno, dia, exercício) + atalho para o Google Keep ──
