@@ -966,6 +966,7 @@ body.rn .hm-hero{background:linear-gradient(135deg,color-mix(in srgb,var(--P) 26
 #home-grid.hm-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);align-items:start;gap:12px}
 .hcol{display:flex;flex-direction:column;gap:12px;min-width:0}.hg-tr{min-width:0}
 .hm-2c{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+@media(max-width:1599px){#home-grid.hm-grid{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);grid-template-rows:auto 1fr}#home-grid>.hcol:nth-child(2){grid-column:1;grid-row:1/span 2}#home-grid>.hcol:nth-child(1){grid-column:2;grid-row:1}#home-grid>.hcol:nth-child(3){grid-column:2;grid-row:2}}
 .hm-trl{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:8px;max-height:none;overflow:visible}
 .hm-tr{border:1px solid var(--bd)!important;border-radius:12px;padding:9px 12px;background:var(--cl)}
 .hm-tr:hover{border-color:color-mix(in srgb,var(--P) 55%,var(--bd))!important}
