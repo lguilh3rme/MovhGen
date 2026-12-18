@@ -933,6 +933,8 @@ body.rn .tb::after{content:'';position:absolute;left:0;right:0;bottom:-1px;heigh
 #home-kpis{gap:6px!important;margin-bottom:10px!important}
 #home-kpis .hm-k{display:flex!important;align-items:baseline;gap:6px;padding:5px 10px!important;min-width:0}
 #home-kpis .hm-k b{display:inline!important;font-size:17px!important}#home-kpis .hm-k span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px!important}
+html body .app{grid-template-columns:176px 1fr!important}
+html body .sb{padding-left:.4rem!important;padding-right:.4rem!important}
 html body .ni{padding:5px 8px!important;font-size:12.5px!important;gap:8px!important;min-height:0!important}
 html body .ni .ic{font-size:13px!important;width:16px!important}
 html body .sb-top{margin-bottom:.35rem!important;padding-bottom:.35rem!important}
@@ -943,7 +945,7 @@ html body .sb-top{margin-bottom:.35rem!important;padding-bottom:.35rem!important
 @media(max-width:900px){.hm-grid{grid-template-columns:minmax(0,1fr)}}
 .hm-fr{display:flex;align-items:center;gap:8px;width:100%;padding:6px 2px;border:0;border-top:1px solid var(--bd2);background:none;color:inherit;font:inherit;font-size:12px;text-align:left;cursor:pointer}
 .hm-fr:first-of-type{border-top:0}.hm-fr:hover{background:var(--cl)}.hm-fr .tm{flex:0 0 34px;text-align:right;font-size:11px;color:var(--t3);font-variant-numeric:tabular-nums}
-.hm-fr b{white-space:nowrap}.hm-fr .bds{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.hm-fr{display:grid!important;grid-template-columns:34px 76px minmax(0,1fr);align-items:start;gap:8px}.hm-fr b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}.hm-fl{max-height:330px;overflow-y:auto}.hm-fr .bds{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
 .hm-bd{font-size:11px;padding:1px 8px;border-radius:99px;white-space:nowrap;background:color-mix(in srgb,var(--c,#888) 18%,transparent);border:1px solid color-mix(in srgb,var(--c,#888) 42%,transparent);color:var(--tx)}
 .hm-sem summary{cursor:pointer;color:var(--t3);font-size:11px;padding:8px 0 2px;border-top:1px dashed var(--bd2);margin-top:6px;list-style:none}.hm-sem summary::-webkit-details-marker{display:none}
 .hm-sem summary b{color:var(--t2);font-weight:600}.hm-sem .hm-it{opacity:.75}.hm-k.m{opacity:.7}
@@ -978,12 +980,12 @@ body.rn .hm-hero{background:linear-gradient(135deg,color-mix(in srgb,var(--P) 26
 .hcol{display:flex;flex-direction:column;gap:12px;min-width:0}.hg-tr{min-width:0}
 .hm-2c{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
 @media(max-width:1599px){#home-grid.hm-grid{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);grid-template-rows:auto 1fr}#home-grid>.hcol:nth-child(2){grid-column:1;grid-row:1/span 2}#home-grid>.hcol:nth-child(1){grid-column:2;grid-row:1}#home-grid>.hcol:nth-child(3){grid-column:2;grid-row:2}}
-.hm-trl{display:block;max-height:292px;overflow-y:auto;padding-right:4px}
-.hm-tr{border:0!important;border-top:1px solid var(--bd2)!important;border-radius:0;padding:5px 2px;background:none}
+.hm-trl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;align-content:start;max-height:312px;overflow-y:auto;padding-right:4px}
+.hm-tr{border:0!important;border-top:1px solid var(--bd2)!important;border-radius:0;padding:6px 2px;background:none;min-width:0}
 .hm-tr:hover{background:color-mix(in srgb,var(--P) 7%,transparent)}
-.hm-tn b{display:inline;margin-right:8px;font-size:12.5px}.hm-tn small{display:inline;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hm-tn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hm-tn .hm-bar{display:none}
+.hm-tn{display:block;min-width:0}.hm-tn b{display:inline;margin-right:8px;font-size:12.5px;white-space:nowrap}
+.hm-tn small{display:inline;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-tn .hm-bar{display:block;height:3px;margin-top:5px;border-radius:3px;background:var(--bd2);overflow:hidden}.hm-tn .hm-bar i{display:block;height:100%}
 .hm-tr>.btn.bp{background:transparent!important;border:1px solid var(--bd)!important;color:var(--t2)!important;box-shadow:none!important}
 .hm-tr.urg>.btn.bp{background:var(--P)!important;border-color:transparent!important;color:#fff!important}
 .hm-hero>b{font-size:17px}
