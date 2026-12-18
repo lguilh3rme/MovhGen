@@ -47,6 +47,11 @@ Sem `$GITHUB_TOKEN` não há push: entregar `index.html` + patch (`git diff`) do
 ## Agents (repo MovhGen, `.claude/agents/`)
 `movh-treino` (montar/revisar protocolos; conhece a fase única base 8 sem e a progressão dupla; lê `docs/aprendizados-treino.md` e `docs/base-teorica.md`) e `movh-gestao` (vencimentos, cobrança, mensagens). Só leem e sugerem. Dúvida de treino → movh-treino; cobrança/renovação → movh-gestao.
 
+## Bloqueios e passos manuais
+- Comando recusado (ex.: plugin de privacidade): parar, avisar e não contornar. Passos manuais só se o dono quiser.
+- Causa do bloqueio `cc-plugin-privacy` (17-18/12): e-mail real do dono dentro do código/testes (era `A_PERSONAL_EMAILS` no `app.js`). Agora vive em `tools/config.json` (`personalEmails`) e o export troca `__MOVH_PERSONAL_EMAILS__`. NUNCA colocar e-mail real em `src/`, `tools/*.js` ou testes; scripts que o citem também são barrados (usar Edit, não script com o e-mail).
+- Export à mão: criar a pasta antes (`mkdir -p /tmp/x`), senão dá ENOENT. `bash tools/run_all.sh` já cria.
+
 ## Testes (da raiz do MovhGen, caminhos ABSOLUTOS)
 ATALHO: `bash tools/run_all.sh` roda a suíte inteira (sintaxe, export, 10 testes) e imprime só PASS/FAIL com as contagens esperadas (`-v` mostra detalhe). Publicar o app: `bash tools/release.sh` (ensaio: export, A_BUILD==version.json, cmp com o clone do `movh`; diz IDÊNTICO e não gasta crédito) e `bash tools/release.sh --push -m "texto"` (commit + push direto no main do `movh`; exporte `MOVH_TRAILER` com as linhas de atribuição). Lista detalhada abaixo só para depurar um teste.
 Detalhe de cada teste (contagens esperadas, `kbm.py`, `t.py`) só para depurar: `docs/procedimentos-raros.md`.

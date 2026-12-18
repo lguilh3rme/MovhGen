@@ -29,8 +29,8 @@ with sync_playwright() as p:
       aClient.auth.getSession=()=>Promise.resolve(sessao('outro@x.com'));
       aClient.from=()=>tabela('tk1'); aAlunoRow={email:'outro@x.com'};
       await aPersonalVerificar(); o.outroEmail=getComputedStyle(document.getElementById('tBtnPersonal')).display;
-      aClient.auth.getSession=()=>Promise.resolve(sessao('LGuilh3rme@gmail.com'));
-      aAlunoRow={email:'LGuilh3rme@gmail.com'};
+      aClient.auth.getSession=()=>Promise.resolve(sessao(A_PERSONAL_EMAILS[0].replace(/^./,c=>c.toUpperCase())));
+      aAlunoRow={email:A_PERSONAL_EMAILS[0]};
       aClient.from=()=>tabela(null);
       await aPersonalVerificar(); o.criaToken=getComputedStyle(document.getElementById('tBtnPersonal')).display+':'+aPersonalToken;
       aClient.from=()=>({select(){return this},maybeSingle(){return Promise.resolve({data:null,error:{message:'rls'}})}});

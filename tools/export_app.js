@@ -20,7 +20,13 @@ const logosProntas = lpIni >= 0 ? src.slice(lpIni, lpFim) : 'const LOGO_PRONTAS=
 const code = logosProntas + '\nconst localStorage={getItem:(k)=>k==="movh_logo_custom"?(' + JSON.stringify(cfg.logo || '') + '||null):null};' +
   'const DEFAULT_LOGIN_LOGO=' + JSON.stringify(defLogo) + ';' +
   'const plLand={appUrl:"",netlifyUrl:' + JSON.stringify(cfg.netlifyUrl || '') + '};\n' + body + '\nreturn out;';
-const out = new Function('return (function(){' + code + '})()')();
+const out0 = new Function('return (function(){' + code + '})()')();
+// E-mails liberados para o botão Personal no app: moram em config.json (personalEmails), não no código.
+const PH_EMAILS = '__MOVH_PERSONAL_EMAILS__';
+if (out0.split(PH_EMAILS).length !== 2) throw new Error('placeholder ' + PH_EMAILS + ' deve aparecer 1x no app');
+const emails = (cfg.personalEmails || []).map(e => String(e).trim().toLowerCase()).filter(Boolean);
+if (!emails.length) throw new Error('config.json: personalEmails vazio (o botão Personal sumiria do app)');
+const out = out0.replace(PH_EMAILS, () => emails.join("','"));
 // Carimbo da versão (hash do conteúdo): vai em A_BUILD dentro do app e em version.json ao lado da saída.
 // O app consulta version.json e recarrega sozinho quando o carimbo muda (ver aChecarVersao no Gerador).
 const crypto = require('crypto'), path = require('path');
