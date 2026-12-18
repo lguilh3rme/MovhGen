@@ -3979,7 +3979,7 @@ function aColPlay(btn){
 }
 // ══ Modo TV da página pública /coletivas: blocos coloridos, reps antes do nome, cronômetro por bloco (b.cron), A−/A+, ▶ vídeos ══
 var ATV = { fz: 1, vid: false, cfg: false, modo: 'tempo', w: 40, t: 15, d: 60, r: 3, bi: 0, k: 0, steps: [], acc: 0, ini: 0, rod: false, tk: null, bl: [] };
-function aTvBlocos(){ return ((aColetivasCache && aColetivasCache[aColetivasDiaSel]) || []).filter(function(b){ return (b.exercicios || []).some(function(e){ return e.nome; }); }); }
+function aTvBlocos(){ return ((aColetivasCache && aColetivasCache[aColetivasDiaSel]) || []).filter(function(b){ return b.tv !== false && (b.exercicios || []).some(function(e){ return e.nome; }); }); }
 function aTvCron(){ var c = ATV.bl[ATV.bi] && ATV.bl[ATV.bi].cron; if (!c) return; ATV.modo = c.m === 'cont' ? 'reps' : 'tempo'; ['w','t','d','r'].forEach(function(k){ if (c[k] != null) ATV[k] = +c[k] || 0; }); }
 function aTvReset(){
   var b = ATV.bl[ATV.bi], n = b ? b.exercicios.filter(function(e){ return e.nome; }).length : 0, s = [], r, i;
