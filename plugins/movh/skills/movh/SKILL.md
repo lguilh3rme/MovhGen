@@ -49,6 +49,7 @@ Sem `$GITHUB_TOKEN` não há push: entregar `index.html` + patch (`git diff`) do
 
 ## Bloqueios e passos manuais
 - Comando recusado (ex.: plugin de privacidade): parar, avisar e não contornar. Passos manuais só se o dono quiser.
+- Causa do bloqueio `cc-plugin-privacy` (17-18/12): e-mail real do dono dentro do código/testes (era `A_PERSONAL_EMAILS` no `app.js`). Agora vive em `tools/config.json` (`personalEmails`) e o export troca `__MOVH_PERSONAL_EMAILS__`. NUNCA colocar e-mail real em `src/`, `tools/*.js` ou testes; scripts que o citem também são barrados (usar Edit, não script com o e-mail).
 - Export à mão: criar a pasta antes (`mkdir -p /tmp/x`), senão dá ENOENT. `bash tools/run_all.sh` já cria.
 
 ## Testes (da raiz do MovhGen, caminhos ABSOLUTOS)

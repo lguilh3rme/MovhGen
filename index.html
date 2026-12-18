@@ -19420,7 +19420,7 @@ function aVerColetivas(){
 }
 // Personal dentro do app: só para quem estiver liberado (A_PERSONAL_EMAILS) E for o professor dono do acesso
 // (o servidor só devolve o token de personal_acesso para o próprio professor: RLS professor_id = auth.uid()).
-const A_PERSONAL_EMAILS = ['lguilh3rme@gmail.com'];
+const A_PERSONAL_EMAILS = ['__MOVH_PERSONAL_EMAILS__'];
 let aPersonalToken = null;
 async function aPersonalVerificar(){
   const b = document.getElementById('tBtnPersonal'); if (!b) return;
