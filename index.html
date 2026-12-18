@@ -978,9 +978,14 @@ body.rn .hm-hero{background:linear-gradient(135deg,color-mix(in srgb,var(--P) 26
 .hcol{display:flex;flex-direction:column;gap:12px;min-width:0}.hg-tr{min-width:0}
 .hm-2c{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
 @media(max-width:1599px){#home-grid.hm-grid{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);grid-template-rows:auto 1fr}#home-grid>.hcol:nth-child(2){grid-column:1;grid-row:1/span 2}#home-grid>.hcol:nth-child(1){grid-column:2;grid-row:1}#home-grid>.hcol:nth-child(3){grid-column:2;grid-row:2}}
-.hm-trl{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:8px;max-height:none;overflow:visible}
-.hm-tr{border:1px solid var(--bd)!important;border-radius:12px;padding:9px 12px;background:var(--cl)}
-.hm-tr:hover{border-color:color-mix(in srgb,var(--P) 55%,var(--bd))!important}
+.hm-trl{display:block;max-height:292px;overflow-y:auto;padding-right:4px}
+.hm-tr{border:0!important;border-top:1px solid var(--bd2)!important;border-radius:0;padding:5px 2px;background:none}
+.hm-tr:hover{background:color-mix(in srgb,var(--P) 7%,transparent)}
+.hm-tn b{display:inline;margin-right:8px;font-size:12.5px}.hm-tn small{display:inline;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-tn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-tn .hm-bar{display:none}
+.hm-tr>.btn.bp{background:transparent!important;border:1px solid var(--bd)!important;color:var(--t2)!important;box-shadow:none!important}
+.hm-tr.urg>.btn.bp{background:var(--P)!important;border-color:transparent!important;color:#fff!important}
 .hm-hero>b{font-size:17px}
 }
 /* ── Modo TV ── */
@@ -4687,7 +4692,7 @@ function personalPubRender(){
 }
 
 // ══ v59: Início (dashboard), barra superior, Notas, abas da Configuração, Aparência ══
-var MOVH_VER = 'v71.1 · 18/12';
+var MOVH_VER = 'v71.2 · 18/12';
 function verAplicar(){ const e = document.querySelector('.sb-ver'); if (e) e.textContent = MOVH_VER; }
 
 // ── Visual (Rubro-Negro translúcido | Clean | Clássico) e tema ──
@@ -4900,7 +4905,7 @@ function homeTreinosHTML(at){
   const linhas=L.map(x=>{
     const n=(x.a.nome||'Aluno').split(' '),nm=n[0]+(n[1]?' '+n[1]:'');
     const oc=x.m==='aluno'?'homeIrAluno(this.dataset.id)':'homeAbrirFase(this.dataset.id,this.dataset.m)';
-    return '<div class="hm-tr" data-id="'+escAttr(x.a.id)+'" data-a="'+(x.u?1:0)+'" data-r="'+(x.r?1:0)+'"'+((f==='t'||(f==='a'&&x.u)||(f==='r'&&x.r))?'':' hidden')+'><button type="button" class="hm-tn" data-id="'+escAttr(x.a.id)+'" onclick="homeIrAluno(this.dataset.id)"><b>'+escAttr(nm)+'</b><small>'+x.info+'</small>'+(x.pct?'<span class="hm-bar"><i style="width:'+x.pct+'%;background:'+x.cor+'"></i></span>':'')+'</button><button type="button" class="btn '+x.cls+'" data-id="'+escAttr(x.a.id)+'" data-m="'+x.m+'" onclick="'+oc+'">'+x.bt+'</button></div>';
+    return '<div class="hm-tr'+((x.cor==='#d8202f'||x.m==='aluno')?' urg':'')+'" data-id="'+escAttr(x.a.id)+'" data-a="'+(x.u?1:0)+'" data-r="'+(x.r?1:0)+'"'+((f==='t'||(f==='a'&&x.u)||(f==='r'&&x.r))?'':' hidden')+'><button type="button" class="hm-tn" data-id="'+escAttr(x.a.id)+'" onclick="homeIrAluno(this.dataset.id)"><b>'+escAttr(nm)+'</b><small>'+x.info+'</small>'+(x.pct?'<span class="hm-bar"><i style="width:'+x.pct+'%;background:'+x.cor+'"></i></span>':'')+'</button><button type="button" class="btn '+x.cls+'" data-id="'+escAttr(x.a.id)+'" data-m="'+x.m+'" onclick="'+oc+'">'+x.bt+'</button></div>';
   }).join('');
   return '<section class="card hm-c" id="hm-treinos"><h3>🏋️ Treinos <span class="sp"></span><small style="color:var(--t3);font-weight:500">por urgência</small></h3><div class="hm-f">'+chip('a','Atualizar',nU)+chip('r','Rascunhos',nR)+chip('t','Todos',L.length)+'</div><div class="hm-trl">'+linhas+'</div></section>';
 }
