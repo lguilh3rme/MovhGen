@@ -182,6 +182,16 @@ select{cursor:pointer}
 .kb-card-txt{flex:1;min-width:0}
 .kb-card-n{font-size:11px;font-weight:600;color:var(--tx);line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .kb-card-b{font-size:11px;color:var(--t3);margin-top:1px}
+/* Quadro: feedback de arrastar */
+.kb-card.kb-dragging,.kb-grupo.kb-dragging{opacity:.35}
+.kb-card.kb-ins-top{box-shadow:0 -3px 0 0 var(--P)!important}
+.kb-card.kb-ins-bot{box-shadow:0 3px 0 0 var(--P)!important}
+.kb-grupo.kb-ins-top{box-shadow:0 -3px 0 0 var(--P)}
+.kb-grupo.kb-ins-bot{box-shadow:0 3px 0 0 var(--P)}
+.kb-grupo.kb-drop-ok{outline:2px dashed var(--P);outline-offset:-2px;background:rgba(216,32,47,.07)}
+body.kb-arrastando .kb-add{border-color:var(--P);color:var(--P)}
+body.kb-arrastando .kb-card{cursor:grabbing}
+.kb-card .kb-drag-h,.kb-grupo-hd .kb-drag-h{cursor:grab}
 .kb-vazio{font-size:11px;color:var(--t3);padding:2px 0 6px;font-style:italic}
 .kb-add{width:100%;padding:5px;border:1.5px dashed var(--bd);border-radius:7px;background:transparent;color:var(--t3);font-size:11px;cursor:pointer;font-family:inherit;transition:all .12s}
 .kb-add:hover{border-color:var(--P);color:var(--Pd);background:var(--Pl);border-style:solid}
@@ -5916,47 +5926,91 @@ function kbRmBloco(did,bi){
 // tipos de arrasto: exercício (entre blocos, inclusive de dias
 // diferentes) e bloco inteiro (reordena dentro do mesmo dia).
 let _kbDrag=null; // {type:'ex',did,bi,i} | {type:'bloco',did,bi}
-function kbDragStartEx(e,did,bi,i){_kbDrag={type:'ex',did,bi,i};e.dataTransfer.effectAllowed='move';e.stopPropagation();}
-function kbDragStartBloco(e,did,bi){_kbDrag={type:'bloco',did,bi};e.dataTransfer.effectAllowed='move';e.stopPropagation();}
-function kbDragOver(e){e.preventDefault();e.dataTransfer.dropEffect='move';}
+function kbDragLimpar(){document.querySelectorAll('.kb-dragging,.kb-ins-top,.kb-ins-bot,.kb-drop-ok').forEach(n=>n.classList.remove('kb-dragging','kb-ins-top','kb-ins-bot','kb-drop-ok'));document.body.classList.remove('kb-arrastando');}
+function kbDragStartEx(e,did,bi,i){_kbDrag={type:'ex',did,bi,i};e.dataTransfer.effectAllowed='move';e.stopPropagation();const el=e.currentTarget;setTimeout(()=>{el.classList.add('kb-dragging');document.body.classList.add('kb-arrastando');},0);}
+function kbDragStartBloco(e,did,bi){_kbDrag={type:'bloco',did,bi};e.dataTransfer.effectAllowed='move';e.stopPropagation();const el=e.currentTarget.closest('.kb-grupo')||e.currentTarget;setTimeout(()=>{el.classList.add('kb-dragging');document.body.classList.add('kb-arrastando');},0);}
+// Marca onde o item vai cair (linha antes/depois do cartão ou contorno do bloco) e rola o quadro nas bordas
+function kbDragMark(e){
+  if(!_kbDrag)return;
+  document.querySelectorAll('.kb-ins-top,.kb-ins-bot,.kb-drop-ok').forEach(n=>n.classList.remove('kb-ins-top','kb-ins-bot','kb-drop-ok'));
+  const t=e.target&&e.target.closest?e.target:null;if(!t)return;
+  const card=t.closest('.kb-card'),g=t.closest('.kb-grupo');
+  _kbDrag.after=false;_kbDrag.ref=null;
+  if(_kbDrag.type==='ex'&&card){const r=card.getBoundingClientRect();const after=e.clientY>r.top+r.height/2;card.classList.add(after?'kb-ins-bot':'kb-ins-top');_kbDrag.after=after;_kbDrag.ref=card;}
+  else if(_kbDrag.type==='bloco'&&g){const r=g.getBoundingClientRect();const after=e.clientY>r.top+r.height/2;g.classList.add(after?'kb-ins-bot':'kb-ins-top');_kbDrag.after=after;_kbDrag.ref=g;}
+  else if(g)g.classList.add('kb-drop-ok');
+}
+function kbAutoScroll(e){
+  if(!_kbDrag)return;const M=70,V=Math.min(24,8+((e.clientX<M?M-e.clientX:e.clientX>innerWidth-M?e.clientX-(innerWidth-M):0)/3));
+  let dx=0,dy=0;if(e.clientX<M)dx=-V;else if(e.clientX>innerWidth-M)dx=V;if(e.clientY<M+50)dy=-V;else if(e.clientY>innerHeight-M)dy=V;
+  if(!dx&&!dy)return;
+  let n=e.target&&e.target.closest?e.target:null,done=false;
+  while(n&&n!==document.body){const cs=getComputedStyle(n);if(dx&&n.scrollWidth>n.clientWidth+2&&/(auto|scroll)/.test(cs.overflowX)){n.scrollLeft+=dx;done=true;break;}n=n.parentElement;}
+  if(!done&&dx)window.scrollBy(dx,0);if(dy)window.scrollBy(0,dy);
+}
+function kbDragOver(e){e.preventDefault();e.dataTransfer.dropEffect='move';kbDragMark(e);kbAutoScroll(e);}
+document.addEventListener('dragover',function(e){if(_kbDrag)kbAutoScroll(e);});
+document.addEventListener('dragend',function(){kbDragLimpar();_kbDrag=null;});
+// Desfazer (Ctrl+Z): guarda os blocos dos dias mexidos antes de cada movimento
+let _kbUndo=[];
+function kbSnap(){const ds={};for(let k=0;k<arguments.length;k++){const d=fDia(arguments[k]);if(d)ds[arguments[k]]=JSON.stringify(d.blocos);}_kbUndo.push(ds);if(_kbUndo.length>20)_kbUndo.shift();}
+function kbDesfazer(){
+  const ds=_kbUndo.pop();if(!ds){notify('Nada para desfazer.');return;}
+  const sids=new Set();Object.keys(ds).forEach(did=>{const d=fDia(did);if(d){d.blocos=JSON.parse(ds[did]);const sid=_kbSemDeDia(did);if(sid)sids.add(sid);}});
+  sids.forEach(sid=>renderKanbanSemana(sid));notify('↩ Movimento desfeito.');
+}
+document.addEventListener('keydown',function(e){
+  if(!(e.ctrlKey||e.metaKey)||e.shiftKey||String(e.key).toLowerCase()!=='z')return;
+  const t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;
+  if(!_kbUndo.length||!document.querySelector('.kb-grupo'))return;
+  e.preventDefault();kbDesfazer();
+});
 function kbDropOnCard(e,did,bi,i){
   e.preventDefault();e.stopPropagation();
   if(!_kbDrag)return;
-  if(_kbDrag.type==='ex')kbMoverEx(_kbDrag.did,_kbDrag.bi,_kbDrag.i,did,bi,i);
-  else if(_kbDrag.type==='bloco')kbMoverBloco(_kbDrag.did,_kbDrag.bi,did,bi);
-  _kbDrag=null;
+  const D=_kbDrag,card=e.currentTarget;_kbDrag=null;kbDragLimpar();
+  const dep=(D.ref===card&&D.after)?1:0;
+  if(D.type==='ex')kbMoverEx(D.did,D.bi,D.i,did,bi,i+dep);
+  else if(D.type==='bloco')kbMoverBloco(D.did,D.bi,did,bi+(D.after?1:0));
 }
 function kbDropNoGrupo(e,did,bi){
   e.preventDefault();e.stopPropagation();
   if(!_kbDrag)return;
-  if(_kbDrag.type==='ex'){
+  const D=_kbDrag;_kbDrag=null;kbDragLimpar();
+  if(D.type==='ex'){
     const b=fBloco(did,bi);const destI=b?b.exercicios.length:0;
-    kbMoverEx(_kbDrag.did,_kbDrag.bi,_kbDrag.i,did,bi,destI);
-  }else if(_kbDrag.type==='bloco'){
-    kbMoverBloco(_kbDrag.did,_kbDrag.bi,did,bi);
+    kbMoverEx(D.did,D.bi,D.i,did,bi,destI);
+  }else if(D.type==='bloco'){
+    kbMoverBloco(D.did,D.bi,did,bi+(D.after?1:0));
   }
-  _kbDrag=null;
 }
 function kbMoverEx(sDid,sBi,sI,tDid,tBi,tI){
   const src=fBloco(sDid,sBi);if(!src)return;
+  if(sDid===tDid&&sBi===tBi&&(tI===sI||tI===sI+1))return; // não mudou nada
+  kbSnap(sDid,tDid);
   const item=src.exercicios.splice(sI,1)[0];
   if(!item)return;
   const tgt=fBloco(tDid,tBi);
-  if(!tgt){src.exercicios.splice(sI,0,item);return;}
+  if(!tgt){src.exercicios.splice(sI,0,item);_kbUndo.pop();return;}
   let insertAt=tI;
   if(sDid===tDid&&sBi===tBi&&sI<tI)insertAt=tI-1;
   tgt.exercicios.splice(insertAt,0,item);
-  const sid=_kbSemDeDia(tDid);if(sid)renderKanbanSemana(sid);
+  const s1=_kbSemDeDia(sDid),s2=_kbSemDeDia(tDid);
+  if(s1)renderKanbanSemana(s1);if(s2&&s2!==s1)renderKanbanSemana(s2);
+  notify('Exercício movido · Ctrl+Z desfaz');
 }
 function kbMoverBloco(sDid,sBi,tDid,tBi){
-  if(sDid!==tDid)return; // reordena só dentro do mesmo dia, por ora
-  const d=fDia(sDid);if(!d)return;
-  const b=d.blocos.splice(sBi,1)[0];
+  const dS=fDia(sDid),dT=fDia(tDid);if(!dS||!dT)return;
+  if(sDid===tDid&&(tBi===sBi||tBi===sBi+1))return; // não mudou nada
+  kbSnap(sDid,tDid);
+  const b=dS.blocos.splice(sBi,1)[0];
   if(!b)return;
   let insertAt=tBi;
-  if(sBi<tBi)insertAt=tBi-1;
-  d.blocos.splice(insertAt,0,b);
-  const sid=_kbSemDeDia(sDid);if(sid)renderKanbanSemana(sid);
+  if(sDid===tDid&&sBi<tBi)insertAt=tBi-1;
+  dT.blocos.splice(insertAt,0,b);
+  const s1=_kbSemDeDia(sDid),s2=_kbSemDeDia(tDid);
+  if(s1)renderKanbanSemana(s1);if(s2&&s2!==s1)renderKanbanSemana(s2);
+  notify((sDid===tDid?'Bloco reordenado':'Bloco movido para outro dia')+' · Ctrl+Z desfaz');
 }
 // ══ Biblioteca de sessões: reaproveita um dia de qualquer protocolo (cópia; sem DDL, só leitura) ══
 var _bs={sid:null,itens:null,vis:[]};
