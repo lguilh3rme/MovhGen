@@ -199,6 +199,8 @@ html body .tb-sr input{width:100%!important;height:26px!important;padding:0!impo
 html body .tb-sr:focus-within,html body .tb-sr.on{flex-basis:300px!important;max-width:300px!important}
 html body .tb-sr:focus-within input,html body .tb-sr.on input{opacity:1;pointer-events:auto;padding:0 8px 0 30px!important}
 .sb-clk{margin:2px 4px 6px;padding:5px 8px;border:1px solid var(--bd);border-radius:10px;background:rgba(255,255,255,.03)}
+.sb-clk-h{display:flex;align-items:center;gap:7px}
+#sb-dn{width:22px;height:22px;image-rendering:pixelated;flex:0 0 22px}
 .sb-clk-t{font-size:21px;font-weight:700;letter-spacing:.02em;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--tx)}
 .sb-clk-r{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--t3)}
 .sb-clk-r span{flex:1;text-transform:capitalize}
@@ -1120,8 +1122,7 @@ body.tv-on{overflow:hidden}
     <button class="dm-tog" id="dmbtn" onclick="toggleDark()">🌙</button>
     <button class="dm-tog" id="langTogBtn" onclick="mbToggleLang()" title="Idioma dos exercícios">🇧🇷</button>
   </div>
-  <div class="sb-clk" id="sb-clk"><div class="sb-clk-t" id="sb-clk-t">--:--</div><div class="sb-clk-r"><span id="sb-clk-d"></span><button type="button" id="sb-cr-go" title="Cronômetro: iniciar / pausar" onclick="sbCrGo()">⏱</button><button type="button" id="sb-cr-rs" title="Zerar e voltar ao relógio" onclick="sbCrReset()" style="display:none">↺</button></div></div>
-  <div class="sb-ban" id="sb-ban" title="Clique para pausar / continuar"><canvas id="sb-cv" width="80" height="28"></canvas><button type="button" class="sb-ban-x" onclick="event.stopPropagation();sbBanOff()" title="Ocultar banner">×</button></div>
+  <div class="sb-clk" id="sb-clk"><div class="sb-clk-h"><canvas id="sb-dn" width="16" height="16" title="Dia / noite"></canvas><div class="sb-clk-t" id="sb-clk-t">--:--</div></div><div class="sb-clk-r"><span id="sb-clk-d"></span><button type="button" id="sb-cr-go" title="Cronômetro: iniciar / pausar" onclick="sbCrGo()">⏱</button><button type="button" id="sb-cr-rs" title="Zerar e voltar ao relógio" onclick="sbCrReset()" style="display:none">↺</button></div></div>
   <div class="ni active" onclick="nav('home')" id="nav-home"><span class="ic">🏠</span><span class="ni-name">Início</span></div>
   <div class="ni" onclick="nav('alunos')" id="nav-alunos"><span class="ic">👥</span><span class="ni-name">Alunos</span><span class="ni-badge" id="nav-alunos-badge" style="display:none"></span></div>
   <div class="ni" onclick="treinoToggle()" id="nav-treino"><span class="ic">📅</span><span class="ni-name">Treino</span><span class="car">▾</span></div>
@@ -22252,33 +22253,23 @@ function tick(){
 window.sbCrGo=function(){if(CR.mode==='clock'){CR.mode='cron';CR.run=true;CR.acc=0;CR.t0=Date.now();}else if(CR.run){CR.acc+=Date.now()-CR.t0;CR.run=false;}else{CR.run=true;CR.t0=Date.now();}tick();};
 window.sbCrReset=function(){CR={mode:'clock',run:false,acc:0,t0:0};tick();};
 setInterval(tick,500);tick();
-// ── banner 8-bit: três mascotes originais do MOVH (Kettle, Halter e Runner)
-var P={k:'#05050a',o:'#9aa0b8',d:'#4a4f66',g:'#9aa0b8',w:'#f2f2f2',r:'#d8202f',s:'#f0b27a',b:'#3d55c4',y:'#ffd23f'};
-var KET=['...oooo...','..o....o..','..o....o..','.oooooooo.','oddddddddo','odwwddwwdo','odwkddwkdo','oddddddddo','oddrrrrddo','.oooooooo.'];
-var HAL=['rr......rr','rrr....rrr','rrrggggrrr','rrrwkkwrrr','rrrggggrrr','rrr....rrr','rr......rr'];
-var RUN1=['...rrrr...','..ssssss..','..skssks..','...ssss...','..wwwwww..','.swwwwwws.','..wwwwww..','..bb..bb..','..bb..w...','.ww..ww...'];
-var RUN2=['...rrrr...','..ssssss..','..skssks..','...ssss...','..wwwwww..','.swwwwwws.','..wwwwww..','...bbbb...','...wwww...','..ww..ww..'];
-var cv=document.getElementById('sb-cv');if(!cv)return;var cx=cv.getContext('2d'),ban=document.getElementById('sb-ban');
-try{if(localStorage.getItem('movh_sb_banner')==='0')ban.style.display='none';}catch(e){}
-var paused=false,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-function spr(a,x,y){for(var j=0;j<a.length;j++)for(var i=0;i<a[j].length;i++){var c=a[j][i];if(c!=='.'){cx.fillStyle=P[c];cx.fillRect(Math.round(x+i),Math.round(y+j),1,1);}}}
-var stars=[[6,3],[17,6],[29,2],[41,5],[53,3],[66,7],[74,2],[24,9],[58,10]];
-function draw(t){
-  cx.fillStyle='#15152b';cx.fillRect(0,0,80,28);
-  stars.forEach(function(p,i){var on=Math.floor(t/400+i)%3!==0;cx.fillStyle=on?(i%3?P.w:P.y):'#2a2a44';cx.fillRect(p[0],p[1],1,1);});
-  cx.fillStyle='#1c1c2e';cx.fillRect(0,24,80,4);cx.fillStyle='#d8202f';cx.fillRect(0,24,80,1);
-  var off=Math.floor(t/90)%8;cx.fillStyle='#2e2e48';for(var x=-off;x<80;x+=8)cx.fillRect(x,26,4,1);
-  var by=function(ph,amp){return Math.abs(Math.sin(t/260+ph))*amp;};
-  spr(KET,4,14-by(0,4));
-  spr(HAL,34,17-by(1.6,6));
-  spr(Math.floor(t/150)%2?RUN1:RUN2,62,14-by(3.1,2));
+// ── ícone dia/noite (pixel art, tamanho de emoji): sol de dia, lua e estrelas à noite
+var dn=document.getElementById('sb-dn'),dx=dn&&dn.getContext('2d');
+function drawDN(t){
+  if(!dx)return;dx.clearRect(0,0,16,16);var h=new Date().getHours(),day=h>=6&&h<18,x,y,d,f=Math.floor(t/500)%2;
+  var px=function(c,X,Y){dx.fillStyle=c;dx.fillRect(X,Y,1,1);};
+  if(day){
+    for(y=0;y<16;y++)for(x=0;x<16;x++){d=Math.hypot(x-7.5,y-7.5);if(d<=2.3)px('#fff2a8',x,y);else if(d<=3.9)px('#ffd23f',x,y);}
+    var R=f?[[3,3],[12,3],[3,12],[12,12],[4,4],[11,4],[4,11],[11,11]]:[[7,1],[8,1],[7,14],[8,14],[1,7],[1,8],[14,7],[14,8],[7,2],[8,2],[7,13],[8,13],[2,7],[2,8],[13,7],[13,8]];
+    R.forEach(function(p){px('#ff9f1c',p[0],p[1]);});
+  }else{
+    for(y=0;y<16;y++)for(x=0;x<16;x++){if(Math.hypot(x-7,y-8.5)<=5.4&&Math.hypot(x-9.6,y-7)>4.6)px('#e6e6f5',x,y);}
+    [[13,3,0],[2,2,1],[12,13,2],[3,13,1]].forEach(function(p){if((Math.floor(t/450)+p[2])%3)px(p[2]===1?'#ffd23f':'#ffffff',p[0],p[1]);});
+  }
 }
-var T0=Date.now();
-function loop(){if(!paused&&!document.hidden&&ban.style.display!=='none')draw(Date.now()-T0);}
-draw(0);if(!reduce)setInterval(loop,90);
-ban.addEventListener('click',function(){paused=!paused;});
-window.sbBanOff=function(){ban.style.display='none';try{localStorage.setItem('movh_sb_banner','0');}catch(e){}};
-window.sbBanOn=function(){ban.style.display='';try{localStorage.removeItem('movh_sb_banner');}catch(e){}};
+var DN0=Date.now();drawDN(0);
+var reduceDN=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduceDN)setInterval(function(){if(!document.hidden)drawDN(Date.now()-DN0);},250);
 tbCtxMerge();
 })();
 </script>
