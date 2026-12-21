@@ -211,6 +211,14 @@ html body .tb-sr:focus-within input,html body .tb-sr.on input{opacity:1;pointer-
 .sb-clk{margin:2px 4px 6px;padding:5px 8px;border:1px solid var(--bd);border-radius:10px;background:rgba(255,255,255,.03)}
 .sb-clk-h{display:flex;align-items:center;gap:7px}
 #sb-dn{width:22px;height:22px;image-rendering:pixelated;flex:0 0 22px}
+html body .sb-clk{position:relative;overflow:hidden;padding:9px 10px 8px;min-height:58px;border-color:rgba(255,255,255,.14)}
+html body #sb-scene{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:0}
+html body .sb-clk>:not(canvas){position:relative;z-index:1}
+html body .sb-clk #sb-dn{display:none!important}
+html body .sb-clk .sb-clk-t{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6)}
+html body .sb-clk .sb-clk-r,html body .sb-clk .sb-clk-r span{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+html body .sb-clk button{background:rgba(0,0,0,.35)!important;border-radius:6px;color:#fff!important}
+
 .sb-clk-t{font-size:21px;font-weight:700;letter-spacing:.02em;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--tx)}
 .sb-clk-r{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--t3)}
 .sb-clk-r span{flex:1;text-transform:capitalize}
@@ -1133,7 +1141,7 @@ body.tv-on{overflow:hidden}
     <button class="dm-tog" id="dmbtn" onclick="toggleDark()">🌙</button>
     <button class="dm-tog" id="langTogBtn" onclick="mbToggleLang()" title="Idioma dos exercícios">🇧🇷</button>
   </div>
-  <div class="sb-clk" id="sb-clk"><div class="sb-clk-h"><canvas id="sb-dn" width="16" height="16" title="Dia / noite"></canvas><div class="sb-clk-t" id="sb-clk-t">--:--</div></div><div class="sb-clk-r"><span id="sb-clk-d"></span><button type="button" id="sb-cr-go" title="Cronômetro: iniciar / pausar" onclick="sbCrGo()">⏱</button><button type="button" id="sb-cr-rs" title="Zerar e voltar ao relógio" onclick="sbCrReset()" style="display:none">↺</button></div></div>
+  <div class="sb-clk" id="sb-clk"><canvas id="sb-scene" width="88" height="30" aria-hidden="true"></canvas><div class="sb-clk-h"><canvas id="sb-dn" width="16" height="16" title="Dia / noite"></canvas><div class="sb-clk-t" id="sb-clk-t">--:--</div></div><div class="sb-clk-r"><span id="sb-clk-d"></span><button type="button" id="sb-cr-go" title="Cronômetro: iniciar / pausar" onclick="sbCrGo()">⏱</button><button type="button" id="sb-cr-rs" title="Zerar e voltar ao relógio" onclick="sbCrReset()" style="display:none">↺</button></div></div>
   <div class="ni active" onclick="nav('home')" id="nav-home"><span class="ic">🏠</span><span class="ni-name">Início</span></div>
   <div class="ni" onclick="nav('alunos')" id="nav-alunos"><span class="ic">👥</span><span class="ni-name">Alunos</span><span class="ni-badge" id="nav-alunos-badge" style="display:none"></span></div>
   <div class="ni" onclick="treinoToggle()" id="nav-treino"><span class="ic">📅</span><span class="ni-name">Treino</span><span class="car">▾</span></div>
@@ -4779,7 +4787,7 @@ function personalPubRender(){
 }
 
 // ══ v59: Início (dashboard), barra superior, Notas, abas da Configuração, Aparência ══
-var MOVH_VER = 'v71.7 · 20/12';
+var MOVH_VER = 'v71.9 · 21/12';
 function verAplicar(){ const e = document.querySelector('.sb-ver'); if (e) e.textContent = MOVH_VER; }
 
 // ── Visual (Rubro-Negro translúcido | Clean | Clássico) e tema ──
@@ -22326,9 +22334,40 @@ function drawDN(t){
     [[13,3,0],[2,2,1],[12,13,2],[3,13,1]].forEach(function(p){if((Math.floor(t/450)+p[2])%3)px(p[2]===1?'#ffd23f':'#ffffff',p[0],p[1]);});
   }
 }
+
+// ── cena pixel art do relógio: noite (lua, estrelas) / dia (sol, nuvens); mascote original (kettlebell) numa galha
+var SC=document.getElementById('sb-scene'),sx=SC&&SC.getContext('2d');
+function drawScene(t){
+  if(!sx)return;var W=88,H=30,h=new Date().getHours(),day=h>=6&&h<18,x,y,P;
+  var px=function(c,X,Y,w,hh){sx.fillStyle=c;sx.fillRect(X,Y,w||1,hh||1);};
+  var top=day?[110,198,255]:[8,26,70],bot=day?[196,234,255]:[20,52,110];
+  for(y=0;y<H;y++){var k=y/H;px('rgb('+Math.round(top[0]+(bot[0]-top[0])*k)+','+Math.round(top[1]+(bot[1]-top[1])*k)+','+Math.round(top[2]+(bot[2]-top[2])*k)+')',0,y,W,1);}
+  if(day){
+    var rr=Math.floor(t/600)%2,cx=66,cy=8;
+    for(y=-8;y<=8;y++)for(x=-8;x<=8;x++){var d=Math.hypot(x,y);if(d<=3.4)px('#fff0a0',cx+x,cy+y);else if(d<=5.2)px('#ffd23f',cx+x,cy+y);}
+    [[0,-8],[0,8],[-8,0],[8,0],[-6,-6],[6,-6],[-6,6],[6,6]].forEach(function(a,i){if((i%2)===rr)px('#ffb627',cx+a[0],cy+a[1],1,1);px('#ffb627',cx+Math.round(a[0]*.85),cy+Math.round(a[1]*.85));});
+    [[0,6,1],[1,16,.6],[2,2,.8]].forEach(function(c){var cxp=((c[1]*4+t/(900/c[2]))%(W+26))-13,cyp=c[0]*6+4;px('#ffffff',cxp,cyp,12,2);px('#ffffff',cxp+2,cyp-2,6,2);px('#ffffff',cxp+7,cyp-1,4,1);px('#dbeafe',cxp+1,cyp+2,10,1);});
+  }else{
+    for(P=0;P<26;P++){var sxp=(P*37+11)%W,syp=(P*19+3)%16;if((Math.floor(t/500)+P)%4)px(P%5===0?'#ffe9a8':'#cfe6ff',sxp,syp);}
+    [[10,5],[40,3],[78,12]].forEach(function(q,i){if((Math.floor(t/700)+i)%2){px('#9fd4ff',q[0],q[1]);px('#9fd4ff',q[0]-1,q[1]);px('#9fd4ff',q[0]+1,q[1]);px('#9fd4ff',q[0],q[1]-1);px('#9fd4ff',q[0],q[1]+1);}});
+    for(y=-7;y<=7;y++)for(x=-7;x<=7;x++){var d2=Math.hypot(x,y);if(d2<=5.4)px(Math.hypot(x-1.8,y+0.8)>4.7?'#5aa9c9':'#a6dcff',66+x,9+y);}
+    [[64,6],[68,9],[65,11],[69,5],[63,9]].forEach(function(c){px('#4a98b8',c[0],c[1]);});
+  }
+  var mt=day?'#8b9bc4':'#3a3468',mt2=day?'#6f82b3':'#2c2857';
+  for(x=0;x<W;x++){var r1=H-13-Math.max(0,9-Math.abs(((x+14)%46)-23)*0.6),r2=H-11-Math.max(0,5-Math.abs(((x+3)%27)-13)*0.55);px(mt,x,Math.round(r1),1,H);px(mt2,x,Math.round(r2),1,H);}
+  var p1=day?'#2f9a60':'#0d5367',p2=day?'#1f7048':'#083d4e';
+  for(x=0;x<W;x++){var m=x%7,ht=Math.max(0,5-Math.abs(m-3)*1.7)+((x%13<4)?1:0),yy=H-8-Math.round(ht);px(p1,x,yy,1,H);if(x%5===0)px(p2,x,yy+3,1,H);}
+  px(p2,0,H-4,W,4);
+  px('#6b3f24',34,H-8,34,2);px('#4a2a18',36,H-6,30,1);px('#7fd16a',38,H-10,2,1);px('#7fd16a',60,H-9,2,1);
+  var bl=(Math.floor(t/2200)%7===0),bx=50,by=H-14;
+  px('#2b0b08',bx+1,by-3,4,1);px('#2b0b08',bx,by-2,1,2);px('#2b0b08',bx+5,by-2,1,2);
+  px('#a6190f',bx,by,6,1);px('#c8281c',bx-1,by+1,8,4);px('#a6190f',bx,by+5,6,1);px('#ff6a5a',bx,by+1,1,1);
+  px(bl?'#7a0f08':'#ffffff',bx+1,by+2,1,bl?1:2);px(bl?'#7a0f08':'#ffffff',bx+5,by+2,1,bl?1:2);
+}
+drawScene(0);
 var DN0=Date.now();drawDN(0);
 var reduceDN=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!reduceDN)setInterval(function(){if(!document.hidden)drawDN(Date.now()-DN0);},250);
+if(!reduceDN)setInterval(function(){if(!document.hidden){drawDN(Date.now()-DN0);drawScene(Date.now()-DN0);}},250);
 tbCtxMerge();
 })();
 </script>
