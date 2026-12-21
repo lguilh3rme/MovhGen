@@ -17,7 +17,7 @@ with sync_playwright() as p:
         pg.wait_for_timeout(1200)
         pg.evaluate("window.confirm=()=>true;_selSplit=DEFAULT_SPLITS[0]; loadSplit(); nav('kb-'+semanas[0].id)")
         pg.wait_for_timeout(500)
-        pg.locator('.page.active .pbar button:has-text("Em massa")').click()
+        pg.locator(':is(#tb, .page.active) .pbar button:has-text("Em massa")').click()
         pg.wait_for_timeout(300)
         ck(name + ' bar', pg.is_visible('#bulkbar'))
         pg.locator('.page.active .kb-card').first.click(position={'x': 60, 'y': 10})

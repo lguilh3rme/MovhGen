@@ -53,7 +53,7 @@ with sync_playwright() as p:
     ck('Quadro da fase renderizou colunas', pg.evaluate("document.querySelectorAll('#page-kb-%s .kb-col').length" % sid2) >= nd)
     pg.evaluate("kbRefresh(semanas[1].dias[0].id)"); pg.wait_for_timeout(200)
     ck('editar na fase única não vira geral', pg.evaluate("(document.querySelector('.page.active')||{}).id") == 'page-kb-' + sid2)
-    pg.locator('.page.active .pbar button:has-text("Quadro geral")').click(); pg.wait_for_timeout(400)
+    pg.locator(':is(#tb, .page.active) .pbar button:has-text("Quadro geral")').click(); pg.wait_for_timeout(400)
     ck('botão Quadro geral da barra', pg.evaluate("(document.querySelector('.page.active')||{}).id") == 'page-kb-geral')
     ck('sem pageerror', not errs)
     if errs: print(errs[:3])

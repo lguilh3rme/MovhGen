@@ -34,7 +34,7 @@ with sync_playwright() as p:
     ck('Nome com < aparece como texto', 'Supino <reto>' in pg.locator('#bs-lista').text_content())
     pg.fill('#bs-q', 'remada bia'); ck('Busca por exercicio + aluno', n() == 1)
     pg.fill('#bs-q', 'zzz'); ck('Busca sem resultado avisa', n() == 0 and 'Nenhuma' in pg.locator('#bs-lista').inner_text())
-    pg.fill('#bs-q', 'agachamento'); pg.click('#bs-lista button')
+    pg.fill('#bs-q', 'agachamento'); pg.click('#bs-lista .bs-item button')
     r = pg.evaluate("()=>{const s=semanas[0],d=s.dias[s.dias.length-1];const igual=JSON.stringify(window.__Pref)===window.__P;d.blocos[0].exercicios[0].nome='MUDOU';return {n:s.dias.length-window.__n,id:d.id,ids:new Set(s.dias.map(x=>x.id)).size===s.dias.length,ds:d.diaSemana,igual:igual,orig:window.__Pref[0].conteudo.semanas[0].dias[0].blocos[0].exercicios[0].nome,sujo:_pbDirty,aberto:document.getElementById('modal-sessoes').classList.contains('open')}}")
     ck('Copia vira dia novo com id unico e modal fecha', r['n'] == 1 and r['ids'] and not r['aberto'])
     ck('Origem intacta; dia da semana ocupado fica em branco', r['igual'] and r['orig'] == 'Agachamento livre' and r['ds'] == '')
