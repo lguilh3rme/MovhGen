@@ -27,7 +27,7 @@ chk(){ # nome esperado_ok esperado_fail comando...
 chk reg_all 38 0 python3 $T/reg_all.py $R/index.html $T/gpage.py $X
 chk bulk 26 0 python3 $T/bulk.py $R/index.html $T/gpage.py $X
 chk kbm 20 0 python3 $T/kbm.py
-chk quadro_drag 10 0 python3 $T/quadro_drag.py $R/index.html
+chk quadro_drag 15 0 python3 $T/quadro_drag.py $R/index.html
 chk prox_fase 8 0 python3 $T/prox_fase.py $R/index.html
 chk prox_cond 14 0 python3 $T/prox_cond.py $R/index.html
 chk cp_engine 20 0 node $T/cp_engine.js $R/index.html

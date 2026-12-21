@@ -32,7 +32,7 @@ with sync_playwright() as p:
     ck('sem erro de JS', not errs)
     ck('card Tarefas de hoje', 'Tarefas de hoje' in t)
     ck('Treinos vem antes de Pagamentos', 0 <= t.find('Treinos') < t.find('Pagamentos e vencimentos'))
-    ck('rascunho agendado listado em Treinos', 'Izabella' in t and 'ativa em 30/11' in t)
+    ck('rascunho agendado listado em Treinos', 'Izabella' in t and 'ativa 30/11' in t)
     ck('Pix a confirmar em Pagamentos', t.find('Pagamentos e vencimentos') < t.find('Marcos'))
     ck('acesso vencido em Pagamentos', t.find('Pagamentos e vencimentos') < t.find('Paulo'))
     ck('dor tem botão Visto', 'Natan' in t and 'Visto' in t)
