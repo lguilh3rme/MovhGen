@@ -3877,6 +3877,7 @@ function aPerRender(){
       if (b.formato) corpo += '<div class="cl-meta"><b>Formato:</b> ' + aEsc(b.formato) + '</div>';
       if (b.materiais) corpo += '<div class="cl-meta"><b>Materiais:</b> ' + aEsc(b.materiais) + '</div>';
     }
+    if (b.detalhes) corpo += '<div class="cl-det">' + aEsc(b.detalhes) + '</div>';
     (b.exercicios || []).forEach(function(ex){
       if (!ex.nome) return;
       var sr = b.conjugado ? (ex.reps ? (aEsc(ex.reps) + ' reps') : '') : ((ex.series || ex.reps) ? (aEsc(ex.series || '') + (ex.series && ex.reps ? '×' : '') + aEsc(ex.reps || '')) : '');
@@ -3893,7 +3894,6 @@ function aPerRender(){
         (hs.length ? '<div class="pr-last" onclick="aPerHist1(this.parentNode)">Última: ' + aEsc(hs[0].carga || hs[0].obs) + ' · ' + aPerBr(hs[0].data) + ' ▾</div><div class="pr-hint" style="display:none">' + hs.map(function(x){ return aPerBr(x.data) + ' — ' + aEsc(x.carga || '') + (x.obs ? ' · ' + aEsc(x.obs) : ''); }).join('<br>') + '</div>' : '') +
         '</div>';
     });
-    if (b.detalhes) corpo += '<div class="cl-det">' + aEsc(b.detalhes) + '</div>';
     html += '<div class="bloco"' + (cor ? ' data-cor="1" style="--cc:' + cor + ';border-left:4px solid ' + cor + '"' : '') + '><div class="bh" onclick="aColToggle(this)"><div class="dot" style="border-left-color:' + (cor || (isC ? '#D45828' : 'var(--P)')) + '"></div><span class="bt">' + titulo + '</span>' + (meta ? '<span class="bm">' + meta + '</span>' : '') + '<span class="bt-arr">▾</span></div><div class="exl" style="padding:2px 10px 6px' + (cor ? ';background:color-mix(in srgb,' + cor + ' 7%,transparent)' : '') + '">' + corpo + '</div></div>';
   });
   el.innerHTML = html + aColLogo();
@@ -4014,7 +4014,7 @@ function aTvRender(){
       ix++; var pl = (ATV.vid && e.url && String(e.url).indexOf('http') === 0) ? ' <button type="button" class="atv-pl" data-u="' + aEsc(e.url) + '" onclick="aColPlay(this)">▶</button>' : '';
       return '<div class="atv-ex' + (bi === ATV.bi && ix === now ? ' now' : '') + '"><b>' + aTvTxt(e, bb.conjugado) + '</b><span>' + aEsc(e.nome) + pl + '</span></div>';
     }).join('');
-    return '<div class="atv-b" style="--c:' + cor + '" onclick="aTvSel(' + bi + ')"><div class="atv-bn">' + aEsc(bb.nome || (bb.tipo === 'condicionamento' ? 'Condicionamento' : 'Bloco')) + (bi === ATV.bi ? ' ⏱' : '') + '</div>' + rows + '</div>';
+    return '<div class="atv-b" style="--c:' + cor + '" onclick="aTvSel(' + bi + ')"><div class="atv-bn' + (bi === ATV.bi ? ' sel' : '') + '">' + aEsc(bb.nome || (bb.tipo === 'condicionamento' ? 'Condicionamento' : 'Bloco')) + (bi === ATV.bi ? ' ⏱' : '') + '</div>' + (bb.detalhes ? '<div class="atv-dt">' + aEsc(bb.detalhes) + '</div>' : '') + rows + '</div>';
   }).join('');
   var inp = function(k, l){ return '<label>' + l + '<input type="number" min="0" value="' + ATV[k] + '" onchange="aTvSet(\'' + k + '\',this.value)"></label>'; };
   var cfg = ATV.cfg ? '<select onchange="ATV.modo=this.value;aTvReset();aTvRender()"><option value="tempo"' + (ATV.modo === 'tempo' ? ' selected' : '') + '>Intervalos</option><option value="reps"' + (ATV.modo === 'reps' ? ' selected' : '') + '>Contínuo (toque no round)</option></select>' + (ATV.modo === 'tempo' ? inp('w', 'Trabalho s') + inp('t', 'Troca s') : '') + inp('d', 'Descanso s') + inp('r', 'Rounds') : '';
