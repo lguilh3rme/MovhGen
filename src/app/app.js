@@ -3978,13 +3978,15 @@ function aColPlay(btn){
   if (e) aAbrirVideoModal(e); else window.open(u, '_blank', 'noopener');
 }
 // ══ Modo TV da página pública /coletivas: blocos coloridos, reps antes do nome, cronômetro por bloco (b.cron), A−/A+, ▶ vídeos ══
-var ATV = { fz: 1, vid: false, cfg: false, modo: 'tempo', w: 40, t: 15, d: 60, r: 3, bi: 0, k: 0, steps: [], acc: 0, ini: 0, rod: false, tk: null, bl: [] };
+var ATV = { pre: 10, cap: 0, est: 'barra', fz: 1, vid: false, cfg: false, modo: 'tempo', w: 40, t: 15, d: 60, r: 3, bi: 0, k: 0, steps: [], acc: 0, ini: 0, rod: false, tk: null, bl: [] };
 function aTvBlocos(){ return ((aColetivasCache && aColetivasCache[aColetivasDiaSel]) || []).filter(function(b){ return b.tv !== false && (b.exercicios || []).some(function(e){ return e.nome; }); }); }
 function aTvCron(){ var c = ATV.bl[ATV.bi] && ATV.bl[ATV.bi].cron; if (!c) return; ATV.modo = c.m === 'cont' ? 'reps' : 'tempo'; ['w','t','d','r'].forEach(function(k){ if (c[k] != null) ATV[k] = +c[k] || 0; }); }
 function aTvReset(){
   var b = ATV.bl[ATV.bi], n = b ? b.exercicios.filter(function(e){ return e.nome; }).length : 0, s = [], r, i;
-  if (ATV.modo === 'tempo') { s.push({ t: 'pre', d: 10, i: 0 }); for (r = 1; r <= ATV.r; r++) { for (i = 0; i < n; i++) { s.push({ t: 'work', d: ATV.w, i: i, r: r }); if (i < n - 1 && ATV.t) s.push({ t: 'trans', d: ATV.t, i: i + 1, r: r }); } if (r < ATV.r && ATV.d) s.push({ t: 'rest', d: ATV.d, i: 0, r: r }); } }
-  else { for (r = 1; r <= ATV.r; r++) s.push({ t: 'round', d: 0, i: 0, r: r }); }
+  if (ATV.pre && ATV.modo !== 'reps') s.push({ t: 'pre', d: ATV.pre, i: 0 });
+  if (ATV.modo === 'up') s.push({ t: 'up', d: ATV.cap || 0, up: 1, i: 0, r: 1 });
+  else if (ATV.modo === 'tempo') { for (r = 1; r <= ATV.r; r++) { for (i = 0; i < n; i++) { s.push({ t: 'work', d: ATV.w, i: i, r: r }); if (i < n - 1 && ATV.t) s.push({ t: 'trans', d: ATV.t, i: i + 1, r: r }); } if (r < ATV.r && ATV.d) s.push({ t: 'rest', d: ATV.d, i: 0, r: r }); } }
+  else if (ATV.modo === 'reps') { for (r = 1; r <= ATV.r; r++) s.push({ t: 'round', d: ATV.cap && r === 1 ? ATV.cap : 0, up: 1, i: 0, r: r }); }
   s.push({ t: 'fim', d: 0, i: -1, r: ATV.r }); ATV.steps = s; ATV.k = 0; ATV.acc = 0; ATV.rod = false; clearInterval(ATV.tk); ATV.ini = 0;
 }
 function aTvTxt(e, conj){ return conj ? (e.reps ? aEsc(e.reps) : '•') : ((e.series || e.reps) ? (aEsc(e.series || '') + (e.series && e.reps ? '×' : '') + aEsc(e.reps || '')) : '•'); }
@@ -4003,11 +4005,24 @@ function aTvSet(k, v){ ATV[k] = Math.max(0, parseInt(v, 10) || 0); aTvReset(); a
 function aTvFmt(s){ s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
 function aTvPlay(){ if (ATV.rod) { ATV.acc += Date.now() - ATV.ini; ATV.rod = false; clearInterval(ATV.tk); } else { ATV.ini = Date.now(); ATV.rod = true; ATV.tk = setInterval(aTvTick, 250); } aTvRender(); }
 function aTvProx(){ ATV.k = Math.min(ATV.steps.length - 1, ATV.k + 1); ATV.acc = 0; ATV.ini = Date.now(); if (ATV.steps[ATV.k].t === 'fim') { ATV.rod = false; clearInterval(ATV.tk); } aTvRender(); }
-function aTvTick(){ var s = ATV.steps[ATV.k], el = (ATV.acc + (ATV.rod ? Date.now() - ATV.ini : 0)) / 1000; if (s.d && el >= s.d) { aTvProx(); return; } var c = document.getElementById('aTvClk'); if (c) c.textContent = aTvFmt(s.d ? s.d - el : el); }
+function aTvShow(s, el){ return s.up ? el : (s.d ? s.d - el : el); }
+function aTvCor(s, el){
+  var left = s.d ? Math.ceil(s.d - el) : 99;
+  if (s.t === 'pre') return left > 5 ? '#d5d9e4' : left > 3 ? '#ff4d5a' : '#ffa030';
+  if (s.t === 'trans' || s.t === 'rest') return '#ff4d5a';
+  if (s.t === 'work' || s.t === 'up' || s.t === 'round') return '#2ee6a0';
+  return '#d5d9e4';
+}
+function aTvPaint(){
+  var s = ATV.steps[ATV.k]; if (!s) return; var el = (ATV.acc + (ATV.rod ? Date.now() - ATV.ini : 0)) / 1000;
+  var c = document.getElementById('aTvClk'), bx = document.getElementById('aTvBox'); if (c) c.textContent = aTvFmt(aTvShow(s, el));
+  if (bx) { bx.style.setProperty('--cc', aTvCor(s, el)); bx.style.setProperty('--p', s.d ? Math.min(1, el / s.d).toFixed(3) : (s.t === 'fim' ? 1 : 0)); }
+}
+function aTvTick(){ var s = ATV.steps[ATV.k], el = (ATV.acc + (ATV.rod ? Date.now() - ATV.ini : 0)) / 1000; if (s.d && el >= s.d) { aTvProx(); return; } aTvPaint(); }
 function aTvRender(){
   var o = document.getElementById('aTv'); if (!o) return;
   var s = ATV.steps[ATV.k], b = ATV.bl[ATV.bi], now = (s.t === 'work' || s.t === 'trans' || s.t === 'pre') ? s.i : -1, el = (ATV.acc + (ATV.rod ? Date.now() - ATV.ini : 0)) / 1000;
-  var lab = { pre: 'Prepare-se', work: 'Trabalho', trans: 'Troca', rest: 'Descanso', round: 'Round feito? Toque ⏭', fim: 'Fim' }[s.t];
+  var lab = { pre: 'Prepare-se', work: 'Trabalho', trans: 'Troca', rest: 'Descanso', round: 'Round feito? Toque ⏭', up: 'Contagem', fim: 'Fim' }[s.t];
   var cards = ATV.bl.map(function(bb, bi){
     var cor = (bb.cor && /^#[0-9a-fA-F]{6}$/.test(bb.cor)) ? bb.cor : '#C8102E', ix = -1;
     var rows = (bb.exercicios || []).filter(function(e){ return e.nome; }).map(function(e){
@@ -4017,12 +4032,15 @@ function aTvRender(){
     return '<div class="atv-b" style="--c:' + cor + '" onclick="aTvSel(' + bi + ')"><div class="atv-bn' + (bi === ATV.bi ? ' sel' : '') + '">' + aEsc(bb.nome || (bb.tipo === 'condicionamento' ? 'Condicionamento' : 'Bloco')) + (bi === ATV.bi ? ' ⏱' : '') + '</div>' + (bb.detalhes ? '<div class="atv-dt">' + aEsc(bb.detalhes) + '</div>' : '') + rows + '</div>';
   }).join('');
   var inp = function(k, l){ return '<label>' + l + '<input type="number" min="0" value="' + ATV[k] + '" onchange="aTvSet(\'' + k + '\',this.value)"></label>'; };
-  var cfg = ATV.cfg ? '<select onchange="ATV.modo=this.value;aTvReset();aTvRender()"><option value="tempo"' + (ATV.modo === 'tempo' ? ' selected' : '') + '>Intervalos</option><option value="reps"' + (ATV.modo === 'reps' ? ' selected' : '') + '>Contínuo (toque no round)</option></select>' + (ATV.modo === 'tempo' ? inp('w', 'Trabalho s') + inp('t', 'Troca s') : '') + inp('d', 'Descanso s') + inp('r', 'Rounds') : '';
+  var sel = function(k, ops){ return '<label>' + ops[0] + '<select onchange="aTvSet(\'' + k + '\',this.value)">' + ops[1].map(function(v){ return '<option value="' + v + '"' + (ATV[k] === v ? ' selected' : '') + '>' + (v ? v + 's' : 'não') + '</option>'; }).join('') + '</select></label>'; };
+  var est = ['barra', 'anel', 'fundo'].map(function(e){ return '<button type="button" class="' + (ATV.est === e ? 'on' : '') + '" onclick="ATV.est=\'' + e + '\';aTvRender()">' + e + '</button>'; }).join('');
+  var cfg = ATV.cfg ? '<select onchange="ATV.modo=this.value;aTvReset();aTvRender()"><option value="tempo"' + (ATV.modo === 'tempo' ? ' selected' : '') + '>Intervalos</option><option value="up"' + (ATV.modo === 'up' ? ' selected' : '') + '>Contagem contínua</option><option value="reps"' + (ATV.modo === 'reps' ? ' selected' : '') + '>Rounds (toque)</option></select>' + sel('pre', ['Preparo', [0, 5, 10]]) + (ATV.modo === 'tempo' ? inp('w', 'Trabalho s') + inp('t', 'Troca s') + inp('d', 'Descanso s') + inp('r', 'Rounds') : (ATV.modo === 'reps' ? inp('r', 'Rounds') : '') + inp('cap', 'Cap s')) + '<span class="atv-est">' + est + '</span>' : '';
   var gs = o.querySelector('.atv-grid'), gt = gs ? gs.scrollTop : 0;
   o.style.cssText = '--fz:' + ATV.fz;
-  o.innerHTML = '<div class="atv-top"><div><h1>Aula coletiva</h1><small>' + (b ? aEsc(b.nome || '') : '') + ' · ' + lab + (s.r ? ' · Round ' + s.r + '/' + ATV.r : '') + '</small></div><div class="atv-cr"><div class="atv-clk" id="aTvClk">' + aTvFmt(s.d ? s.d - el : el) + '</div><div class="atv-cb"><button type="button" class="go ' + (ATV.rod ? '' : 'on') + '" onclick="aTvPlay()">' + (ATV.rod ? '⏸ Pausar' : '▶ Iniciar') + '</button><button type="button" onclick="aTvProx()" aria-label="Próximo">⏭</button><button type="button" onclick="aTvReset();aTvRender()" aria-label="Reiniciar">↺</button></div></div></div><div class="atv-grid">' + cards + '</div>' +
+  o.innerHTML = '<div class="atv-top"><div><h1>Aula coletiva</h1><small>' + (b ? aEsc(b.nome || '') : '') + ' · ' + lab + (s.r ? ' · Round ' + s.r + '/' + ATV.r : '') + '</small></div><div class="atv-cr atv-e-' + ATV.est + '" id="aTvBox"><div class="atv-ph">' + lab + (s.r && ATV.modo !== 'up' ? ' · ' + s.r + '/' + ATV.r : '') + '</div><div class="atv-ring"><div class="atv-clk" id="aTvClk">' + aTvFmt(aTvShow(s, el)) + '</div></div><div class="atv-bar"><i></i></div><div class="atv-cb"><button type="button" class="go ' + (ATV.rod ? '' : 'on') + '" onclick="aTvPlay()">' + (ATV.rod ? '⏸ Pausar' : '▶ Iniciar') + '</button><button type="button" onclick="aTvProx()" aria-label="Próximo">⏭</button><button type="button" onclick="aTvReset();aTvRender()" aria-label="Reiniciar">↺</button></div></div></div><div class="atv-grid">' + cards + '</div>' +
     '<div class="atv-ctl"><button type="button" onclick="aTvFz(-.1)">A−</button><button type="button" onclick="aTvFz(.1)">A+</button><button type="button" class="' + (ATV.vid ? 'on' : '') + '" onclick="ATV.vid=!ATV.vid;aTvRender()">▶ Vídeos</button><button type="button" class="' + (ATV.cfg ? 'on' : '') + '" onclick="ATV.cfg=!ATV.cfg;aTvRender()">⏱ Cronômetro</button>' + cfg +
     '<span class="sp"></span><button type="button" onclick="aTvFechar()">✕ Sair</button></div>';
+  aTvPaint();
   var g2 = o.querySelector('.atv-grid'); if (g2) { g2.scrollTop = gt; var nw = g2.querySelector('.atv-ex.now'); if (nw && nw.getBoundingClientRect().bottom > g2.getBoundingClientRect().bottom - 4 || nw && nw.getBoundingClientRect().top < g2.getBoundingClientRect().top) nw.scrollIntoView({ block: 'center' }); }
 }
 function aColLogo(){
