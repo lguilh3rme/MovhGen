@@ -3978,7 +3978,7 @@ function aColPlay(btn){
   if (e) aAbrirVideoModal(e); else window.open(u, '_blank', 'noopener');
 }
 // ══ Modo TV da página pública /coletivas: blocos coloridos, reps antes do nome, cronômetro por bloco (b.cron), A−/A+, ▶ vídeos ══
-var ATV = { pre: 10, cap: 0, est: 'barra', fz: 1, vid: false, cfg: false, modo: 'tempo', w: 40, t: 15, d: 60, r: 3, bi: 0, k: 0, steps: [], acc: 0, ini: 0, rod: false, tk: null, bl: [] };
+var ATV = { all: true, pre: 10, cap: 0, est: 'barra', fz: 1, vid: false, cfg: false, modo: 'tempo', w: 40, t: 15, d: 60, r: 3, bi: 0, k: 0, steps: [], acc: 0, ini: 0, rod: false, tk: null, bl: [] };
 function aTvBlocos(){ return ((aColetivasCache && aColetivasCache[aColetivasDiaSel]) || []).filter(function(b){ return b.tv !== false && (b.exercicios || []).some(function(e){ return e.nome; }); }); }
 function aTvCron(){ var c = ATV.bl[ATV.bi] && ATV.bl[ATV.bi].cron; if (!c) return; ATV.modo = c.m === 'cont' ? 'reps' : 'tempo'; ['w','t','d','r'].forEach(function(k){ if (c[k] != null) ATV[k] = +c[k] || 0; }); }
 function aTvReset(){
@@ -3989,6 +3989,7 @@ function aTvReset(){
   else if (ATV.modo === 'reps') { for (r = 1; r <= ATV.r; r++) s.push({ t: 'round', d: ATV.cap && r === 1 ? ATV.cap : 0, up: 1, i: 0, r: r }); }
   s.push({ t: 'fim', d: 0, i: -1, r: ATV.r }); ATV.steps = s; ATV.k = 0; ATV.acc = 0; ATV.rod = false; clearInterval(ATV.tk); ATV.ini = 0;
 }
+function aTvTxtRaw(e, conj){ return conj ? (e.reps || '•') : ((e.series || e.reps) ? ((e.series || '') + (e.series && e.reps ? '×' : '') + (e.reps || '')) : '•'); }
 function aTvTxt(e, conj){ return conj ? (e.reps ? aEsc(e.reps) : '•') : ((e.series || e.reps) ? (aEsc(e.series || '') + (e.series && e.reps ? '×' : '') + aEsc(e.reps || '')) : '•'); }
 function aTvAbrir(){
   ATV.bl = aTvBlocos(); if (!ATV.bl.length) return;
@@ -3999,9 +4000,10 @@ function aTvAbrir(){
   try { if (o.requestFullscreen) o.requestFullscreen().catch(function(){}); } catch (x) {}
 }
 function aTvFechar(){ clearInterval(ATV.tk); var o = document.getElementById('aTv'); if (o) o.className = ''; document.body.classList.remove('atv-on'); try { if (document.fullscreenElement) document.exitFullscreen(); } catch (x) {} }
-function aTvSel(i){ ATV.bi = i; aTvCron(); aTvReset(); aTvRender(); }
+function aTvSel(i, all){ ATV.bi = i; ATV.all = !!all; aTvCron(); aTvReset(); aTvRender(); }
 function aTvFz(d){ ATV.fz = Math.max(.6, Math.min(1.5, +(ATV.fz + d).toFixed(2))); aTvRender(); }
 function aTvSet(k, v){ ATV[k] = Math.max(0, parseInt(v, 10) || 0); aTvReset(); aTvRender(); }
+function aTvDia(){ var k = (typeof aColetivasDiaSel !== 'undefined' && aColetivasDiaSel) || '', d = new Date(k + 'T12:00:00'); if (isNaN(d)) d = new Date(); return ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'][d.getDay()] + ', ' + String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0'); }
 function aTvFmt(s){ s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
 function aTvPlay(){ if (ATV.rod) { ATV.acc += Date.now() - ATV.ini; ATV.rod = false; clearInterval(ATV.tk); } else { ATV.ini = Date.now(); ATV.rod = true; ATV.tk = setInterval(aTvTick, 250); } aTvRender(); }
 function aTvProx(){ ATV.k = Math.min(ATV.steps.length - 1, ATV.k + 1); ATV.acc = 0; ATV.ini = Date.now(); if (ATV.steps[ATV.k].t === 'fim') { ATV.rod = false; clearInterval(ATV.tk); } aTvRender(); }
@@ -4023,13 +4025,17 @@ function aTvRender(){
   var o = document.getElementById('aTv'); if (!o) return;
   var s = ATV.steps[ATV.k], b = ATV.bl[ATV.bi], now = (s.t === 'work' || s.t === 'trans' || s.t === 'pre') ? s.i : -1, el = (ATV.acc + (ATV.rod ? Date.now() - ATV.ini : 0)) / 1000;
   var lab = { pre: 'Prepare-se', work: 'Trabalho', trans: 'Troca', rest: 'Descanso', round: 'Round feito? Toque ⏭', up: 'Contagem', fim: 'Fim' }[s.t];
-  var cards = ATV.bl.map(function(bb, bi){
+  var vis = ATV.bl.filter(function(bb, bi){ return ATV.all || bi === ATV.bi; }), tot = 0, mxl = 0, port = window.innerWidth <= 760 || window.innerHeight > window.innerWidth;
+  vis.forEach(function(bb){ var q = (bb.exercicios || []).filter(function(e){ return e.nome; }); tot += q.length; q.forEach(function(e){ mxl = Math.max(mxl, String(e.nome).length); }); });
+  var ncol = port ? 1 : (tot <= 5 ? 1 : tot <= 12 ? 2 : 3), rowsN = Math.ceil((tot + vis.length * 1.2) / ncol) + .6, H = window.innerHeight, W = window.innerWidth, Lm = Math.min(mxl, 17);
+  var uu = port ? 0 : Math.max(H * .024, Math.min(H * .6 / (rowsN * 1.95), (W * .88 / ncol - 30) / (3.6 + .52 * Lm), H * .056)) / H * 100 * ATV.fz;
+  var cards = ATV.bl.map(function(bb, bi){ if (!ATV.all && bi !== ATV.bi) return '';
     var cor = (bb.cor && /^#[0-9a-fA-F]{6}$/.test(bb.cor)) ? bb.cor : '#C8102E', ix = -1;
     var rows = (bb.exercicios || []).filter(function(e){ return e.nome; }).map(function(e){
       ix++; var pl = (ATV.vid && e.url && String(e.url).indexOf('http') === 0) ? ' <button type="button" class="atv-pl" data-u="' + aEsc(e.url) + '" onclick="aColPlay(this)">▶</button>' : '';
       return '<div class="atv-ex' + (bi === ATV.bi && ix === now ? ' now' : '') + '"><b>' + aTvTxt(e, bb.conjugado) + '</b><span>' + aEsc(e.nome) + pl + '</span></div>';
     }).join('');
-    return '<div class="atv-b" style="--c:' + cor + '" onclick="aTvSel(' + bi + ')"><div class="atv-bn' + (bi === ATV.bi ? ' sel' : '') + '">' + aEsc(bb.nome || (bb.tipo === 'condicionamento' ? 'Condicionamento' : 'Bloco')) + (bi === ATV.bi ? ' ⏱' : '') + '</div>' + (bb.detalhes ? '<div class="atv-dt">' + aEsc(bb.detalhes) + '</div>' : '') + rows + '</div>';
+    return '<div class="atv-b" style="--c:' + cor + ';--rw:' + Math.max(1.6, (bb.exercicios || []).reduce(function(m, e){ return Math.max(m, String(aTvTxtRaw(e, bb.conjugado)).length); }, 0) * .62).toFixed(1) + 'em" onclick="aTvSel(' + bi + ',1)"><div class="atv-bn' + (bi === ATV.bi ? ' sel' : '') + '">' + aEsc(bb.nome || (bb.tipo === 'condicionamento' ? 'Condicionamento' : 'Bloco')) + (bi === ATV.bi ? ' ⏱' : '') + '</div>' + (bb.detalhes ? '<div class="atv-dt">' + aEsc(bb.detalhes) + '</div>' : '') + rows + '</div>';
   }).join('');
   var inp = function(k, l){ return '<label>' + l + '<input type="number" min="0" value="' + ATV[k] + '" onchange="aTvSet(\'' + k + '\',this.value)"></label>'; };
   var sel = function(k, ops){ return '<label>' + ops[0] + '<select onchange="aTvSet(\'' + k + '\',this.value)">' + ops[1].map(function(v){ return '<option value="' + v + '"' + (ATV[k] === v ? ' selected' : '') + '>' + (v ? v + 's' : 'não') + '</option>'; }).join('') + '</select></label>'; };
@@ -4037,7 +4043,7 @@ function aTvRender(){
   var cfg = ATV.cfg ? '<select onchange="ATV.modo=this.value;aTvReset();aTvRender()"><option value="tempo"' + (ATV.modo === 'tempo' ? ' selected' : '') + '>Intervalos</option><option value="up"' + (ATV.modo === 'up' ? ' selected' : '') + '>Contagem contínua</option><option value="reps"' + (ATV.modo === 'reps' ? ' selected' : '') + '>Rounds (toque)</option></select>' + sel('pre', ['Preparo', [0, 5, 10]]) + (ATV.modo === 'tempo' ? inp('w', 'Trabalho s') + inp('t', 'Troca s') + inp('d', 'Descanso s') + inp('r', 'Rounds') : (ATV.modo === 'reps' ? inp('r', 'Rounds') : '') + inp('cap', 'Cap s')) + '<span class="atv-est">' + est + '</span>' : '';
   var gs = o.querySelector('.atv-grid'), gt = gs ? gs.scrollTop : 0;
   o.style.cssText = '--fz:' + ATV.fz;
-  o.innerHTML = '<div class="atv-top"><div><h1>Aula coletiva</h1><small>' + (b ? aEsc(b.nome || '') : '') + ' · ' + lab + (s.r ? ' · Round ' + s.r + '/' + ATV.r : '') + '</small></div><div class="atv-cr atv-e-' + ATV.est + '" id="aTvBox"><div class="atv-ph">' + lab + (s.r && ATV.modo !== 'up' ? ' · ' + s.r + '/' + ATV.r : '') + '</div><div class="atv-ring"><div class="atv-clk" id="aTvClk">' + aTvFmt(aTvShow(s, el)) + '</div></div><div class="atv-bar"><i></i></div><div class="atv-cb"><button type="button" class="go ' + (ATV.rod ? '' : 'on') + '" onclick="aTvPlay()">' + (ATV.rod ? '⏸ Pausar' : '▶ Iniciar') + '</button><button type="button" onclick="aTvProx()" aria-label="Próximo">⏭</button><button type="button" onclick="aTvReset();aTvRender()" aria-label="Reiniciar">↺</button></div></div></div><div class="atv-grid">' + cards + '</div>' +
+  o.innerHTML = '<div class="atv-top"><div class="atv-ti"><h1>Aula coletiva</h1><small>' + aTvDia() + '</small><div class="atv-chips"><button type="button" class="' + (ATV.all ? 'on' : '') + '" onclick="aTvSel(ATV.bi,1)">Aula toda</button>' + ATV.bl.map(function(x, i){ return '<button type="button" class="' + (!ATV.all && i === ATV.bi ? 'on' : '') + '" onclick="aTvSel(' + i + ')">' + aEsc(x.nome || 'Bloco') + '</button>'; }).join('') + '</div></div><div class="atv-cr atv-e-' + ATV.est + '" id="aTvBox"><div class="atv-ph">' + lab + (s.r && ATV.modo !== 'up' ? ' · ' + s.r + '/' + ATV.r : '') + '</div><div class="atv-ring"><div class="atv-clk" id="aTvClk">' + aTvFmt(aTvShow(s, el)) + '</div></div><div class="atv-bar"><i></i></div><div class="atv-cb"><button type="button" class="go ' + (ATV.rod ? '' : 'on') + '" onclick="aTvPlay()">' + (ATV.rod ? '⏸ Pausar' : '▶ Iniciar') + '</button><button type="button" onclick="aTvProx()" aria-label="Próximo">⏭</button><button type="button" onclick="aTvReset();aTvRender()" aria-label="Reiniciar">↺</button></div></div></div><div class="atv-grid" style="--n:' + ncol + (uu ? ';--u:' + uu.toFixed(2) + 'vh' : '') + '">' + cards + '</div>' +
     '<div class="atv-ctl"><button type="button" onclick="aTvFz(-.1)">A−</button><button type="button" onclick="aTvFz(.1)">A+</button><button type="button" class="' + (ATV.vid ? 'on' : '') + '" onclick="ATV.vid=!ATV.vid;aTvRender()">▶ Vídeos</button><button type="button" class="' + (ATV.cfg ? 'on' : '') + '" onclick="ATV.cfg=!ATV.cfg;aTvRender()">⏱ Cronômetro</button>' + cfg +
     '<span class="sp"></span><button type="button" onclick="aTvFechar()">✕ Sair</button></div>';
   aTvPaint();
