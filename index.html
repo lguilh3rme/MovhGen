@@ -837,7 +837,8 @@ textarea.cl-ta{width:100%;box-sizing:border-box;font-size:13px;line-height:1.5;p
 .mv-hd{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 6px;font-size:14px;font-weight:800}
 .mv-q{margin:0 14px 8px;width:calc(100% - 28px);box-sizing:border-box;font-size:13px;padding:9px 11px}
 .mv-crumb{padding:0 14px 6px;font-size:11px;color:var(--t3);font-weight:600}
-.mv-sheet.mv-wide{width:min(840px,100%);height:min(600px,86vh);max-height:86vh}
+.mv-sheet.mv-cur{display:flex;align-items:center;gap:8px;padding:6px 14px;border-bottom:1px solid var(--bd,#232632);background:rgba(216,32,47,.08)}.mv-cur span{font-size:11px;font-weight:700;color:#ff5a66;white-space:nowrap}.mv-cur input{flex:1;min-width:0;font:inherit;font-weight:700;padding:5px 9px;border-radius:8px;border:1px solid var(--bd,#2c2f3a);background:var(--bg2,#10131b);color:inherit}.mv-cur .btn{font-size:11px;padding:5px 10px}
+.mv-wide{width:min(840px,100%);height:min(600px,86vh);max-height:86vh}
 .mv-cols{display:grid;grid-template-columns:150px 210px 1fr;flex:1;min-height:0;border-top:1px solid var(--bd2)}
 .mv-cols>div{overflow-y:auto;padding:4px;min-width:0}
 .mv-c1,.mv-c2{border-right:1px solid var(--bd2)}
@@ -4097,7 +4098,7 @@ function renderColetivasBloco(dia, i, b, total){
     (ex.nome && !mvAcharEx(ex.nome) && !mvEhPausa(ex.nome) ? '<button type="button" class="cl-ib cl-new" data-n="' + escAttr(ex.nome) + '" onclick="mvCadastrar(this.dataset.n)" title="Fora do banco (sem vídeo). Toque para cadastrar">＋</button>' : '') +
     ((!b.conjugado) ? '<input type="text" class="cl-exs cl-sr" placeholder="3×8 a 10" title="Séries × reps. Ex.: 3×8 a 10" value="' + escAttr(colSRTxt(ex)) + '" oninput="coletivasSRInput(this,' + q + ',' + j + ')"/>' :
     (b.conjugado ? '' : '<input type="text" class="cl-exs" placeholder="Sér." value="' + escAttr(ex.series || '') + '" oninput="coletivasSetEx(' + q + ',' + j + ',\'series\',this.value)"/>') +
-    '<input type="text" class="cl-exs" placeholder="Reps" value="' + escAttr(colRepsA(ex.reps || '')) + '" oninput="coletivasRepsInput(this,' + q + ',' + j + ')"/>') +
+    '<input type="text" class="cl-exs" placeholder="Reps · tempo · dist." title="Reps, tempo ou distância. Ex.: 10 · 40s · 600m" value="' + escAttr(colRepsA(ex.reps || '')) + '" oninput="coletivasRepsInput(this,' + q + ',' + j + ')"/>') +
     '<button type="button" class="cl-ib cl-pl' + ((ex.url || getUrl(ex.nome || '')) ? '' : ' sem') + '" onclick="coletivasVideo(' + q + ',' + j + ')" title="Ver vídeo · editar nome/link">▶</button>' +
     '<button type="button" class="cl-ib" onclick="coletivasMoverEx(' + q + ',' + j + ',-1)" title="Subir">↑</button><button type="button" class="cl-ib" onclick="coletivasMoverEx(' + q + ',' + j + ',1)" title="Descer">↓</button>' +
     '<button type="button" class="cl-ib x" onclick="coletivasRemoverEx(' + q + ',' + j + ')" title="Remover">×</button></div>').join('');
@@ -4802,7 +4803,7 @@ function personalPubRender(){
 }
 
 // ══ v59: Início (dashboard), barra superior, Notas, abas da Configuração, Aparência ══
-var MOVH_VER = 'v72.1 · 22/12';
+var MOVH_VER = 'v72.2 · 22/12';
 function verAplicar(){ const e = document.querySelector('.sb-ver'); if (e) e.textContent = MOVH_VER; }
 
 // ── Visual (Rubro-Negro translúcido | Clean | Clássico) e tema ──
@@ -6331,7 +6332,7 @@ function mvAbrir(opt){
   else{_mv.g=gs[0]?gs[0].k:null;_mv.c=null;_mv.step=1;}
   const old=document.getElementById('mv-ov');if(old)old.remove();
   const ov=document.createElement('div');ov.id='mv-ov';ov.className='mv-ov';
-  ov.innerHTML='<div class="mv-sheet mv-wide" role="dialog" aria-modal="true"><div class="mv-hd"><span id="mv-tit"></span><button type="button" class="bic" onclick="mvFechar()" aria-label="Fechar">×</button></div><input type="search" id="mv-q" class="mv-q" placeholder="Buscar em todos os exercícios…" autocomplete="off"/><div class="mv-crumb" id="mv-crumb"></div><div class="mv-cols" id="mv-cols"><div class="mv-c1" id="mv-gr"></div><div class="mv-c2" id="mv-ct"></div><div class="mv-c3" id="mv-ls"></div>'+(_mv.multi?'<div class="mv-pv" id="mv-pv"></div>':'')+'</div><div class="mv-foot" id="mv-ft" style="display:none"></div></div>';
+  ov.innerHTML='<div class="mv-sheet mv-wide" role="dialog" aria-modal="true"><div class="mv-hd"><span id="mv-tit"></span><button type="button" class="bic" onclick="mvFechar()" aria-label="Fechar">×</button></div>'+(atual&&!opt.onMulti?'<div class="mv-cur" style="display:flex;align-items:center;gap:8px;padding:6px 14px;flex:none"><span>Selecionado</span><input type="text" id="mv-cur" value="'+String(atual).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'" aria-label="Nome do exercício selecionado"><button type="button" class="btn bp" onclick="mvEscolher(document.getElementById(\'mv-cur\').value.trim())">Aplicar nome</button><button type="button" class="btn bs" onclick="mvFechar()">Manter</button></div>':'')+'<input type="search" id="mv-q" class="mv-q" placeholder="Buscar em todos os exercícios…" autocomplete="off"/><div class="mv-crumb" id="mv-crumb"></div><div class="mv-cols" id="mv-cols"><div class="mv-c1" id="mv-gr"></div><div class="mv-c2" id="mv-ct"></div><div class="mv-c3" id="mv-ls"></div>'+(_mv.multi?'<div class="mv-pv" id="mv-pv"></div>':'')+'</div><div class="mv-foot" id="mv-ft" style="display:none"></div></div>';
   document.body.appendChild(ov);
   if(_mv.multi)document.getElementById('mv-cols').classList.add('mv-multi');
   ov.addEventListener('click',function(e){
@@ -19798,7 +19799,7 @@ function aPerRender(){
     if (b.detalhes) corpo += '<div class="cl-det">' + aEsc(b.detalhes) + '</div>';
     (b.exercicios || []).forEach(function(ex){
       if (!ex.nome) return;
-      var sr = b.conjugado ? (ex.reps ? (aEsc(ex.reps) + ' reps') : '') : ((ex.series || ex.reps) ? (aEsc(ex.series || '') + (ex.series && ex.reps ? '×' : '') + aEsc(ex.reps || '')) : '');
+      var sr = b.conjugado ? (ex.reps ? (aEsc(ex.reps) + (/^[\\d\\s\\/×x\\-–+.,]+$/.test(String(ex.reps)) ? ' reps' : '')) : '') : ((ex.series || ex.reps) ? (aEsc(ex.series || '') + (ex.series && ex.reps ? '×' : '') + aEsc(ex.reps || '')) : '');
       var pl = (ex.url && String(ex.url).indexOf('http') === 0) ? '<button type="button" class="cl-play" data-u="' + aEsc(ex.url) + '" onclick="aColPlay(this)" aria-label="Video">▶</button>' : '';
       var ch = (b.id || 'b') + '|' + aPerKey(ex.nome), kn = aPerKey(ex.nome);
       var v = aPerReg[aPerDia + '|' + ch] || { carga: '', obs: '', feito: false };
@@ -19881,7 +19882,7 @@ function aMontarColetivas(dados){
     }
     (b.exercicios || []).forEach(function(ex){
       if (!ex.nome) return;
-      var sr = b.conjugado ? (ex.reps ? (aEsc(ex.reps) + ' reps') : '') : ((ex.series || ex.reps) ? (aEsc(ex.series || '') + (ex.series && ex.reps ? '×' : '') + aEsc(ex.reps || '')) : '');
+      var sr = b.conjugado ? (ex.reps ? (aEsc(ex.reps) + (/^[\\d\\s\\/×x\\-–+.,]+$/.test(String(ex.reps)) ? ' reps' : '')) : '') : ((ex.series || ex.reps) ? (aEsc(ex.series || '') + (ex.series && ex.reps ? '×' : '') + aEsc(ex.reps || '')) : '');
       var pl = (ex.url && String(ex.url).indexOf('http') === 0) ? '<button type="button" class="cl-play" data-u="' + aEsc(ex.url) + '" onclick="aColPlay(this)" aria-label="Video">▶</button>' : '';
       corpo += '<div class="cl-ex-r"><span class="cl-ex-c">' + (sr || '•') + '</span><span class="cl-ex-n"><span>' + aEsc(ex.nome) + '</span>' + pl + '</span></div>';
     });

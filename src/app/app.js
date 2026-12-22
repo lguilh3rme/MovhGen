@@ -3880,7 +3880,7 @@ function aPerRender(){
     if (b.detalhes) corpo += '<div class="cl-det">' + aEsc(b.detalhes) + '</div>';
     (b.exercicios || []).forEach(function(ex){
       if (!ex.nome) return;
-      var sr = b.conjugado ? (ex.reps ? (aEsc(ex.reps) + ' reps') : '') : ((ex.series || ex.reps) ? (aEsc(ex.series || '') + (ex.series && ex.reps ? '×' : '') + aEsc(ex.reps || '')) : '');
+      var sr = b.conjugado ? (ex.reps ? (aEsc(ex.reps) + (/^[\d\s\/×x\-–+.,]+$/.test(String(ex.reps)) ? ' reps' : '')) : '') : ((ex.series || ex.reps) ? (aEsc(ex.series || '') + (ex.series && ex.reps ? '×' : '') + aEsc(ex.reps || '')) : '');
       var pl = (ex.url && String(ex.url).indexOf('http') === 0) ? '<button type="button" class="cl-play" data-u="' + aEsc(ex.url) + '" onclick="aColPlay(this)" aria-label="Video">▶</button>' : '';
       var ch = (b.id || 'b') + '|' + aPerKey(ex.nome), kn = aPerKey(ex.nome);
       var v = aPerReg[aPerDia + '|' + ch] || { carga: '', obs: '', feito: false };
@@ -3963,7 +3963,7 @@ function aMontarColetivas(dados){
     }
     (b.exercicios || []).forEach(function(ex){
       if (!ex.nome) return;
-      var sr = b.conjugado ? (ex.reps ? (aEsc(ex.reps) + ' reps') : '') : ((ex.series || ex.reps) ? (aEsc(ex.series || '') + (ex.series && ex.reps ? '×' : '') + aEsc(ex.reps || '')) : '');
+      var sr = b.conjugado ? (ex.reps ? (aEsc(ex.reps) + (/^[\d\s\/×x\-–+.,]+$/.test(String(ex.reps)) ? ' reps' : '')) : '') : ((ex.series || ex.reps) ? (aEsc(ex.series || '') + (ex.series && ex.reps ? '×' : '') + aEsc(ex.reps || '')) : '');
       var pl = (ex.url && String(ex.url).indexOf('http') === 0) ? '<button type="button" class="cl-play" data-u="' + aEsc(ex.url) + '" onclick="aColPlay(this)" aria-label="Video">▶</button>' : '';
       corpo += '<div class="cl-ex-r"><span class="cl-ex-c">' + (sr || '•') + '</span><span class="cl-ex-n"><span>' + aEsc(ex.nome) + '</span>' + pl + '</span></div>';
     });
