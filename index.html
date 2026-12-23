@@ -247,6 +247,26 @@ body.kb-arrastando .kb-add{border-color:var(--P);color:var(--P)}
 body.kb-arrastando .kb-card{cursor:grabbing}
 .kb-card .kb-drag-h,.kb-grupo-hd .kb-drag-h{cursor:grab}
 .kb-vazio{font-size:11px;color:var(--t3);padding:2px 0 6px;font-style:italic}
+html body .kb-barra{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0 0 6px}
+html body .kb-barra>details.card{flex:0 0 auto;margin:0!important;padding:3px 10px!important;border-radius:10px}
+html body .kb-barra>details.card[open]{flex:1 1 100%}
+html body .kb-barra>#kb-analise-wrap{flex:1 1 360px;min-width:0}
+html body .kb-barra #kb-analise-wrap>*{margin:0!important}
+html body .kb-col-head{flex-wrap:nowrap!important;padding:5px 7px!important;gap:4px!important}
+html body .kb-col-head .kb-col-nome{flex:1 1 auto;min-width:0}
+html body .kb-col-head .kb-col-foot{order:1;border:0!important;padding:0!important;font-size:10px!important;white-space:nowrap;text-align:right;flex:0 0 auto}
+html body .kb-col-head .kb-edit-btn{order:2}
+html body .kb-grupo{margin-bottom:5px!important}
+html body .kb-grupo-hd{margin-bottom:3px!important}
+html body .kb-card{padding:3px 6px!important;margin-bottom:3px!important}
+html body .kb-card-b{cursor:text;border-radius:5px;padding:0 4px}html body .kb-card-b:hover{background:var(--Pl);color:var(--Pd)}
+html body .kb-grupo .kb-add{padding:2px 4px!important;font-size:10.5px!important;line-height:1.3}
+html body .kb-add-bloco{padding:3px!important;font-size:10.5px!important;margin-top:0!important}
+html body .kb-col-body{padding:6px!important}
+.kb-pop{position:fixed;z-index:400;display:flex;gap:6px;align-items:flex-end;background:var(--card,#1b1d26);border:1px solid var(--P);border-radius:10px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.kb-pop label{display:flex;flex-direction:column;gap:2px;font-size:10px;color:var(--t3)}
+.kb-pop input{width:96px;padding:4px 6px;font-size:12.5px;border:1px solid var(--bd);border-radius:6px;background:var(--ip,#0f1117);color:var(--t1);font-family:inherit}
+.kb-pop .btn{padding:4px 9px}
 .kb-add{width:100%;padding:5px;border:1.5px dashed var(--bd);border-radius:7px;background:transparent;color:var(--t3);font-size:11px;cursor:pointer;font-family:inherit;transition:all .12s}
 .kb-add:hover{border-color:var(--P);color:var(--Pd);background:var(--Pl);border-style:solid}
 .kb-add-bloco{margin-top:2px;border-color:var(--bd2)}
@@ -4935,7 +4955,7 @@ function personalPubRender(){
 }
 
 // ══ v59: Início (dashboard), barra superior, Notas, abas da Configuração, Aparência ══
-var MOVH_VER = 'v72.5 · 23/12';
+var MOVH_VER = 'v72.6 · 23/12';
 function verAplicar(){ const e = document.querySelector('.sb-ver'); if (e) e.textContent = MOVH_VER; }
 
 // ── Visual (Rubro-Negro translúcido | Clean | Clássico) e tema ──
@@ -5497,7 +5517,7 @@ function kbColsHTML(sem){
         <select class="kb-dow" onchange="setDF('${d.id}','diaSemana',this.value)" title="Dia real da semana em que este treino aparece para o aluno">${['','Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'].map(x=>`<option value="${x}"${(d.diaSemana||'')===x?' selected':''}>${x?x.slice(0,3):'dia?'}</option>`).join('')}</select>
         <button class="kb-edit-btn" onclick="dupDia('${sid}','${d.id}')" title="Duplicar este dia">⧉</button>
         <button class="kb-edit-btn" onclick="nav('${d.id}')" title="Editar este dia por completo (progressão automática, dia da semana, fase...)">✎</button>
-      <div class="kb-col-foot" id="kb-foot-${d.id}" title="Tempo previsto = execução das séries (3 s por repetição ou o tempo da isometria) + descanso + 15 s de preparo por exercício. Conjugado: um descanso por rodada.">${totalEx} exercício${totalEx!==1?'s':''} · ⏱️ ~${minutos} min</div>
+      <div class="kb-col-foot" id="kb-foot-${d.id}" title="Tempo previsto = execução das séries (3 s por repetição ou o tempo da isometria) + descanso + 15 s de preparo por exercício. Conjugado: um descanso por rodada.">${totalEx} ex · ⏱ ~${minutos} min</div>
       </div>
       <div class="kb-col-body">${body}</div>
     </div>`;
@@ -5693,8 +5713,7 @@ function renderKanbanSemanaUm(sid){
       <div class="kb-ttl"><span class="pg-title">🗂️ ${escAttr(sem.nome)}</span><span class="kb-resumo">${escAttr(((kbAnaliseDados(sem).ctx||[]).find(r=>r[0]==='Treino')||[])[1]||'')}</span></div>
       <div style="display:flex;gap:6px;flex-shrink:0"><button class="btn bs bs-btn" style="font-size:11px;padding:6px 12px" onclick="bsAbrir('${sid}')" title="Reaproveitar um dia de outro treino ou aluno">📚 Sessões</button><button class="btn bs kb-foco-btn" style="font-size:11px;padding:6px 12px" onclick="kbToggleFoco()" title="Esconde o menu lateral para caber mais colunas (só neste Quadro)">⛶ Foco</button><details class="pb-more"><summary class="btn bs" style="font-size:11px;padding:6px 12px" title="Mais ações da fase">⋯</summary><div class="pb-pop"><button class="pb-btn" style="justify-content:flex-start" onclick="mbAbrirColarTreino('${sid}')" title="Cola um treino em texto (Treino A / nome do exercício / 3x reps) e ele vira dias novos automaticamente">📋 Colar treino</button><button class="pb-btn" style="justify-content:flex-start" onclick="mbCopiarParaDocs('${sid}')" title="Copia a semana como tabela colorida para colar no Google Docs">📄 Copiar p/ Docs</button><button class="pb-btn" style="justify-content:flex-start" onclick="mbModeloChegada('${sid}')" title="Adiciona o dia 'Treino de chegada': mobilidade, 1 exercício por padrão de movimento e 8 min leves. Semana 1 = repetir; a carga sobe a partir da semana 2">🆕 Treino de chegada</button></div></details></div>
     </div>
-    ${kbDadosHTML()}
-    <div id="kb-analise-wrap">${kbAnaliseHTML(sem)}</div>
+    <div class="kb-barra">${kbDadosHTML()}<div id="kb-analise-wrap">${kbAnaliseHTML(sem)}</div></div>
     <div class="kb-board" style="--kbn:${sem.dias.length}">${cols}<div class="kb-col kb-col-novo" onclick="kbAddDia('${sid}')">
       <span style="font-size:20px">+</span><span style="font-size:11px;font-weight:700">Novo dia</span>
     </div></div>`;
@@ -6088,7 +6107,7 @@ function kbAtualizarFooter(did){
   const foot=document.getElementById('kb-foot-'+did);
   if(!foot)return;
   const{totalEx,minutos}=kbEstimarDia(d);
-  foot.textContent=`${totalEx} exercício${totalEx!==1?'s':''} · ⏱️ ~${minutos} min`;
+  foot.textContent=`${totalEx} ex · ⏱ ~${minutos} min`;
   kbAnaliseRefresh();
 }
 function kbCard(did,bi,i,ex){
@@ -6104,10 +6123,27 @@ function kbCard(did,bi,i,ex){
     <span class="kb-drag-h" onclick="event.stopPropagation()">⋮⋮</span>
     <div class="kb-card-txt">
       <div class="kb-card-n">${escAttr(ex.nome||'— clique pra escolher —')}</div>
-      ${badge?`<div class="kb-card-b">${badge}</div>`:''}
+      ${badge?`<div class="kb-card-b" title="Clique para editar séries × reps e descanso aqui mesmo" onclick="kbPopSR(event,'${did}',${bi},${i})">${badge}</div>`:''}
     </div>
   </div>`;
 }
+function kbPopFechar(){const p=document.getElementById('kb-pop');if(p)p.remove();}
+function kbPopSR(ev,did,bi,i){
+  if(document.body.classList.contains('sel-mode'))return;
+  ev.stopPropagation();const b=fBloco(did,bi),ex=b&&b.exercicios&&b.exercicios[i];if(!ex)return;
+  kbPopFechar();const bd=ev.currentTarget,r=bd.getBoundingClientRect();let snap=false;
+  const p=document.createElement('div');p.id='kb-pop';p.className='kb-pop';
+  p.innerHTML='<label>Séries × reps<input id="kbp-s" value="'+escAttr(ex.series||'')+'" placeholder="3×12"/></label><label>Descanso<input id="kbp-r" value="'+escAttr(ex.rest||'')+'" placeholder="1\'30"/></label><button type="button" class="btn bs" title="Abrir a edição completa">›</button>';
+  document.body.appendChild(p);
+  p.style.left=Math.max(6,Math.min(r.left,innerWidth-270))+'px';p.style.top=(r.bottom+6+70>innerHeight?Math.max(6,r.top-76):r.bottom+6)+'px';
+  const ed=function(f,v){if(!snap){kbSnap(did);snap=true;}setEx(did,bi,i,f,v);bd.textContent=ex.series?(ex.rest?ex.series+' · '+ex.rest:ex.series):'';kbAtualizarFooter(did);};
+  p.querySelector('#kbp-s').oninput=function(){ed('series',this.value);};
+  p.querySelector('#kbp-r').oninput=function(){ed('rest',this.value);};
+  p.querySelector('button').onclick=function(){kbPopFechar();kbAbrirModalEx(did,bi,i);};
+  p.onkeydown=function(e){if(e.key==='Enter'||e.key==='Escape'){e.preventDefault();kbPopFechar();}};
+  p.querySelector('#kbp-s').focus();p.querySelector('#kbp-s').select();
+}
+document.addEventListener('mousedown',function(e){const p=document.getElementById('kb-pop');if(p&&!p.contains(e.target))p.remove();});
 function kbCardClick(ev,did,bi,i){if(document.body.classList.contains('sel-mode')){const cb=ev.currentTarget.querySelector('.sel-cb');if(cb){cb.checked=!cb.checked;bkTogKb(did,bi,i,cb.checked,cb);}return;}kbAbrirModalEx(did,bi,i);}
 function bkTogKb(did,bi,i,on,el){bkTog(did,bi,i,on);const c=el&&el.closest('.kb-card');if(c)c.classList.toggle('sel',!!on);}
 function kbAddEx(did,bi){
