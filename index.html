@@ -725,6 +725,10 @@ body.sel-mode .kb-card{cursor:pointer}body.sel-mode .kb-grupo-hd .sel-cb{margin-
 .cl-sem-l{margin-top:2px}
 .cl-padrao{font-size:11px;color:var(--t2);margin:-4px 0 8px}
 .cl-padrao-av{margin-top:3px;color:#F5A524;font-weight:700}
+html body .cl-sum{display:none;padding:5px 12px 7px 44px;font-size:11px;color:var(--t2,#9aa0b0);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .cl-bloco.rec .cl-sum{display:block}
+html body .cl-bloco.rec>:not(.cl-bhd):not(.cl-sum){display:none!important}
+html body .cl-recbar{display:flex;justify-content:flex-end;margin:0 0 4px}html body .cl-recbar .btn{font-size:11px;padding:3px 10px}
 html body #coletivas-barra{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin:0 0 6px}
 html body #coletivas-barra #coletivas-semrow{margin:0!important}
 html body #coletivas-painel{margin:0 0 4px}
@@ -4034,7 +4038,7 @@ function coletivasRenderEditor(el, datas){
     '<div class="cl-day">' + (per ? '' : '<div class="cl-day-hd"><span class="cl-day-t">' + label + (coletivasDiaSel === hojeKey ? ' · hoje' : '') + '</span><span style="flex:1"></span>' +
     notasBtn('dia', (coletivasModo === 'personal' ? personalAlunoId : 'col') + '|' + coletivasDiaSel, 'Dia ' + label) + '<input type="date" id="cl-dup-data" class="cl-dup" title="Copiar este dia para a data escolhida"/><button type="button" class="btn bs" style="font-size:10px;padding:3px 9px" onclick="coletivasDuplicarDia()">⧉ Copiar dia p/ data</button>' +
     (coletivasModo === 'personal' ? '<button type="button" class="btn bs" style="font-size:10px;padding:3px 9px" onclick="personalSepararSR()" title="Lê nomes como \'Remada: 3×8-10\' e separa séries e reps">↔ Separar séries×reps</button>' : '') + '<button type="button" class="btn bs" style="font-size:10px;padding:3px 9px" onclick="coletivasLimparDia()">🗑 Limpar dia</button></div>') +
-    (blocos.length ? '<div class="cl-meta"><div class="cl-foco"><span>🎯 Foco do dia</span><input type="text" value="' + escAttr((blocos[0] && blocos[0].foco) || '') + '" placeholder="ex.: Empurrar · Inf. Post 🦵" oninput="coletivasSetFoco(\'' + coletivasDiaSel + '\', this.value)"/></div>' + colPadraoHtml(blocos) + '</div>' : '') + '<div class="cl-blocos pers">' + (blocos.length ? colPersColunas(blocos, blocos.map((b, i) => renderColetivasBloco(coletivasDiaSel, i, b, blocos.length))) : '<div class="cl-vazio">Sem aula coletiva neste dia.</div>') + '</div>' +
+    (blocos.length ? '<div class="cl-meta"><div class="cl-foco"><span>🎯 Foco do dia</span><input type="text" value="' + escAttr((blocos[0] && blocos[0].foco) || '') + '" placeholder="ex.: Empurrar · Inf. Post 🦵" oninput="coletivasSetFoco(\'' + coletivasDiaSel + '\', this.value)"/></div>' + colPadraoHtml(blocos) + '</div>' : '') + (blocos.length > 1 ? '<div class="cl-recbar"><button type="button" class="btn bs" onclick="coletivasRecolherTodos(' + (blocos.every(b => coletivasRec.has(b.id)) ? 'false' : 'true') + ')">' + (blocos.every(b => coletivasRec.has(b.id)) ? '▸ Expandir blocos' : '▾ Recolher blocos') + '</button></div>' : '') + '<div class="cl-blocos pers">' + (blocos.length ? colPersColunas(blocos, blocos.map((b, i) => renderColetivasBloco(coletivasDiaSel, i, b, blocos.length))) : '<div class="cl-vazio">Sem aula coletiva neste dia.</div>') + '</div>' +
     (per ? '' : '<div class="cl-add"><button type="button" class="btn bp" onclick="coletivasAddBloco(\'' + coletivasDiaSel + '\')">＋ Bloco</button><button type="button" class="btn bs" onclick="coletivasAddBloco(\'' + coletivasDiaSel + '\',\'condicionamento\')">🔥 ＋ Condicionamento</button></div>') + '</div>';
   el.querySelectorAll('textarea.cl-ta').forEach(coletivasAuto);
 }
@@ -4102,8 +4106,9 @@ function renderColetivasBloco(dia, i, b, total){
     '<button type="button" class="cl-ib cl-pl' + ((ex.url || getUrl(ex.nome || '')) ? '' : ' sem') + '" onclick="coletivasVideo(' + q + ',' + j + ')" title="Ver vídeo · editar nome/link">▶</button>' +
     '<button type="button" class="cl-ib" onclick="coletivasMoverEx(' + q + ',' + j + ',-1)" title="Subir">↑</button><button type="button" class="cl-ib" onclick="coletivasMoverEx(' + q + ',' + j + ',1)" title="Descer">↓</button>' +
     '<button type="button" class="cl-ib x" onclick="coletivasRemoverEx(' + q + ',' + j + ')" title="Remover">×</button></div>').join('');
-  return '<div class="cl-bloco' + (isC ? ' cond' : '') + '"' + (cor ? ' data-cor style="--cc:' + cor + '"' : '') + ' ondragover="coletivasDragOver(event)" ondragleave="this.classList.remove(\'drop\')" ondrop="coletivasDrop(event,' + q + ',' + i + ')">' +
-    '<div class="cl-bhd"><span class="cl-n" draggable="true" ondragstart="coletivasDragStart(event,' + q + ',' + i + ')" title="Arraste para reordenar">' + (i + 1) + '</span>' +
+  const recOn = coletivasRec.has(b.id), resumo = '<div class="cl-sum" onclick="coletivasRecolher(\'' + b.id + '\')">' + (b.exercicios || []).filter(e => e.nome).length + ' exerc. · ' + escAttr((b.exercicios || []).filter(e => e.nome).slice(0, 4).map(e => e.nome).join(', ')) + (((b.exercicios || []).length > 4) ? '…' : '') + '</div>';
+  return '<div class="cl-bloco' + (isC ? ' cond' : '') + (recOn ? ' rec' : '') + '"' + (cor ? ' data-cor style="--cc:' + cor + '"' : '') + ' ondragover="coletivasDragOver(event)" ondragleave="this.classList.remove(\'drop\')" ondrop="coletivasDrop(event,' + q + ',' + i + ')">' +
+    '<div class="cl-bhd"><span class="cl-n" draggable="true" ondragstart="coletivasDragStart(event,' + q + ',' + i + ')" title="Arraste para reordenar">' + (i + 1) + '</span><button type="button" class="cl-ib cl-rec" onclick="coletivasRecolher(\'' + b.id + '\')" title="' + (coletivasRec.has(b.id) ? 'Expandir bloco' : 'Recolher bloco') + '">' + (coletivasRec.has(b.id) ? '▸' : '▾') + '</button>' +
     '<select onchange="coletivasSetBloco(' + q + ',\'tipo\',this.value)"><option value="normal"' + (!isC ? ' selected' : '') + '>🏋️ Normal</option><option value="condicionamento"' + (isC ? ' selected' : '') + '>🔥 Condicionamento</option></select>' +
     (!isC ? '<input type="text" class="cl-nome" placeholder="Nome do bloco (Aquecimento, Parte principal, Finisher…)" value="' + escAttr(b.nome || '') + '" oninput="coletivasSetBloco(' + q + ',\'nome\',this.value)"/>' : '<span style="flex:1"></span>') +
     (!isC ? '<label class="cl-conj"><input type="checkbox"' + (b.conjugado ? ' checked' : '') + ' onchange="coletivasSetBloco(' + q + ',\'conjugado\',this.checked)"/>Conj.</label>' + (b.conjugado ? '<input type="text" class="cl-exs" placeholder="Séries" title="Séries do conjugado" value="' + escAttr(b.series || '') + '" oninput="coletivasSetBloco(' + q + ',\'series\',this.value)"/>' : '') : '') +
@@ -4112,12 +4117,14 @@ function renderColetivasBloco(dia, i, b, total){
     '<button type="button" class="cl-ib' + (b.cron ? ' on' : '') + '" onclick="coletivasToggleCron(' + q + ')" title="Cronômetro deste bloco na TV (intervalos ou contínuo)">⏱</button>' +
     '<button type="button" class="cl-ib cl-cor"' + (cor ? ' style="--cc:' + cor + '"' : '') + ' onclick="coletivasPaleta(' + q + ')" title="Cor do bloco"></button>' +
     '<button type="button" class="cl-ib" onclick="coletivasMoverBloco(' + q + ',-1)" title="Subir bloco"' + (i === 0 ? ' disabled' : '') + '>↑</button><button type="button" class="cl-ib" onclick="coletivasMoverBloco(' + q + ',1)" title="Descer bloco"' + (i === total - 1 ? ' disabled' : '') + '>↓</button>' +
-    '<button type="button" class="cl-ib" onclick="coletivasDupBloco(' + q + ')" title="Duplicar bloco">⧉</button><button type="button" class="cl-ib x" onclick="coletivasRemoverBloco(' + q + ')" title="Remover bloco">×</button></div>' + pal + cr +
+    '<button type="button" class="cl-ib" onclick="coletivasDupBloco(' + q + ')" title="Duplicar bloco">⧉</button><button type="button" class="cl-ib x" onclick="coletivasRemoverBloco(' + q + ')" title="Remover bloco">×</button></div>' + resumo + pal + cr +
     (isC ? '<div class="cl-row2"><input type="text" placeholder="Formato (ex.: AMRAP 15min, EMOM 12min)" value="' + escAttr(b.formato || '') + '" oninput="coletivasSetBloco(' + q + ',\'formato\',this.value)"/><input type="text" placeholder="Materiais" value="' + escAttr(b.materiais || '') + '" oninput="coletivasSetBloco(' + q + ',\'materiais\',this.value)"/></div>' : exs + '<button type="button" class="cl-addex" onclick="coletivasAddEx(' + q + ')">＋ exercício</button><button type="button" class="cl-addex" onclick="coletivasAddVarios(' + q + ')">📂 vários</button>') +
     '<textarea class="cl-ta" data-min="' + (isC ? 110 : 44) + '" placeholder="' + (isC ? 'Descreva o treino completo: rounds, movimentos, cargas, tempos, variações, escalas…' : 'Descrição, instruções, cargas, observações do bloco (aparece para o aluno)…') + '" oninput="coletivasAuto(this);coletivasSetBloco(' + q + ',\'detalhes\',this.value)">' + escAttr(b.detalhes || '') + '</textarea></div>';
 }
 const COLETIVAS_CORES = ['#1A9E72','#3580D8','#D45828','#C23B5A','#8A5CD0','#D9A21B','#2A9DB5','#6B7280'];
-let coletivasPalAberta = null, coletivasCronAberta = null;
+let coletivasPalAberta = null, coletivasCronAberta = null, coletivasRec = new Set();
+function coletivasRecolher(id){ if (coletivasRec.has(id)) coletivasRec.delete(id); else coletivasRec.add(id); renderColetivas(); }
+function coletivasRecolherTodos(on){ const bl = (coletivasData[coletivasDiaSel] || []); coletivasRec = on ? new Set(bl.map(b => b.id)) : new Set(); renderColetivas(); }
 function coletivasToggleCron(dia, i){ const b = coletivasData[dia][i]; coletivasCronAberta = (coletivasCronAberta === b.id) ? null : b.id; renderColetivas(); }
 function coletivasSetCron(dia, i, k, v){
   const b = coletivasData[dia][i]; b.cron = b.cron || { m: 'int' };
@@ -4803,7 +4810,7 @@ function personalPubRender(){
 }
 
 // ══ v59: Início (dashboard), barra superior, Notas, abas da Configuração, Aparência ══
-var MOVH_VER = 'v72.2 · 22/12';
+var MOVH_VER = 'v72.3 · 22/12';
 function verAplicar(){ const e = document.querySelector('.sb-ver'); if (e) e.textContent = MOVH_VER; }
 
 // ── Visual (Rubro-Negro translúcido | Clean | Clássico) e tema ──
