@@ -278,6 +278,9 @@ html body .kb-card .kb-mc-n{flex:1 1 auto;min-width:0;width:auto}
 html body .kb-card .kb-mc-r{flex:0 0 78px;width:78px!important;text-align:right;color:var(--t2)!important;border-bottom:1px dashed var(--bd)!important}
 html body .kb-card .kb-mc-r:focus,html body .kb-card .kb-mc-n:focus{border-bottom:1px solid var(--P)!important}
 html body .kb-mc-b{flex:0 0 auto;background:transparent;border:0;color:var(--t3);cursor:pointer;padding:0 3px;font-size:12px}html body .kb-mc-b:hover{color:var(--P)}
+html body .kb-mc-i{flex:0 0 16px;font-size:10px;font-weight:800;color:var(--t3);text-align:center}
+html body .kb-analise-baixo{margin-top:8px}
+html body .kb-analise-baixo>details{margin:0!important}
 .kb-add{width:100%;padding:5px;border:1.5px dashed var(--bd);border-radius:7px;background:transparent;color:var(--t3);font-size:11px;cursor:pointer;font-family:inherit;transition:all .12s}
 .kb-add:hover{border-color:var(--P);color:var(--Pd);background:var(--Pl);border-style:solid}
 .kb-add-bloco{margin-top:2px;border-color:var(--bd2)}
@@ -4966,7 +4969,7 @@ function personalPubRender(){
 }
 
 // ══ v59: Início (dashboard), barra superior, Notas, abas da Configuração, Aparência ══
-var MOVH_VER = 'v72.9 · 23/12';
+var MOVH_VER = 'v73.0 · 23/12';
 function verAplicar(){ const e = document.querySelector('.sb-ver'); if (e) e.textContent = MOVH_VER; }
 
 // ── Visual (Rubro-Negro translúcido | Clean | Clássico) e tema ──
@@ -5523,7 +5526,7 @@ function kbColsHTML(sem){
         </div>
         ${isCon?kbCondFields(d.id,bi,b)+kbCondExs(d.id,bi,b):''}
         ${exs.length?kbRenderExGrupo(d.id,bi,exs,b.conjGroups):(isCon?'':'<div class="kb-vazio">Sem exercícios ainda.</div>')}
-        ${isCon?(b.tipo==='MetCon'?`<div style="display:flex;gap:4px"><button class="kb-add" style="flex:1" onclick="kbMcAdd('${d.id}',${bi})">+ exercício</button></div>`:''):`<div style="display:flex;gap:4px">
+        ${isCon?`<div style="display:flex;gap:4px"><button class="kb-add" style="flex:1" onclick="kbMcAdd('${d.id}',${bi})">+ ${b.tipo==='Aeróbico'?'segmento':'exercício'}</button><button class="kb-add" style="flex:1" onclick="kbMcAdd('${d.id}',${bi},1)" title="Escolher na gaveta de exercícios">📂 gaveta</button></div>`:`<div style="display:flex;gap:4px">
           <button class="kb-add" style="flex:1" onclick="kbAddEx('${d.id}',${bi})">+ exercício</button>
           <button class="kb-add kb-add-sec" style="flex:1" onclick="addExVarios('${d.id}',${bi})" title="Vários de uma vez">📂 vários</button>
           <button class="kb-add kb-add-sec" style="flex:1;color:var(--Pd);border-color:var(--P)" onclick="kbAddCJPar('${d.id}',${bi})">🔗 conjugado</button>
@@ -5735,10 +5738,11 @@ function renderKanbanSemanaUm(sid){
       <div class="kb-ttl"><span class="pg-title">🗂️ ${escAttr(sem.nome)}</span><span class="kb-resumo">${escAttr(((kbAnaliseDados(sem).ctx||[]).find(r=>r[0]==='Treino')||[])[1]||'')}</span></div>
       <div style="display:flex;gap:6px;flex-shrink:0"><button class="btn bs bs-btn" style="font-size:11px;padding:6px 12px" onclick="bsAbrir('${sid}')" title="Reaproveitar um dia de outro treino ou aluno">📚 Sessões</button><button class="btn bs kb-foco-btn" style="font-size:11px;padding:6px 12px" onclick="kbToggleFoco()" title="Esconde o menu lateral para caber mais colunas (só neste Quadro)">⛶ Foco</button><details class="pb-more"><summary class="btn bs" style="font-size:11px;padding:6px 12px" title="Mais ações da fase">⋯</summary><div class="pb-pop"><button class="pb-btn" style="justify-content:flex-start" onclick="mbAbrirColarTreino('${sid}')" title="Cola um treino em texto (Treino A / nome do exercício / 3x reps) e ele vira dias novos automaticamente">📋 Colar treino</button><button class="pb-btn" style="justify-content:flex-start" onclick="mbCopiarParaDocs('${sid}')" title="Copia a semana como tabela colorida para colar no Google Docs">📄 Copiar p/ Docs</button><button class="pb-btn" style="justify-content:flex-start" onclick="mbModeloChegada('${sid}')" title="Adiciona o dia 'Treino de chegada': mobilidade, 1 exercício por padrão de movimento e 8 min leves. Semana 1 = repetir; a carga sobe a partir da semana 2">🆕 Treino de chegada</button></div></details></div>
     </div>
-    <div class="kb-barra">${kbDadosHTML()}<div id="kb-analise-wrap">${kbAnaliseHTML(sem)}</div></div>
+    <div class="kb-barra">${kbDadosHTML()}</div>
     <div class="kb-board" style="--kbn:${sem.dias.length}">${cols}<div class="kb-col kb-col-novo" onclick="kbAddDia('${sid}')">
       <span style="font-size:20px">+</span><span style="font-size:11px;font-weight:700">Novo dia</span>
-    </div></div>`;
+    </div></div>
+    <div id="kb-analise-wrap" class="kb-analise-baixo">${kbAnaliseHTML(sem)}</div>`;
 }
 // ══ Calendário do treino (Quadro): início, fim previsto e fases com datas ══
 // Recolhido por padrão. O fim manual (`mbProtoFim`) vai em conteudo.fimPrevisto
@@ -6101,12 +6105,13 @@ function kbRmCJ(did,bi,g){
 let _kbCondAb=new Set();
 function kbCondTog(did,bi,on){const k=did+':'+bi;if(on)_kbCondAb.add(k);else _kbCondAb.delete(k);}
 function kbCondFields(did,bi,b){
-  const _rs=[b.tipo||'Condicionamento',(b.modelo&&CP_MODELOS[b.modelo]?CP_MODELOS[b.modelo].nome:null),b.duracao,b.zonaFC,b.titulo].filter(Boolean).map(escAttr).join(' · ');
+  const _rs=[b.tipo||'Condicionamento',(b.modelo&&CP_MODELOS[b.modelo]?CP_MODELOS[b.modelo].nome:null),b.duracao,b.zonaFC,b.formato,b.titulo].filter(Boolean).map(escAttr).join(' · ');
   return `<details class="kb-cond-d"${_kbCondAb.has(did+':'+bi)?' open':''} ontoggle="kbCondTog('${did}',${bi},this.open)"><summary>${_rs}</summary><div class="kb-cond">
     <div class="kb-cond-row">
       <select class="kb-cond-sel" onchange="setBl('${did}',${bi},'tipo',this.value);kbRefresh('${did}')">
         <option${b.tipo==='Aeróbico'?' selected':''}>Aeróbico</option>
         <option${b.tipo==='MetCon'?' selected':''}>MetCon</option>
+        <option${b.tipo==='Híbrido'?' selected':''}>Híbrido</option>
       </select>
       <select class="kb-cond-sel" onchange="setBl('${did}',${bi},'zonaFC',this.value)">
         <option value=""${!b.zonaFC?' selected':''}>FC —</option>
@@ -6118,7 +6123,8 @@ function kbCondFields(did,bi,b){
       </select>
     </div>
     ${condCamposHTML(did,bi,b,"kbRefresh('"+did+"')")}
-    <input class="kb-cond-inp" value="${escAttr(b.titulo||'')}" placeholder="Título (ex: Corrida Zona 2)" oninput="setBl('${did}',${bi},'titulo',this.value)"/>
+    <input class="kb-cond-inp" value="${escAttr(b.titulo||'')}" placeholder="Título (ex: Corrida Zona 2 · Hyrox adaptado)" oninput="setBl('${did}',${bi},'titulo',this.value)"/>
+    ${b.tipo==='Aeróbico'?'':`<input class="kb-cond-inp" value="${escAttr(b.formato||'')}" placeholder="Formato (ex: 3 rounds for time · EMOM 12' · 5 estações × 3 rounds)" oninput="setBl('${did}',${bi},'formato',this.value)"/>`}
     <input class="kb-cond-inp" value="${escAttr(b.duracao||'')}" placeholder="Duração (ex: 20 min)" oninput="setBl('${did}',${bi},'duracao',this.value);kbAtualizarFooter('${did}')"/>
     <textarea class="kb-cond-inp" rows="2" placeholder="Descrição / observações" oninput="setBl('${did}',${bi},'desc',this.value)">${b.desc||''}</textarea>
   </div></details>`;
@@ -6150,13 +6156,13 @@ function kbCard(did,bi,i,ex){
 }
 function kbCondExs(did,bi,b){
   const l=b.metconExs||[];if(!l.length)return '';
-  return l.map((e,j)=>`<div class="kb-card kb-mc" onclick="event.stopPropagation()">
+  return l.map((e,j)=>`<div class="kb-card kb-mc" onclick="event.stopPropagation()"><span class="kb-mc-i">${j+1}</span>
     <input class="kb-mc-n" list="ex-datalist" value="${escAttr(e.nome||'')}" placeholder="Exercício" oninput="kbMcSet('${did}',${bi},${j},'nome',this.value)"/>
     <button type="button" class="kb-mc-b" onclick="mvAbrirParaInput(this.previousElementSibling)" title="Escolher no banco">📂</button>
     <input class="kb-mc-r" value="${escAttr(e.reps||'')}" placeholder="10 · 30s · 200m" oninput="kbMcSet('${did}',${bi},${j},'reps',this.value)"/>
     <button type="button" class="kb-mc-b" onclick="kbMcRm('${did}',${bi},${j})" title="Remover">×</button></div>`).join('');
 }
-function kbMcAdd(did,bi){const b=fBloco(did,bi);if(!b)return;kbSnap(did);(b.metconExs=b.metconExs||[]).push({nome:'',url:'',reps:''});kbRefresh(did);setTimeout(()=>{const c=document.querySelectorAll('.kb-col[data-did="'+did+'"] .kb-grupo')[bi];const n=c&&c.querySelectorAll('.kb-mc-n');if(n&&n.length)n[n.length-1].focus();},60);}
+function kbMcAdd(did,bi,gav){const b=fBloco(did,bi);if(!b)return;kbSnap(did);(b.metconExs=b.metconExs||[]).push({nome:'',url:'',reps:''});kbRefresh(did);setTimeout(()=>{const c=document.querySelectorAll('.kb-col[data-did="'+did+'"] .kb-grupo')[bi];const n=c&&c.querySelectorAll('.kb-mc-n');if(n&&n.length){const u=n[n.length-1];u.focus();if(gav)mvAbrirParaInput(u);}},60);}
 function kbMcSet(did,bi,j,f,v){const b=fBloco(did,bi),e=b&&b.metconExs&&b.metconExs[j];if(!e)return;e[f]=v;if(f==='nome'){const u=(typeof getUrl==='function')?getUrl(v):'';if(u)e.url=u;}kbAnaliseRefresh();}
 function kbMcRm(did,bi,j){const b=fBloco(did,bi);if(!b||!b.metconExs)return;kbSnap(did);b.metconExs.splice(j,1);kbRefresh(did);}
 function kbPopFechar(){const p=document.getElementById('kb-pop');if(p)p.remove();}
@@ -8409,6 +8415,7 @@ function renderDia(did){
             <select onchange="setBl('${did}',${bi},'tipo',this.value);renderDia('${did}')">
               <option${b.tipo==='Aeróbico'?' selected':''}>Aeróbico</option>
               <option${b.tipo==='MetCon'?' selected':''}>MetCon</option>
+        <option${b.tipo==='Híbrido'?' selected':''}>Híbrido</option>
             </select>
           </div>
           <div class="fld"><span class="lbl">Duração</span><input type="text" value="${escAttr(b.duracao||'')}" placeholder="20 min" oninput="setBl('${did}',${bi},'duracao',this.value)"/></div>
@@ -15312,6 +15319,7 @@ body.preview-mode #tSairBtn,body.preview-mode #tBtnProgresso,body.preview-mode #
 .cond-desc{font-size:12.5px;color:var(--t2);margin-top:10px;line-height:1.55}
 .cond-vid{margin-top:10px;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:99px;border:1px solid var(--bd);background:transparent;color:var(--tx);font-weight:700;font-size:12px;cursor:pointer}
 .cond-exs{margin-top:10px}
+.cond-fmt{margin-top:8px;font-size:12px;font-weight:800;color:var(--P)}.cond-lista{margin-top:8px;display:flex;flex-direction:column;gap:5px}.cdl-i{display:flex;align-items:center;gap:8px;background:var(--cl);border:1px solid var(--bd2);border-radius:10px;padding:7px 10px}.cdl-n{flex:0 0 20px;height:20px;border-radius:50%;background:var(--P);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}.cdl-t{flex:1;min-width:0;font-weight:700;font-size:13.5px}.cdl-q{color:var(--P);font-size:13.5px;white-space:nowrap}.cdl-v{border:0;background:transparent;color:var(--t2);font-size:13px;cursor:pointer}
 .bloco-cond .bq{display:none}
 .bloco-done-btn{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--bd);background:transparent;cursor:pointer;color:var(--t3);font-size:11px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s;margin-left:auto}
 .bloco-done-btn:hover{border-color:var(--G);color:var(--G)}
@@ -19060,6 +19068,8 @@ function aBlocoOut(b, faseAtual, ctxPrefix, bIdx, semanaDentroFase, duracaoSeman
       + (progHTML ? '<div class="cond-hoje">' + progHTML + '</div>' : '')
       + (b.desc ? '<div class="cond-desc">' + aProcessarZonasTexto(aEsc(b.desc).replace(/\\n/g,'<br>')) + '</div>' : '')
       + condVideo
+      + (b.formato ? '<div class="cond-fmt">' + aEsc(b.formato) + '</div>' : '')
+      + ((b.metconExs || []).filter(e => e && e.nome).length ? '<div class="cond-lista">' + b.metconExs.filter(e => e && e.nome).map((e, j) => '<div class="cdl-i"><span class="cdl-n">' + (j + 1) + '</span><span class="cdl-t">' + aEsc(e.nome) + '</span>' + (e.reps ? '<b class="cdl-q">' + aEsc(e.reps) + '</b>' : '') + ((e.url || (typeof getUrl === 'function' && getUrl(e.nome))) ? "<button class='cdl-v' data-url='" + aEsc(e.url || getUrl(e.nome)) + "' onclick='aAbrirVideoModal(this.dataset.url)'>▶</button>" : '') + '</div>').join('') + '</div>' : '')
       + (exsCon ? '<div class="cond-exs">' + exsCon + '</div>' : '')
       + '</div></div>';
   }
