@@ -741,6 +741,66 @@ html body #page-coletivas .cl-ex.ex-b::before{top:-3px}html body #page-coletivas
 html body #page-coletivas .cl-grip{flex:0 0 12px;cursor:grab;color:var(--t3);font-size:13px;line-height:1;letter-spacing:-3px;user-select:none;text-align:center;opacity:.6}
 html body #page-coletivas .cl-grip:hover{opacity:1;color:var(--P)}
 html body #page-coletivas .cl-grip:active{cursor:grabbing}
+html body #cl-topo{display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap;margin:0 0 4px}
+html body #cl-topo #coletivas-barra{margin:0!important;flex:0 0 auto}
+html body #cl-topo #coletivas-painel{flex:1 1 340px;min-width:0;margin:0!important}
+html body #coletivas-painel>*{margin-top:0!important;margin-bottom:0!important}
+html body #page-coletivas .cl-day{display:flex!important;flex-wrap:wrap;align-items:center;gap:4px 8px}
+html body #page-coletivas .cl-day>.cl-tabrow,html body #page-coletivas .cl-day>.cl-blocos,html body #page-coletivas .cl-day>.cl-vazio{flex:1 1 100%;min-width:0}
+html body #page-coletivas .cl-day>.cl-sem{flex:0 1 auto;margin:0!important}html body #page-coletivas .cl-day>.cl-sem[open]{flex:1 1 100%}
+html body #page-coletivas .cl-day>.cl-resumo{flex:1 1 auto;margin:0!important;padding:3px 8px!important;font-size:10.5px}
+html body #page-coletivas .cl-day>.cl-meta{flex:1 1 100%;margin:0!important}
+html body #page-coletivas .cl-day>.cl-recbar{margin:0 0 0 auto}
+html body #page-coletivas .cl-tabrow{margin:0!important}
+html body #page-coletivas .cl-tab.drop{outline:2px dashed var(--P);outline-offset:1px;background:rgba(216,32,47,.12)}
+html body #page-coletivas .cl-blocos.pers{columns:auto 330px!important;column-width:330px!important;column-gap:8px!important}
+html body #page-coletivas .cl-blocos.pers .cl-bloco{padding:6px 7px!important;margin-bottom:8px!important}
+html body #page-coletivas .cl-blocos.pers .cl-bhd{display:flex!important;flex-wrap:nowrap!important;gap:4px!important;margin-bottom:4px!important;align-items:center}
+html body #page-coletivas .cl-blocos.pers .cl-bhd>*{order:0!important}
+html body #page-coletivas .cl-blocos.pers .cl-bhd::after{display:none!important}
+html body #page-coletivas .cl-blocos.pers .cl-bhd .cl-nome{flex:1 1 auto;min-width:0!important;order:0!important}
+html body #page-coletivas .cl-cond-t{font-size:12.5px;font-weight:800;padding:0 4px}
+html body #page-coletivas .cl-st{display:flex;gap:3px;flex:0 0 auto}html body #page-coletivas .cl-st i{font-style:normal;font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:8px;background:rgba(255,255,255,.1);color:var(--t2);white-space:nowrap}
+html body #page-coletivas .cl-bm{position:relative;flex:0 0 auto}
+html body #page-coletivas .cl-bm>summary{list-style:none;cursor:pointer;display:inline-flex!important;align-items:center;justify-content:center;font-weight:900}
+html body #page-coletivas .cl-bm>summary::-webkit-details-marker{display:none}
+html body #page-coletivas .cl-bm-m{position:absolute;right:0;top:26px;z-index:30;min-width:230px;background:var(--cd,#1b1d26);border:1px solid var(--bd);border-radius:10px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:6px}
+html body #page-coletivas .cl-bm-r{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+html body #page-coletivas .cl-bm-r .cl-ib{width:auto!important;flex:0 0 auto!important;padding:3px 8px;font-size:11px;height:24px!important;display:inline-flex!important;align-items:center;gap:4px}
+html body #page-coletivas .cl-bm-r .cl-cor{background:var(--cc,#888)!important;color:#fff}
+html body #page-coletivas .cl-bm-r select{width:auto!important;font-size:11px;padding:3px 4px}
+html body #page-coletivas .cl-bm-r input.cl-exs{width:56px!important}
+html body #page-coletivas .cl-blocos.pers .cl-ex{gap:3px!important;margin-bottom:2px!important}
+html body #page-coletivas .cl-blocos.pers .cl-exn{padding:3px 6px!important;font-size:12px!important}
+html body #page-coletivas .cl-blocos.pers input.cl-exs{padding:3px 2px!important;font-size:12px!important}
+html body #page-coletivas .cl-blocos.pers .cl-ex .cl-ib{width:20px!important;height:20px!important;flex:0 0 20px!important}
+html body #page-coletivas .cl-blocos.pers input.cl-exs[placeholder^="Reps"],html body #page-coletivas .cl-blocos.pers input.cl-exs.cl-sr{width:64px!important;flex:0 0 64px!important}
+html body #page-coletivas .cl-blocos.pers .cl-addex{padding:2px 8px;font-size:10.5px}
+html body #page-coletivas .cl-blocos.pers .cl-ta{min-height:26px!important;padding:4px 7px!important;font-size:11.5px}
+html body #page-coletivas .cl-dragging{opacity:.35}
+body.cl-arrastando #page-coletivas .cl-bloco{transition:box-shadow .1s}
+html body.cl-full:has(#page-coletivas.active) .app{grid-template-columns:1fr!important}
+html body.cl-full:has(#page-coletivas.active) .app>.sb{display:none!important}
+html body.cl-full #page-coletivas .cl-blocos.pers{columns:auto 300px!important;column-width:300px!important}
+html body #page-coletivas .cl-day>.cl-sem,html body #page-coletivas .cl-day>.cl-resumo{width:auto!important;flex:0 1 auto!important}
+html body #page-coletivas .cl-day>.cl-resumo{flex:1 1 auto!important}
+html body #page-coletivas .cl-day>.cl-meta{flex:1 1 auto!important;gap:2px 12px!important}
+html body #page-coletivas .cl-foco input{width:150px!important}
+html body #coletivas-wrap{display:flex!important;flex-wrap:wrap;align-items:center;gap:4px 8px}
+html body #coletivas-wrap>.cl-day{display:contents!important}
+html body #coletivas-wrap>.cl-tabrow,html body #coletivas-wrap .cl-blocos,html body #coletivas-wrap .cl-vazio{flex:1 1 100%!important;min-width:0}
+html body #coletivas-wrap>.cl-sem{flex:0 1 auto!important}
+html body #coletivas-wrap>.cl-sem[open]{flex:1 1 100%!important}
+html body #coletivas-wrap>.cl-resumo{flex:1 1 220px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #coletivas-wrap .cl-meta{flex:2 1 420px!important;display:flex;flex-wrap:nowrap!important;gap:2px 14px!important;margin:0!important;min-width:0}
+html body #coletivas-wrap .cl-meta>*{min-width:0}
+html body #coletivas-wrap .cl-padrao,html body #coletivas-wrap .cl-meta>div:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10.5px}
+html body #page-coletivas .cl-blocos.pers input.cl-exs[placeholder^="Reps"],html body #page-coletivas .cl-blocos.pers input.cl-exs.cl-sr{width:54px!important;flex:0 0 54px!important}
+html body.cl-full #page-coletivas .cl-blocos.pers{columns:auto 310px!important;column-width:310px!important}
+html body #coletivas-wrap>.cl-resumo{flex:1 1 300px!important;flex-wrap:nowrap!important;gap:12px!important}
+html body #coletivas-wrap>.cl-resumo>*{white-space:nowrap}
+html body #coletivas-wrap .cl-meta{flex:1 1 60%!important}
+html body #coletivas-wrap .cl-recbar{flex:0 0 auto;margin:0 0 0 auto}
 .cl-recbar{display:flex;justify-content:flex-end;margin:0 0 4px}html body .cl-recbar .btn{font-size:11px;padding:3px 10px}
 html body #coletivas-barra{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin:0 0 6px}
 html body #coletivas-barra #coletivas-semrow{margin:0!important}
@@ -1780,12 +1840,12 @@ body.tv-on{overflow:hidden}
       <button class="btn bp" id="coletivas-save-btn" onclick="mbSalvarAulasColetivas()" title="Salvar aulas coletivas">💾 Salvar</button>
     </div>
   </div>
-  <div id="coletivas-barra"><div id="coletivas-modo" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"></div>
+  <div id="cl-topo"><button type="button" class="btn bs" id="cl-full" onclick="document.body.classList.toggle('cl-full')" title="Esconder/mostrar o menu lateral para ver mais colunas" style="font-size:12px;padding:4px 9px">⇔</button><div id="coletivas-barra"><div id="coletivas-modo" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"></div>
   <div id="coletivas-semrow" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
     <button class="btn bs" id="coletivas-agenda-badge" style="font-size:10.5px;padding:4px 10px" onclick="coletivasToggleAgenda()">🗓️ Agenda ▼</button>
     <div id="coletivas-semana-nav" style="display:flex;align-items:center"></div>
   </div></div>
-  <div id="coletivas-painel" style="display:none"></div>
+  <div id="coletivas-painel" style="display:none"></div></div>
   <div id="coletivas-calendario"></div>
   <div id="coletivas-wrap"><div style="padding:20px;text-align:center;color:var(--t3)">Carregando…</div></div>
   <div id="coletivas-colar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center;padding:20px">
@@ -4034,7 +4094,7 @@ function coletivasRenderEditor(el, datas){
   }
   const tabs = datas.map(d => {
     const k = coletivasDateKey(d), n = (coletivasData[k] || []).length;
-    return '<button type="button" class="cl-tab' + (k === coletivasDiaSel ? ' on' : '') + (k === hojeKey ? ' hoje' : '') + '" onclick="coletivasSelDia(\'' + k + '\')"><b>' + COLETIVAS_DOW_LABEL[d.getDay()].slice(0,3) + '</b><span>' + String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0') + '</span>' + (n ? '<i>' + n + '</i>' : '') + '</button>';
+    return '<button type="button" class="cl-tab' + (k === coletivasDiaSel ? ' on' : '') + (k === hojeKey ? ' hoje' : '') + '" onclick="coletivasSelDia(\'' + k + '\')" ondragover="coletivasTabOver(event)" ondragleave="this.classList.remove(\'drop\')" ondrop="coletivasTabDrop(event,\'' + k + '\')"><b>' + COLETIVAS_DOW_LABEL[d.getDay()].slice(0,3) + '</b><span>' + String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0') + '</span>' + (n ? '<i>' + n + '</i>' : '') + '</button>';
   }).join('');
   const d = datas[keys.indexOf(coletivasDiaSel)];
   const blocos = coletivasData[coletivasDiaSel] || [];
@@ -4121,17 +4181,20 @@ function renderColetivasBloco(dia, i, b, total){
     '<button type="button" class="cl-ib x" onclick="coletivasRemoverEx(' + q + ',' + j + ')" title="Remover">×</button></div>').join('');
   const recOn = coletivasRec.has(b.id), resumo = '<div class="cl-sum" onclick="coletivasRecolher(\'' + b.id + '\')">' + (b.exercicios || []).filter(e => e.nome).length + ' exerc. · ' + escAttr((b.exercicios || []).filter(e => e.nome).slice(0, 4).map(e => e.nome).join(', ')) + (((b.exercicios || []).length > 4) ? '…' : '') + '</div>';
   return '<div class="cl-bloco' + (isC ? ' cond' : '') + (recOn ? ' rec' : '') + '"' + (cor ? ' data-cor style="--cc:' + cor + '"' : '') + ' ondragover="coletivasDragOver(event)" ondragleave="coletivasBlLeave(this)" ondrop="coletivasDrop(event,' + q + ',' + i + ')">' +
-    '<div class="cl-bhd"><span class="cl-n" draggable="true" ondragstart="coletivasDragStart(event,' + q + ',' + i + ')" title="Arraste para reordenar">' + (i + 1) + '</span><button type="button" class="cl-ib cl-rec" onclick="coletivasRecolher(\'' + b.id + '\')" title="' + (coletivasRec.has(b.id) ? 'Expandir bloco' : 'Recolher bloco') + '">' + (coletivasRec.has(b.id) ? '▸' : '▾') + '</button>' +
-    '<select onchange="coletivasSetBloco(' + q + ',\'tipo\',this.value)"><option value="normal"' + (!isC ? ' selected' : '') + '>🏋️ Normal</option><option value="condicionamento"' + (isC ? ' selected' : '') + '>🔥 Condicionamento</option></select>' +
-    (!isC ? '<input type="text" class="cl-nome" placeholder="Nome do bloco (Aquecimento, Parte principal, Finisher…)" value="' + escAttr(b.nome || '') + '" oninput="coletivasSetBloco(' + q + ',\'nome\',this.value)"/>' : '<span style="flex:1"></span>') +
-    (!isC ? '<label class="cl-conj"><input type="checkbox"' + (b.conjugado ? ' checked' : '') + ' onchange="coletivasSetBloco(' + q + ',\'conjugado\',this.checked)"/>Conj.</label>' + (b.conjugado ? '<input type="text" class="cl-exs" placeholder="Séries" title="Séries do conjugado" value="' + escAttr(b.series || '') + '" oninput="coletivasSetBloco(' + q + ',\'series\',this.value)"/>' : '') : '') +
-    (!isC ? '<button type="button" class="cl-ib cl-colb" onclick="coletivasSetColuna(' + q + ')" title="' + (colPersEhUnico(b) ? 'Em coluna própria. Clique para empilhar com os blocos curtos' : 'Empilhado. Clique para deixar em coluna própria') + '">' + (colPersEhUnico(b) ? '▮' : '▤') + '</button>' : '') +
-    '<button type="button" class="cl-ib cl-tv' + (b.tv === false ? '' : ' on') + '" onclick="coletivasToggleTv(' + q + ',' + i + ')" title="' + (b.tv === false ? 'Fora da TV. Clique para mostrar na TV' : 'Aparece na TV. Clique para esconder da TV') + '">📺</button>' +
-    '<button type="button" class="cl-ib' + (b.cron ? ' on' : '') + '" onclick="coletivasToggleCron(' + q + ')" title="Cronômetro deste bloco na TV (intervalos ou contínuo)">⏱</button>' +
-    '<button type="button" class="cl-ib cl-cor"' + (cor ? ' style="--cc:' + cor + '"' : '') + ' onclick="coletivasPaleta(' + q + ')" title="Cor do bloco"></button>' +
-    '<button type="button" class="cl-ib" onclick="coletivasDupBloco(' + q + ')" title="Duplicar bloco">⧉</button><button type="button" class="cl-ib x" onclick="coletivasRemoverBloco(' + q + ')" title="Remover bloco">×</button></div>' + resumo + pal + cr +
+    '<div class="cl-bhd"><span class="cl-n" draggable="true" ondragstart="coletivasDragStart(event,' + q + ',' + i + ')" title="Arraste para reordenar (pode soltar em outro dia)">' + (i + 1) + '</span><button type="button" class="cl-ib cl-rec" onclick="coletivasRecolher(\'' + b.id + '\')" title="' + (coletivasRec.has(b.id) ? 'Expandir bloco' : 'Recolher bloco') + '">' + (coletivasRec.has(b.id) ? '▸' : '▾') + '</button>' +
+    (!isC ? '<input type="text" class="cl-nome" placeholder="Nome do bloco" value="' + escAttr(b.nome || '') + '" oninput="coletivasSetBloco(' + q + ',\'nome\',this.value)"/>' : '<span class="cl-nome cl-cond-t">🔥 Condicionamento</span>') +
+    '<span class="cl-st">' + (b.conjugado ? '<i title="Conjugado">Conj' + (b.series ? ' ' + escAttr(b.series) + '×' : '') + '</i>' : '') + (b.tv === false ? '<i title="Fora da TV">📺✕</i>' : '') + (b.cron ? '<i title="Tem cronômetro">⏱</i>' : '') + '</span>' +
+    '<details class="cl-bm"><summary class="cl-ib" title="Opções do bloco">⋯</summary><div class="cl-bm-m">' +
+    '<div class="cl-bm-r"><select onchange="coletivasSetBloco(' + q + ',\'tipo\',this.value)"><option value="normal"' + (!isC ? ' selected' : '') + '>🏋️ Normal</option><option value="condicionamento"' + (isC ? ' selected' : '') + '>🔥 Condicionamento</option></select>' +
+    (!isC ? '<label class="cl-conj"><input type="checkbox"' + (b.conjugado ? ' checked' : '') + ' onchange="coletivasSetBloco(' + q + ',\'conjugado\',this.checked)"/>Conj.</label>' + (b.conjugado ? '<input type="text" class="cl-exs" placeholder="Séries" title="Séries do conjugado" value="' + escAttr(b.series || '') + '" oninput="coletivasSetBloco(' + q + ',\'series\',this.value)"/>' : '') : '') + '</div>' +
+    '<div class="cl-bm-r">' +
+    '<button type="button" class="cl-ib cl-tv' + (b.tv === false ? '' : ' on') + '" onclick="coletivasToggleTv(' + q + ',' + i + ')" title="' + (b.tv === false ? 'Fora da TV. Clique para mostrar' : 'Aparece na TV. Clique para esconder') + '">📺 TV</button>' +
+    '<button type="button" class="cl-ib' + (b.cron ? ' on' : '') + '" onclick="coletivasToggleCron(' + q + ')" title="Cronômetro deste bloco na TV">⏱ Cron.</button>' +
+    '<button type="button" class="cl-ib cl-cor"' + (cor ? ' style="--cc:' + cor + '"' : '') + ' onclick="coletivasPaleta(' + q + ')" title="Cor do bloco">Cor</button>' +
+    '<button type="button" class="cl-ib" onclick="coletivasDupBloco(' + q + ')" title="Duplicar bloco">⧉ Duplicar</button></div></div></details>' +
+    '<button type="button" class="cl-ib x" onclick="coletivasRemoverBloco(' + q + ')" title="Remover bloco">×</button></div>' + resumo + pal + cr +
     (isC ? '<div class="cl-row2"><input type="text" placeholder="Formato (ex.: AMRAP 15min, EMOM 12min)" value="' + escAttr(b.formato || '') + '" oninput="coletivasSetBloco(' + q + ',\'formato\',this.value)"/><input type="text" placeholder="Materiais" value="' + escAttr(b.materiais || '') + '" oninput="coletivasSetBloco(' + q + ',\'materiais\',this.value)"/></div>' : exs + '<button type="button" class="cl-addex" onclick="coletivasAddEx(' + q + ')">＋ exercício</button><button type="button" class="cl-addex" onclick="coletivasAddVarios(' + q + ')">📂 vários</button>') +
-    '<textarea class="cl-ta" data-min="' + (isC ? 110 : 44) + '" placeholder="' + (isC ? 'Descreva o treino completo: rounds, movimentos, cargas, tempos, variações, escalas…' : 'Descrição, instruções, cargas, observações do bloco (aparece para o aluno)…') + '" oninput="coletivasAuto(this);coletivasSetBloco(' + q + ',\'detalhes\',this.value)">' + escAttr(b.detalhes || '') + '</textarea></div>';
+    '<textarea class="cl-ta" data-min="' + (isC ? 90 : 30) + '" placeholder="' + (isC ? 'Descreva o treino completo: rounds, movimentos, cargas, tempos, variações, escalas…' : 'Descrição / observações (aparece p/ o aluno)') + '" oninput="coletivasAuto(this);coletivasSetBloco(' + q + ',\'detalhes\',this.value)">' + escAttr(b.detalhes || '') + '</textarea></div>';
 }
 const COLETIVAS_CORES = ['#1A9E72','#3580D8','#D45828','#C23B5A','#8A5CD0','#D9A21B','#2A9DB5','#6B7280'];
 let coletivasPalAberta = null, coletivasCronAberta = null, coletivasRec = new Set();
@@ -4147,8 +4210,31 @@ function coletivasPaleta(dia, i){ const b = coletivasData[dia][i]; coletivasPalA
 function coletivasSetCor(dia, i, cor){ const b = coletivasData[dia][i]; if (cor) b.cor = cor; else delete b.cor; coletivasPalAberta = null; renderColetivas(); coletivasMarcarSujo(); }
 function coletivasToggleTv(dia, i){ const b = coletivasData[dia][i]; if (b.tv === false) delete b.tv; else b.tv = false; renderColetivas(); coletivasMarcarSujo(); }
 let coletivasDrag = null;
-document.addEventListener('dragend', function(){ coletivasDrag = null; coletivasDragEx = null; try { coletivasLimpaDrop(); } catch (x) {} });
-function coletivasDragStart(e, dia, i){ coletivasDrag = { dia: dia, i: i }; try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'bloco'); const bl = e.target.closest('.cl-bloco'); if (bl) e.dataTransfer.setDragImage(bl, 20, 20); } catch (x) {} }
+document.addEventListener('dragend', function(){ coletivasDrag = null; coletivasDragEx = null; try { coletivasLimpaDrop(); } catch (x) {} document.querySelectorAll('.cl-dragging').forEach(x => x.classList.remove('cl-dragging')); document.body.classList.remove('cl-arrastando'); });
+document.addEventListener('dragover', function(e){
+  if (!coletivasDrag && !coletivasDragEx) return;
+  const M = 80, V = Math.min(26, 8 + Math.max(0, e.clientY < M ? M - e.clientY : e.clientY > innerHeight - M ? e.clientY - (innerHeight - M) : 0) / 3);
+  const dy = e.clientY < M + 40 ? -V : (e.clientY > innerHeight - M ? V : 0); if (!dy) return;
+  let n = e.target && e.target.closest ? e.target : null;
+  while (n && n !== document.body) { if (n.scrollHeight > n.clientHeight + 2 && /(auto|scroll)/.test(getComputedStyle(n).overflowY)) { n.scrollTop += dy; return; } n = n.parentElement; }
+  window.scrollBy(0, dy);
+});
+let coletivasUndo = [];
+function coletivasSnap(){ coletivasUndo.push(JSON.stringify(coletivasData)); if (coletivasUndo.length > 20) coletivasUndo.shift(); }
+function coletivasDesfazer(){ const t = coletivasUndo.pop(); if (!t) { notify('Nada para desfazer.'); return; } coletivasData = JSON.parse(t); renderColetivas(); coletivasMarcarSujo(); notify('↩ Movimento desfeito.'); }
+document.addEventListener('keydown', function(e){
+  if (!(e.ctrlKey || e.metaKey) || e.shiftKey || String(e.key).toLowerCase() !== 'z') return;
+  const t = e.target; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
+  const pg = document.getElementById('page-coletivas'); if (!pg || !pg.offsetParent || !coletivasUndo.length) return;
+  e.preventDefault(); coletivasDesfazer();
+});
+function coletivasTabOver(e){ if (!coletivasDrag) return; e.preventDefault(); e.currentTarget.classList.add('drop'); }
+function coletivasTabDrop(e, k){
+  e.preventDefault(); e.currentTarget.classList.remove('drop'); const d = coletivasDrag; coletivasDrag = null; coletivasLimpaDrop();
+  if (!d || d.dia === k) return; const m = coletivasData[d.dia].splice(d.i, 1)[0]; (coletivasData[k] = coletivasData[k] || []).push(m);
+  coletivasDiaSel = k; renderColetivas(); coletivasMarcarSujo(); notify('Bloco movido para ' + k.split('-').reverse().slice(0, 2).join('/') + ' · Ctrl+Z desfaz');
+}
+function coletivasDragStart(e, dia, i){ coletivasSnap(); coletivasDrag = { dia: dia, i: i }; const el0 = e.target.closest('.cl-bloco'); setTimeout(() => { if (el0) el0.classList.add('cl-dragging'); document.body.classList.add('cl-arrastando'); }, 0); try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'bloco'); const bl = e.target.closest('.cl-bloco'); if (bl) e.dataTransfer.setDragImage(bl, 20, 20); } catch (x) {} }
 function coletivasLimpaDrop(){ document.querySelectorAll('.cl-bloco.drop,.cl-bloco.drop-b,.cl-bloco.drop-a,.cl-ex.ex-b,.cl-ex.ex-a').forEach(x => x.classList.remove('drop', 'drop-b', 'drop-a', 'ex-b', 'ex-a')); }
 function coletivasBlLeave(el){ el.classList.remove('drop', 'drop-b', 'drop-a'); }
 function coletivasDragOver(e){
@@ -4167,7 +4253,7 @@ function coletivasDrop(e, dia, j){
   if (k !== d.i) { renderColetivas(); coletivasMarcarSujo(); }
 }
 let coletivasDragEx = null;
-function coletivasExStart(e, dia, i, j){ coletivasDragEx = { dia: dia, i: i, j: j }; try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'ex'); const r = e.target.closest('.cl-ex'); if (r) e.dataTransfer.setDragImage(r, 10, 10); } catch (x) {} }
+function coletivasExStart(e, dia, i, j){ coletivasSnap(); const el0 = e.target.closest('.cl-ex'); setTimeout(() => { if (el0) el0.classList.add('cl-dragging'); document.body.classList.add('cl-arrastando'); }, 0); coletivasDragEx = { dia: dia, i: i, j: j }; try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'ex'); const r = e.target.closest('.cl-ex'); if (r) e.dataTransfer.setDragImage(r, 10, 10); } catch (x) {} }
 function coletivasExOver(e){ if (!coletivasDragEx) return; e.preventDefault(); e.stopPropagation(); const r = e.currentTarget, rc = r.getBoundingClientRect(), a = (e.clientY - rc.top) > rc.height / 2; coletivasLimpaDrop(); r.classList.add(a ? 'ex-a' : 'ex-b'); }
 function coletivasExLeave(el){ el.classList.remove('ex-a', 'ex-b'); }
 function coletivasExDrop(e, dia, i, j){
@@ -4849,7 +4935,7 @@ function personalPubRender(){
 }
 
 // ══ v59: Início (dashboard), barra superior, Notas, abas da Configuração, Aparência ══
-var MOVH_VER = 'v72.4 · 22/12';
+var MOVH_VER = 'v72.5 · 23/12';
 function verAplicar(){ const e = document.querySelector('.sb-ver'); if (e) e.textContent = MOVH_VER; }
 
 // ── Visual (Rubro-Negro translúcido | Clean | Clássico) e tema ──
