@@ -267,6 +267,17 @@ html body .kb-col-body{padding:6px!important}
 .kb-pop label{display:flex;flex-direction:column;gap:2px;font-size:10px;color:var(--t3)}
 .kb-pop input{width:96px;padding:4px 6px;font-size:12.5px;border:1px solid var(--bd);border-radius:6px;background:var(--ip,#0f1117);color:var(--t1);font-family:inherit}
 .kb-pop .btn{padding:4px 9px}
+html body .kb-drag-h{display:none!important}
+html body .kb-card-n{font-size:13px!important;font-weight:600}
+html body .kb-card-b{font-size:12.5px!important;color:var(--t2)!important;font-weight:600}
+html body .kb-grupo-nome{font-size:11.5px!important}
+html body .kb-card{padding:4px 8px!important;cursor:grab}
+html body .kb-card.kb-mc{cursor:default;gap:4px;align-items:center}
+html body #day-pages .kb-card .kb-mc-n,html body #day-pages .kb-card .kb-mc-r{background:transparent!important;border:0!important;box-shadow:none!important;padding:1px 0!important;height:auto!important;min-height:0!important;font-size:13px!important;font-weight:600!important;font-family:inherit;color:var(--tx)!important;outline:0;border-radius:0!important}
+html body .kb-card .kb-mc-n{flex:1 1 auto;min-width:0;width:auto}
+html body .kb-card .kb-mc-r{flex:0 0 78px;width:78px!important;text-align:right;color:var(--t2)!important;border-bottom:1px dashed var(--bd)!important}
+html body .kb-card .kb-mc-r:focus,html body .kb-card .kb-mc-n:focus{border-bottom:1px solid var(--P)!important}
+html body .kb-mc-b{flex:0 0 auto;background:transparent;border:0;color:var(--t3);cursor:pointer;padding:0 3px;font-size:12px}html body .kb-mc-b:hover{color:var(--P)}
 .kb-add{width:100%;padding:5px;border:1.5px dashed var(--bd);border-radius:7px;background:transparent;color:var(--t3);font-size:11px;cursor:pointer;font-family:inherit;transition:all .12s}
 .kb-add:hover{border-color:var(--P);color:var(--Pd);background:var(--Pl);border-style:solid}
 .kb-add-bloco{margin-top:2px;border-color:var(--bd2)}
@@ -4955,7 +4966,7 @@ function personalPubRender(){
 }
 
 // ══ v59: Início (dashboard), barra superior, Notas, abas da Configuração, Aparência ══
-var MOVH_VER = 'v72.6 · 23/12';
+var MOVH_VER = 'v72.7 · 23/12';
 function verAplicar(){ const e = document.querySelector('.sb-ver'); if (e) e.textContent = MOVH_VER; }
 
 // ── Visual (Rubro-Negro translúcido | Clean | Clássico) e tema ──
@@ -5494,18 +5505,17 @@ function kbColsHTML(sem){
       body+=`<div class="kb-grupo" ondragover="kbDragOver(event)" ondrop="kbDropNoGrupo(event,'${d.id}',${bi})">
         <div class="kb-grupo-hd" draggable="true" ondragstart="kbDragStartBloco(event,'${d.id}',${bi})">
           <input type="checkbox" class="sel-cb" ${(exs.length&&exs.every(e=>_bkSel.has(e)))?'checked':''} title="Selecionar o bloco inteiro" onclick="event.stopPropagation()" onchange="bkBloco('${d.id}',${bi},this.checked)"/>
-          <span class="kb-drag-h" title="Arraste para reordenar o bloco">⋮⋮</span>
           <div class="bdot" style="border-left-color:${b.cor||'var(--P)'}"></div>
           <input class="kb-grupo-nome" value="${escAttr(b.nome||'Bloco')}" oninput="setBl('${d.id}',${bi},'nome',this.value)" onclick="event.stopPropagation()"/>
           ${d.blocos.length>2?`<button class="kb-rm-bloco" onclick="event.stopPropagation();kbRmBloco('${d.id}',${bi})" title="Remover bloco">×</button>`:''}
         </div>
-        ${isCon?kbCondFields(d.id,bi,b):''}
+        ${isCon?kbCondFields(d.id,bi,b)+kbCondExs(d.id,bi,b):''}
         ${exs.length?kbRenderExGrupo(d.id,bi,exs,b.conjGroups):(isCon?'':'<div class="kb-vazio">Sem exercícios ainda.</div>')}
-        <div style="display:flex;gap:4px">
+        ${isCon?(b.tipo==='MetCon'?`<div style="display:flex;gap:4px"><button class="kb-add" style="flex:1" onclick="kbMcAdd('${d.id}',${bi})">+ exercício</button></div>`:''):`<div style="display:flex;gap:4px">
           <button class="kb-add" style="flex:1" onclick="kbAddEx('${d.id}',${bi})">+ exercício</button>
           <button class="kb-add kb-add-sec" style="flex:1" onclick="addExVarios('${d.id}',${bi})" title="Vários de uma vez">📂 vários</button>
           <button class="kb-add kb-add-sec" style="flex:1;color:var(--Pd);border-color:var(--P)" onclick="kbAddCJPar('${d.id}',${bi})">🔗 conjugado</button>
-        </div>
+        </div>`}
       </div>`;
     });
     body+=`<button class="kb-add kb-add-bloco" onclick="kbAddBloco('${d.id}')">+ novo bloco</button>`;
@@ -6120,13 +6130,23 @@ function kbCard(did,bi,i,ex){
     ondrop="kbDropOnCard(event,'${did}',${bi},${i})"
     onclick="kbCardClick(event,'${did}',${bi},${i})">
     <input type="checkbox" class="sel-cb" ${sel?'checked':''} onclick="event.stopPropagation()" onchange="bkTogKb('${did}',${bi},${i},this.checked,this)"/>
-    <span class="kb-drag-h" onclick="event.stopPropagation()">⋮⋮</span>
     <div class="kb-card-txt">
       <div class="kb-card-n">${escAttr(ex.nome||'— clique pra escolher —')}</div>
       ${badge?`<div class="kb-card-b" title="Clique para editar séries × reps e descanso aqui mesmo" onclick="kbPopSR(event,'${did}',${bi},${i})">${badge}</div>`:''}
     </div>
   </div>`;
 }
+function kbCondExs(did,bi,b){
+  const l=b.metconExs||[];if(!l.length)return '';
+  return l.map((e,j)=>`<div class="kb-card kb-mc" onclick="event.stopPropagation()">
+    <input class="kb-mc-n" list="ex-datalist" value="${escAttr(e.nome||'')}" placeholder="Exercício" oninput="kbMcSet('${did}',${bi},${j},'nome',this.value)"/>
+    <button type="button" class="kb-mc-b" onclick="mvAbrirParaInput(this.previousElementSibling)" title="Escolher no banco">📂</button>
+    <input class="kb-mc-r" value="${escAttr(e.reps||'')}" placeholder="10 · 30s · 200m" oninput="kbMcSet('${did}',${bi},${j},'reps',this.value)"/>
+    <button type="button" class="kb-mc-b" onclick="kbMcRm('${did}',${bi},${j})" title="Remover">×</button></div>`).join('');
+}
+function kbMcAdd(did,bi){const b=fBloco(did,bi);if(!b)return;kbSnap(did);(b.metconExs=b.metconExs||[]).push({nome:'',url:'',reps:''});kbRefresh(did);setTimeout(()=>{const c=document.querySelectorAll('.kb-col[data-did="'+did+'"] .kb-grupo')[bi];const n=c&&c.querySelectorAll('.kb-mc-n');if(n&&n.length)n[n.length-1].focus();},60);}
+function kbMcSet(did,bi,j,f,v){const b=fBloco(did,bi),e=b&&b.metconExs&&b.metconExs[j];if(!e)return;e[f]=v;if(f==='nome'){const u=(typeof getUrl==='function')?getUrl(v):'';if(u)e.url=u;}kbAnaliseRefresh();}
+function kbMcRm(did,bi,j){const b=fBloco(did,bi);if(!b||!b.metconExs)return;kbSnap(did);b.metconExs.splice(j,1);kbRefresh(did);}
 function kbPopFechar(){const p=document.getElementById('kb-pop');if(p)p.remove();}
 function kbPopSR(ev,did,bi,i){
   if(document.body.classList.contains('sel-mode'))return;
