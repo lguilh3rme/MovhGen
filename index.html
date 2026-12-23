@@ -728,7 +728,20 @@ body.sel-mode .kb-card{cursor:pointer}body.sel-mode .kb-grupo-hd .sel-cb{margin-
 html body .cl-sum{display:none;padding:5px 12px 7px 44px;font-size:11px;color:var(--t2,#9aa0b0);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body .cl-bloco.rec .cl-sum{display:block}
 html body .cl-bloco.rec>:not(.cl-bhd):not(.cl-sum){display:none!important}
-html body .cl-recbar{display:flex;justify-content:flex-end;margin:0 0 4px}html body .cl-recbar .btn{font-size:11px;padding:3px 10px}
+html body #page-coletivas .cl-blocos.pers{display:block!important;columns:auto 400px!important;column-width:400px!important;column-gap:10px!important}
+html body #page-coletivas .cl-blocos.pers .pcol{display:contents!important}
+html body #page-coletivas .cl-blocos.pers .cl-bloco{break-inside:avoid;margin-bottom:10px!important;position:relative}
+html body #page-coletivas .cl-blocos.pers .cl-vazio{column-span:all}
+html body #page-coletivas .cl-bloco.drop-b::before,html body #page-coletivas .cl-bloco.drop-a::after{content:"";position:absolute;left:0;right:0;height:4px;border-radius:3px;background:var(--P);z-index:5;box-shadow:0 0 8px var(--P)}
+html body #page-coletivas .cl-bloco.drop-b::before{top:-7px}html body #page-coletivas .cl-bloco.drop-a::after{bottom:-7px}
+html body #page-coletivas .cl-bloco.drop{outline:2px dashed var(--P)!important;outline-offset:2px}
+html body #page-coletivas .cl-ex{position:relative}
+html body #page-coletivas .cl-ex.ex-b::before,html body #page-coletivas .cl-ex.ex-a::after{content:"";position:absolute;left:0;right:0;height:3px;border-radius:2px;background:var(--P);box-shadow:0 0 6px var(--P);pointer-events:none}
+html body #page-coletivas .cl-ex.ex-b::before{top:-3px}html body #page-coletivas .cl-ex.ex-a::after{bottom:-3px}
+html body #page-coletivas .cl-grip{flex:0 0 12px;cursor:grab;color:var(--t3);font-size:13px;line-height:1;letter-spacing:-3px;user-select:none;text-align:center;opacity:.6}
+html body #page-coletivas .cl-grip:hover{opacity:1;color:var(--P)}
+html body #page-coletivas .cl-grip:active{cursor:grabbing}
+.cl-recbar{display:flex;justify-content:flex-end;margin:0 0 4px}html body .cl-recbar .btn{font-size:11px;padding:3px 10px}
 html body #coletivas-barra{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin:0 0 6px}
 html body #coletivas-barra #coletivas-semrow{margin:0!important}
 html body #coletivas-painel{margin:0 0 4px}
@@ -4096,7 +4109,8 @@ function renderColetivasBloco(dia, i, b, total){
   const pal = coletivasPalAberta === b.id ? '<div class="cl-pal"><span>Cor:</span>' + COLETIVAS_CORES.map(c => '<i data-c="' + c + '" style="--cc:' + c + '" class="' + (c.toLowerCase() === cor.toLowerCase() ? 'on' : '') + '" onclick="coletivasSetCor(' + q + ',this.dataset.c)"></i>').join('') + '<i class="auto' + (cor ? '' : ' on') + '" data-c="" title="Sem cor" onclick="coletivasSetCor(' + q + ',\'\')">·</i></div>' : '';
   const cc_ = b.cron || {}, ci_ = (k, l, d) => '<label>' + l + '<input type="number" min="0" max="900" value="' + (cc_[k] != null ? cc_[k] : d) + '" oninput="coletivasSetCron(' + q + ',\'' + k + '\',this.value)"/></label>';
   const cr = coletivasCronAberta === b.id ? '<div class="cl-pal cl-cron"><span>⏱ Cronômetro da TV:</span><select onchange="coletivasSetCron(' + q + ',\'m\',this.value)"><option value="int"' + (cc_.m !== 'cont' ? ' selected' : '') + '>Intervalos</option><option value="cont"' + (cc_.m === 'cont' ? ' selected' : '') + '>Contínuo (toque no round)</option></select>' + (cc_.m === 'cont' ? '' : ci_('w', 'Trabalho s', 40) + ci_('t', 'Troca s', 15)) + ci_('d', 'Descanso s', 60) + ci_('r', 'Rounds', 3) + '</div>' : '';
-  const exs = (b.exercicios || []).map((ex, j) => '<div class="cl-ex">' +
+  const exs = (b.exercicios || []).map((ex, j) => '<div class="cl-ex" ondragover="coletivasExOver(event)" ondragleave="coletivasExLeave(this)" ondrop="coletivasExDrop(event,' + q + ',' + j + ')">' +
+    '<span class="cl-grip" draggable="true" ondragstart="coletivasExStart(event,' + q + ',' + j + ')" title="Arraste para reordenar ou mover para outro bloco">⋮⋮</span>' +
     '<input type="text" list="ex-datalist" class="cl-exn" placeholder="Exercício (banco ou livre)" value="' + escAttr(ex.nome || '') + '" oninput="coletivasSetEx(' + q + ',' + j + ',\'nome\',this.value)"/>' +
     '<button type="button" class="cl-ib" onclick="mvAbrirParaInput(this.previousElementSibling)" title="Escolher: grupo › categoria › exercício">📂</button>' +
     (ex.nome && !mvAcharEx(ex.nome) && !mvEhPausa(ex.nome) ? '<button type="button" class="cl-ib cl-new" data-n="' + escAttr(ex.nome) + '" onclick="mvCadastrar(this.dataset.n)" title="Fora do banco (sem vídeo). Toque para cadastrar">＋</button>' : '') +
@@ -4104,10 +4118,9 @@ function renderColetivasBloco(dia, i, b, total){
     (b.conjugado ? '' : '<input type="text" class="cl-exs" placeholder="Sér." value="' + escAttr(ex.series || '') + '" oninput="coletivasSetEx(' + q + ',' + j + ',\'series\',this.value)"/>') +
     '<input type="text" class="cl-exs" placeholder="Reps · tempo · dist." title="Reps, tempo ou distância. Ex.: 10 · 40s · 600m" value="' + escAttr(colRepsA(ex.reps || '')) + '" oninput="coletivasRepsInput(this,' + q + ',' + j + ')"/>') +
     '<button type="button" class="cl-ib cl-pl' + ((ex.url || getUrl(ex.nome || '')) ? '' : ' sem') + '" onclick="coletivasVideo(' + q + ',' + j + ')" title="Ver vídeo · editar nome/link">▶</button>' +
-    '<button type="button" class="cl-ib" onclick="coletivasMoverEx(' + q + ',' + j + ',-1)" title="Subir">↑</button><button type="button" class="cl-ib" onclick="coletivasMoverEx(' + q + ',' + j + ',1)" title="Descer">↓</button>' +
     '<button type="button" class="cl-ib x" onclick="coletivasRemoverEx(' + q + ',' + j + ')" title="Remover">×</button></div>').join('');
   const recOn = coletivasRec.has(b.id), resumo = '<div class="cl-sum" onclick="coletivasRecolher(\'' + b.id + '\')">' + (b.exercicios || []).filter(e => e.nome).length + ' exerc. · ' + escAttr((b.exercicios || []).filter(e => e.nome).slice(0, 4).map(e => e.nome).join(', ')) + (((b.exercicios || []).length > 4) ? '…' : '') + '</div>';
-  return '<div class="cl-bloco' + (isC ? ' cond' : '') + (recOn ? ' rec' : '') + '"' + (cor ? ' data-cor style="--cc:' + cor + '"' : '') + ' ondragover="coletivasDragOver(event)" ondragleave="this.classList.remove(\'drop\')" ondrop="coletivasDrop(event,' + q + ',' + i + ')">' +
+  return '<div class="cl-bloco' + (isC ? ' cond' : '') + (recOn ? ' rec' : '') + '"' + (cor ? ' data-cor style="--cc:' + cor + '"' : '') + ' ondragover="coletivasDragOver(event)" ondragleave="coletivasBlLeave(this)" ondrop="coletivasDrop(event,' + q + ',' + i + ')">' +
     '<div class="cl-bhd"><span class="cl-n" draggable="true" ondragstart="coletivasDragStart(event,' + q + ',' + i + ')" title="Arraste para reordenar">' + (i + 1) + '</span><button type="button" class="cl-ib cl-rec" onclick="coletivasRecolher(\'' + b.id + '\')" title="' + (coletivasRec.has(b.id) ? 'Expandir bloco' : 'Recolher bloco') + '">' + (coletivasRec.has(b.id) ? '▸' : '▾') + '</button>' +
     '<select onchange="coletivasSetBloco(' + q + ',\'tipo\',this.value)"><option value="normal"' + (!isC ? ' selected' : '') + '>🏋️ Normal</option><option value="condicionamento"' + (isC ? ' selected' : '') + '>🔥 Condicionamento</option></select>' +
     (!isC ? '<input type="text" class="cl-nome" placeholder="Nome do bloco (Aquecimento, Parte principal, Finisher…)" value="' + escAttr(b.nome || '') + '" oninput="coletivasSetBloco(' + q + ',\'nome\',this.value)"/>' : '<span style="flex:1"></span>') +
@@ -4116,7 +4129,6 @@ function renderColetivasBloco(dia, i, b, total){
     '<button type="button" class="cl-ib cl-tv' + (b.tv === false ? '' : ' on') + '" onclick="coletivasToggleTv(' + q + ',' + i + ')" title="' + (b.tv === false ? 'Fora da TV. Clique para mostrar na TV' : 'Aparece na TV. Clique para esconder da TV') + '">📺</button>' +
     '<button type="button" class="cl-ib' + (b.cron ? ' on' : '') + '" onclick="coletivasToggleCron(' + q + ')" title="Cronômetro deste bloco na TV (intervalos ou contínuo)">⏱</button>' +
     '<button type="button" class="cl-ib cl-cor"' + (cor ? ' style="--cc:' + cor + '"' : '') + ' onclick="coletivasPaleta(' + q + ')" title="Cor do bloco"></button>' +
-    '<button type="button" class="cl-ib" onclick="coletivasMoverBloco(' + q + ',-1)" title="Subir bloco"' + (i === 0 ? ' disabled' : '') + '>↑</button><button type="button" class="cl-ib" onclick="coletivasMoverBloco(' + q + ',1)" title="Descer bloco"' + (i === total - 1 ? ' disabled' : '') + '>↓</button>' +
     '<button type="button" class="cl-ib" onclick="coletivasDupBloco(' + q + ')" title="Duplicar bloco">⧉</button><button type="button" class="cl-ib x" onclick="coletivasRemoverBloco(' + q + ')" title="Remover bloco">×</button></div>' + resumo + pal + cr +
     (isC ? '<div class="cl-row2"><input type="text" placeholder="Formato (ex.: AMRAP 15min, EMOM 12min)" value="' + escAttr(b.formato || '') + '" oninput="coletivasSetBloco(' + q + ',\'formato\',this.value)"/><input type="text" placeholder="Materiais" value="' + escAttr(b.materiais || '') + '" oninput="coletivasSetBloco(' + q + ',\'materiais\',this.value)"/></div>' : exs + '<button type="button" class="cl-addex" onclick="coletivasAddEx(' + q + ')">＋ exercício</button><button type="button" class="cl-addex" onclick="coletivasAddVarios(' + q + ')">📂 vários</button>') +
     '<textarea class="cl-ta" data-min="' + (isC ? 110 : 44) + '" placeholder="' + (isC ? 'Descreva o treino completo: rounds, movimentos, cargas, tempos, variações, escalas…' : 'Descrição, instruções, cargas, observações do bloco (aparece para o aluno)…') + '" oninput="coletivasAuto(this);coletivasSetBloco(' + q + ',\'detalhes\',this.value)">' + escAttr(b.detalhes || '') + '</textarea></div>';
@@ -4135,9 +4147,36 @@ function coletivasPaleta(dia, i){ const b = coletivasData[dia][i]; coletivasPalA
 function coletivasSetCor(dia, i, cor){ const b = coletivasData[dia][i]; if (cor) b.cor = cor; else delete b.cor; coletivasPalAberta = null; renderColetivas(); coletivasMarcarSujo(); }
 function coletivasToggleTv(dia, i){ const b = coletivasData[dia][i]; if (b.tv === false) delete b.tv; else b.tv = false; renderColetivas(); coletivasMarcarSujo(); }
 let coletivasDrag = null;
+document.addEventListener('dragend', function(){ coletivasDrag = null; coletivasDragEx = null; try { coletivasLimpaDrop(); } catch (x) {} });
 function coletivasDragStart(e, dia, i){ coletivasDrag = { dia: dia, i: i }; try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'bloco'); const bl = e.target.closest('.cl-bloco'); if (bl) e.dataTransfer.setDragImage(bl, 20, 20); } catch (x) {} }
-function coletivasDragOver(e){ if (!coletivasDrag) return; e.preventDefault(); const bl = e.currentTarget; document.querySelectorAll('.cl-bloco.drop').forEach(x => { if (x !== bl) x.classList.remove('drop'); }); bl.classList.add('drop'); }
-function coletivasDrop(e, dia, j){ e.preventDefault(); const d = coletivasDrag; coletivasDrag = null; document.querySelectorAll('.cl-bloco.drop').forEach(x => x.classList.remove('drop')); if (!d || d.dia !== dia || d.i === j) return; const a = coletivasData[dia], m = a.splice(d.i, 1)[0]; a.splice(j, 0, m); renderColetivas(); coletivasMarcarSujo(); }
+function coletivasLimpaDrop(){ document.querySelectorAll('.cl-bloco.drop,.cl-bloco.drop-b,.cl-bloco.drop-a,.cl-ex.ex-b,.cl-ex.ex-a').forEach(x => x.classList.remove('drop', 'drop-b', 'drop-a', 'ex-b', 'ex-a')); }
+function coletivasBlLeave(el){ el.classList.remove('drop', 'drop-b', 'drop-a'); }
+function coletivasDragOver(e){
+  if (!coletivasDrag && !coletivasDragEx) return; e.preventDefault(); const bl = e.currentTarget;
+  if (coletivasDragEx) { if (e.target.closest && e.target.closest('.cl-ex')) return; coletivasLimpaDrop(); bl.classList.add('drop'); return; }
+  const r = bl.getBoundingClientRect(), a = (e.clientY - r.top) > r.height / 2;
+  document.querySelectorAll('.cl-bloco.drop-b,.cl-bloco.drop-a').forEach(x => { if (x !== bl) x.classList.remove('drop-b', 'drop-a'); });
+  bl.classList.toggle('drop-a', a); bl.classList.toggle('drop-b', !a);
+}
+function coletivasDrop(e, dia, j){
+  e.preventDefault();
+  if (coletivasDragEx) { const d = coletivasDragEx; coletivasDragEx = null; coletivasLimpaDrop(); if (d.dia !== dia || (e.target.closest && e.target.closest('.cl-ex'))) return; const a = coletivasData[dia], ex = a[d.i].exercicios.splice(d.j, 1)[0]; (a[j].exercicios = a[j].exercicios || []).push(ex); renderColetivas(); coletivasMarcarSujo(); return; }
+  const d = coletivasDrag, bl = e.currentTarget, depois = bl.classList.contains('drop-a'); coletivasDrag = null; coletivasLimpaDrop();
+  if (!d || d.dia !== dia) return;
+  const a = coletivasData[dia], m = a.splice(d.i, 1)[0]; let k = j + (depois ? 1 : 0); if (d.i < k) k--; a.splice(k, 0, m);
+  if (k !== d.i) { renderColetivas(); coletivasMarcarSujo(); }
+}
+let coletivasDragEx = null;
+function coletivasExStart(e, dia, i, j){ coletivasDragEx = { dia: dia, i: i, j: j }; try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'ex'); const r = e.target.closest('.cl-ex'); if (r) e.dataTransfer.setDragImage(r, 10, 10); } catch (x) {} }
+function coletivasExOver(e){ if (!coletivasDragEx) return; e.preventDefault(); e.stopPropagation(); const r = e.currentTarget, rc = r.getBoundingClientRect(), a = (e.clientY - rc.top) > rc.height / 2; coletivasLimpaDrop(); r.classList.add(a ? 'ex-a' : 'ex-b'); }
+function coletivasExLeave(el){ el.classList.remove('ex-a', 'ex-b'); }
+function coletivasExDrop(e, dia, i, j){
+  if (!coletivasDragEx) return; e.preventDefault(); e.stopPropagation();
+  const d = coletivasDragEx, depois = e.currentTarget.classList.contains('ex-a'); coletivasDragEx = null; coletivasLimpaDrop();
+  if (d.dia !== dia) return;
+  const a = coletivasData[dia], ex = a[d.i].exercicios.splice(d.j, 1)[0]; const dest = a[i].exercicios; let k = j + (depois ? 1 : 0); if (d.i === i && d.j < k) k--; dest.splice(k, 0, ex);
+  renderColetivas(); coletivasMarcarSujo();
+}
 function coletivasMoverBloco(dia, i, dir){ const a = coletivasData[dia], j = i + dir; if (j < 0 || j >= a.length) return; const t = a[i]; a[i] = a[j]; a[j] = t; renderColetivas(); coletivasMarcarSujo(); }
 function coletivasMoverEx(dia, i, j, dir){ const a = coletivasData[dia][i].exercicios, k = j + dir; if (k < 0 || k >= a.length) return; const t = a[j]; a[j] = a[k]; a[k] = t; renderColetivas(); coletivasMarcarSujo(); }
 function coletivasDupBloco(dia, i){ const c = JSON.parse(JSON.stringify(coletivasData[dia][i])); c.id = 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2,6); coletivasData[dia].splice(i + 1, 0, c); renderColetivas(); coletivasMarcarSujo(); }
@@ -4810,7 +4849,7 @@ function personalPubRender(){
 }
 
 // ══ v59: Início (dashboard), barra superior, Notas, abas da Configuração, Aparência ══
-var MOVH_VER = 'v72.3 · 22/12';
+var MOVH_VER = 'v72.4 · 22/12';
 function verAplicar(){ const e = document.querySelector('.sb-ver'); if (e) e.textContent = MOVH_VER; }
 
 // ── Visual (Rubro-Negro translúcido | Clean | Clássico) e tema ──
