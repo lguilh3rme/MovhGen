@@ -4966,7 +4966,7 @@ function personalPubRender(){
 }
 
 // ══ v59: Início (dashboard), barra superior, Notas, abas da Configuração, Aparência ══
-var MOVH_VER = 'v72.7 · 23/12';
+var MOVH_VER = 'v72.8 · 23/12';
 function verAplicar(){ const e = document.querySelector('.sb-ver'); if (e) e.textContent = MOVH_VER; }
 
 // ── Visual (Rubro-Negro translúcido | Clean | Clássico) e tema ──
@@ -5378,7 +5378,7 @@ function pfComparacaoHTML(o){
 
 function pfChipsCompactos(vol, abrev){
   vol = vol || {};
-  return PF_MUSCULOS.filter(m => !m.opc || (vol[m.k]||0) > 0).map(m => { const n = vol[m.k]||0, min = m.volMin || 10, max = m.volMax || 20;
+  return PF_MUSCULOS.filter(m => !m.opc || (vol[m.k]||0) > 0).map(m => { const n = vol[m.k]||0, min = pfMinF(m), max = m.volMax || 20;
     const c = n === 0 ? 'z' : (n < min ? 'b' : (n > max ? 'a' : 'ok')), ic = n === 0 ? '✕' : (n < min ? '↓' : (n > max ? '↑' : '✓'));
     return '<span class="an-chip '+c+'" title="'+escAttr(m.k)+': '+n+' séries/sem (meta '+min+'–'+max+')">'+escAttr(abrev ? m.k.slice(0,3) : m.k)+' '+n+' '+ic+'</span>'; }).join('');
 }
@@ -5401,7 +5401,13 @@ function pfAnaliseHTML(o){
   </details>`;
 }
 // Alertas do Quadro (mesmas regras da Próxima fase, sobre o que está na tela)
+let _pfFase='';
+// Meta mínima de séries/sem: na fase de Adaptação (iniciante/retorno) o piso cai 40% (mín. 6). Fora dela, vale volMin.
+function pfMinF(m){const b=m.volMin||10;return _pfFase==='adaptacao'?Math.max(6,Math.round(b*0.6)):b;}
+// Descanso aceito: compostos 1'30–3', isoladores 45–90s (Schoenfeld 2016). Fora da faixa (ou vazio) é sinalizado.
+function pfRestOk(nome,rest){const r=parseRestSegundos(rest);if(!r)return false;return pfEhComposto(nome)?(r>=90&&r<=180):(r>=45&&r<=90);}
 function kbAnaliseDados(sem){
+  _pfFase=sem.fase||'';
   const vol = pfVolume(sem), alertas = [];
   const zero = PF_MUSCULOS.filter(m => !m.opc && (vol[m.k]||0) === 0).map(m => m.k);
   if (zero.length) alertas.push({t:'av', v:1, x:'Volume ZERO (sem séries): '+zero.join(' · ')+' — verifique se é intencional'});
@@ -5417,16 +5423,22 @@ function kbAnaliseDados(sem){
     });
     if(rep.length)alertas.push({t:'av',x:'Corrida/condicionamento IGUAL entre fases (sem progressão) em: '+rep.slice(0,4).join(', ')+(rep.length>4?'…':'')+' — defina o modelo (intervalado, contínuo, fartlek...) e ligue a progressão'});
   })();
-  const baixo = PF_MUSCULOS.filter(m => { const n = vol[m.k]||0; const min = m.volMin || 10; return (n === 0 && !m.opc) || (n > 0 && n < min); }).map(m => { const n = vol[m.k]||0; const min = m.volMin || 10; return n === 0 ? m.k+' volume ZERO — verifique se é intencional' : m.k+' '+n+'/'+min; });
+  const baixo = PF_MUSCULOS.filter(m => { const n = vol[m.k]||0; const min = pfMinF(m); return (n === 0 && !m.opc) || (n > 0 && n < min); }).map(m => { const n = vol[m.k]||0; const min = pfMinF(m); return n === 0 ? m.k+' volume ZERO — verifique se é intencional' : m.k+' '+n+'/'+min; });
   if (baixo.length) alertas.push({t:'av', v:1, x:'Volume abaixo do mínimo por grupamento: '+baixo.join(' · ')});
   pfRazoes(sem).forEach(x => alertas.push({t:'av', x}));
+  (function(){ // frequência: grupo com volume relevante concentrado em 1 só dia (2×/sem rende mais que 1× — Schoenfeld 2016)
+    if ((sem.dias||[]).length < 3) return;
+    const dias = {}, tot = pfVolume(sem, true);
+    (sem.dias||[]).forEach(d => { const v = pfVolume({dias:[d]}, true); Object.keys(v).forEach(k => { if (v[k] > 0) dias[k] = (dias[k]||0) + 1; }); });
+    const f1 = PF_MUSCULOS.filter(m => !m.opc && (tot[m.k]||0) >= 6 && (dias[m.k]||0) === 1).map(m => m.k);
+    if (f1.length) alertas.push({t:'av', x:'Frequência 1×/semana em: ' + f1.join(', ') + ' — dividir o volume em 2 dias costuma render mais (avaliar se é intencional)'});
+  })();
   const fora = [];
   (sem.dias||[]).forEach(d => (d.blocos||[]).forEach(b => { if (b.id !== 'pri') return; (b.exercicios||[]).forEach(e => {
     if (!e.nome) return;
-    const alvo = pfEhComposto(e.nome) ? 120 : 60;
-    if (parseRestSegundos(e.rest) !== alvo) fora.push(e.nome);
+    if (!pfRestOk(e.nome, e.rest)) fora.push(e.nome);
   }); }));
-  if (fora.length) alertas.push({t:'av', fix:'rest', sid:sem.id, btn:"Ajustar descanso", x:"Descanso fora do padrão (compostos 2', isoladores 1') em "+fora.length+': '+fora.slice(0,3).join(', ')+(fora.length>3?'…':''), dica:fora.join(', ')});
+  if (fora.length) alertas.push({t:'av', fix:'rest', sid:sem.id, btn:"Ajustar descanso", x:"Descanso fora da faixa (compostos 1'30–3', isoladores 45–90s) em "+fora.length+': '+fora.slice(0,3).join(', ')+(fora.length>3?'…':''), dica:fora.join(', ')});
   const semRegra = (sem.dias||[]).filter(d => { const b = pfBlocoPrincipal(d); return b && !/progress[aã]o dupla/i.test(b.obs||''); }).map(d => d.nome || 'Dia');
   if (semRegra.length) alertas.push({t:'av', fix:'regra', sid:sem.id, btn:'Aplicar regra', x:'Bloco principal sem a regra de RIR/progressão dupla na obs: '+semRegra.join(', '), dica:'Acrescenta à obs do bloco principal: '+REGRA_BASE});
   const db = (typeof mbAlunoSelecionadoId !== 'undefined' && mbAlunoSelecionadoId) ? _kbDb[mbAlunoSelecionadoId] : null;
@@ -6195,7 +6207,7 @@ function kbFix(tipo, sid){
   if (tipo === 'rest' || tipo === 'todos') (sem.dias||[]).forEach(d => (d.blocos||[]).forEach(b => { if (b.id !== 'pri') return; (b.exercicios||[]).forEach(e => {
     if (!e.nome) return;
     const alvo = pfEhComposto(e.nome) ? 120 : 60;
-    if (parseRestSegundos(e.rest) !== alvo) { e.rest = alvo === 120 ? "2'" : "1'"; nRest++; }
+    if (!pfRestOk(e.nome, e.rest)) { e.rest = alvo === 120 ? "2'" : "1'"; nRest++; }
   }); }));
   if (tipo === 'regra' || tipo === 'todos') (sem.dias||[]).forEach(d => { const b = pfBlocoPrincipal(d); if (b && !/progress[aã]o dupla/i.test(b.obs||'')) { b.obs = (b.obs ? b.obs.replace(/\s+$/,'') + ' · ' : '') + REGRA_BASE; nRegra++; } });
   if (!nRest && !nRegra) { _kbUndo.pop(); notify('Nada para ajustar.'); return; }
