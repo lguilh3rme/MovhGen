@@ -725,6 +725,23 @@ body.sel-mode .kb-card{cursor:pointer}body.sel-mode .kb-grupo-hd .sel-cb{margin-
 .cl-sem-l{margin-top:2px}
 .cl-padrao{font-size:11px;color:var(--t2);margin:-4px 0 8px}
 .cl-padrao-av{margin-top:3px;color:#F5A524;font-weight:700}
+html body .cl-sum{display:none;padding:5px 12px 7px 44px;font-size:11px;color:var(--t2,#9aa0b0);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .cl-bloco.rec .cl-sum{display:block}
+html body .cl-bloco.rec>:not(.cl-bhd):not(.cl-sum){display:none!important}
+html body #page-coletivas .cl-blocos.pers{display:block!important;columns:auto 400px!important;column-width:400px!important;column-gap:10px!important}
+html body #page-coletivas .cl-blocos.pers .pcol{display:contents!important}
+html body #page-coletivas .cl-blocos.pers .cl-bloco{break-inside:avoid;margin-bottom:10px!important;position:relative}
+html body #page-coletivas .cl-blocos.pers .cl-vazio{column-span:all}
+html body #page-coletivas .cl-bloco.drop-b::before,html body #page-coletivas .cl-bloco.drop-a::after{content:"";position:absolute;left:0;right:0;height:4px;border-radius:3px;background:var(--P);z-index:5;box-shadow:0 0 8px var(--P)}
+html body #page-coletivas .cl-bloco.drop-b::before{top:-7px}html body #page-coletivas .cl-bloco.drop-a::after{bottom:-7px}
+html body #page-coletivas .cl-bloco.drop{outline:2px dashed var(--P)!important;outline-offset:2px}
+html body #page-coletivas .cl-ex{position:relative}
+html body #page-coletivas .cl-ex.ex-b::before,html body #page-coletivas .cl-ex.ex-a::after{content:"";position:absolute;left:0;right:0;height:3px;border-radius:2px;background:var(--P);box-shadow:0 0 6px var(--P);pointer-events:none}
+html body #page-coletivas .cl-ex.ex-b::before{top:-3px}html body #page-coletivas .cl-ex.ex-a::after{bottom:-3px}
+html body #page-coletivas .cl-grip{flex:0 0 12px;cursor:grab;color:var(--t3);font-size:13px;line-height:1;letter-spacing:-3px;user-select:none;text-align:center;opacity:.6}
+html body #page-coletivas .cl-grip:hover{opacity:1;color:var(--P)}
+html body #page-coletivas .cl-grip:active{cursor:grabbing}
+.cl-recbar{display:flex;justify-content:flex-end;margin:0 0 4px}html body .cl-recbar .btn{font-size:11px;padding:3px 10px}
 html body #coletivas-barra{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin:0 0 6px}
 html body #coletivas-barra #coletivas-semrow{margin:0!important}
 html body #coletivas-painel{margin:0 0 4px}
@@ -837,7 +854,8 @@ textarea.cl-ta{width:100%;box-sizing:border-box;font-size:13px;line-height:1.5;p
 .mv-hd{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 6px;font-size:14px;font-weight:800}
 .mv-q{margin:0 14px 8px;width:calc(100% - 28px);box-sizing:border-box;font-size:13px;padding:9px 11px}
 .mv-crumb{padding:0 14px 6px;font-size:11px;color:var(--t3);font-weight:600}
-.mv-sheet.mv-wide{width:min(840px,100%);height:min(600px,86vh);max-height:86vh}
+.mv-sheet.mv-cur{display:flex;align-items:center;gap:8px;padding:6px 14px;border-bottom:1px solid var(--bd,#232632);background:rgba(216,32,47,.08)}.mv-cur span{font-size:11px;font-weight:700;color:#ff5a66;white-space:nowrap}.mv-cur input{flex:1;min-width:0;font:inherit;font-weight:700;padding:5px 9px;border-radius:8px;border:1px solid var(--bd,#2c2f3a);background:var(--bg2,#10131b);color:inherit}.mv-cur .btn{font-size:11px;padding:5px 10px}
+.mv-wide{width:min(840px,100%);height:min(600px,86vh);max-height:86vh}
 .mv-cols{display:grid;grid-template-columns:150px 210px 1fr;flex:1;min-height:0;border-top:1px solid var(--bd2)}
 .mv-cols>div{overflow-y:auto;padding:4px;min-width:0}
 .mv-c1,.mv-c2{border-right:1px solid var(--bd2)}
@@ -4033,7 +4051,7 @@ function coletivasRenderEditor(el, datas){
     '<div class="cl-day">' + (per ? '' : '<div class="cl-day-hd"><span class="cl-day-t">' + label + (coletivasDiaSel === hojeKey ? ' · hoje' : '') + '</span><span style="flex:1"></span>' +
     notasBtn('dia', (coletivasModo === 'personal' ? personalAlunoId : 'col') + '|' + coletivasDiaSel, 'Dia ' + label) + '<input type="date" id="cl-dup-data" class="cl-dup" title="Copiar este dia para a data escolhida"/><button type="button" class="btn bs" style="font-size:10px;padding:3px 9px" onclick="coletivasDuplicarDia()">⧉ Copiar dia p/ data</button>' +
     (coletivasModo === 'personal' ? '<button type="button" class="btn bs" style="font-size:10px;padding:3px 9px" onclick="personalSepararSR()" title="Lê nomes como \'Remada: 3×8-10\' e separa séries e reps">↔ Separar séries×reps</button>' : '') + '<button type="button" class="btn bs" style="font-size:10px;padding:3px 9px" onclick="coletivasLimparDia()">🗑 Limpar dia</button></div>') +
-    (blocos.length ? '<div class="cl-meta"><div class="cl-foco"><span>🎯 Foco do dia</span><input type="text" value="' + escAttr((blocos[0] && blocos[0].foco) || '') + '" placeholder="ex.: Empurrar · Inf. Post 🦵" oninput="coletivasSetFoco(\'' + coletivasDiaSel + '\', this.value)"/></div>' + colPadraoHtml(blocos) + '</div>' : '') + '<div class="cl-blocos pers">' + (blocos.length ? colPersColunas(blocos, blocos.map((b, i) => renderColetivasBloco(coletivasDiaSel, i, b, blocos.length))) : '<div class="cl-vazio">Sem aula coletiva neste dia.</div>') + '</div>' +
+    (blocos.length ? '<div class="cl-meta"><div class="cl-foco"><span>🎯 Foco do dia</span><input type="text" value="' + escAttr((blocos[0] && blocos[0].foco) || '') + '" placeholder="ex.: Empurrar · Inf. Post 🦵" oninput="coletivasSetFoco(\'' + coletivasDiaSel + '\', this.value)"/></div>' + colPadraoHtml(blocos) + '</div>' : '') + (blocos.length > 1 ? '<div class="cl-recbar"><button type="button" class="btn bs" onclick="coletivasRecolherTodos(' + (blocos.every(b => coletivasRec.has(b.id)) ? 'false' : 'true') + ')">' + (blocos.every(b => coletivasRec.has(b.id)) ? '▸ Expandir blocos' : '▾ Recolher blocos') + '</button></div>' : '') + '<div class="cl-blocos pers">' + (blocos.length ? colPersColunas(blocos, blocos.map((b, i) => renderColetivasBloco(coletivasDiaSel, i, b, blocos.length))) : '<div class="cl-vazio">Sem aula coletiva neste dia.</div>') + '</div>' +
     (per ? '' : '<div class="cl-add"><button type="button" class="btn bp" onclick="coletivasAddBloco(\'' + coletivasDiaSel + '\')">＋ Bloco</button><button type="button" class="btn bs" onclick="coletivasAddBloco(\'' + coletivasDiaSel + '\',\'condicionamento\')">🔥 ＋ Condicionamento</button></div>') + '</div>';
   el.querySelectorAll('textarea.cl-ta').forEach(coletivasAuto);
 }
@@ -4091,18 +4109,19 @@ function renderColetivasBloco(dia, i, b, total){
   const pal = coletivasPalAberta === b.id ? '<div class="cl-pal"><span>Cor:</span>' + COLETIVAS_CORES.map(c => '<i data-c="' + c + '" style="--cc:' + c + '" class="' + (c.toLowerCase() === cor.toLowerCase() ? 'on' : '') + '" onclick="coletivasSetCor(' + q + ',this.dataset.c)"></i>').join('') + '<i class="auto' + (cor ? '' : ' on') + '" data-c="" title="Sem cor" onclick="coletivasSetCor(' + q + ',\'\')">·</i></div>' : '';
   const cc_ = b.cron || {}, ci_ = (k, l, d) => '<label>' + l + '<input type="number" min="0" max="900" value="' + (cc_[k] != null ? cc_[k] : d) + '" oninput="coletivasSetCron(' + q + ',\'' + k + '\',this.value)"/></label>';
   const cr = coletivasCronAberta === b.id ? '<div class="cl-pal cl-cron"><span>⏱ Cronômetro da TV:</span><select onchange="coletivasSetCron(' + q + ',\'m\',this.value)"><option value="int"' + (cc_.m !== 'cont' ? ' selected' : '') + '>Intervalos</option><option value="cont"' + (cc_.m === 'cont' ? ' selected' : '') + '>Contínuo (toque no round)</option></select>' + (cc_.m === 'cont' ? '' : ci_('w', 'Trabalho s', 40) + ci_('t', 'Troca s', 15)) + ci_('d', 'Descanso s', 60) + ci_('r', 'Rounds', 3) + '</div>' : '';
-  const exs = (b.exercicios || []).map((ex, j) => '<div class="cl-ex">' +
+  const exs = (b.exercicios || []).map((ex, j) => '<div class="cl-ex" ondragover="coletivasExOver(event)" ondragleave="coletivasExLeave(this)" ondrop="coletivasExDrop(event,' + q + ',' + j + ')">' +
+    '<span class="cl-grip" draggable="true" ondragstart="coletivasExStart(event,' + q + ',' + j + ')" title="Arraste para reordenar ou mover para outro bloco">⋮⋮</span>' +
     '<input type="text" list="ex-datalist" class="cl-exn" placeholder="Exercício (banco ou livre)" value="' + escAttr(ex.nome || '') + '" oninput="coletivasSetEx(' + q + ',' + j + ',\'nome\',this.value)"/>' +
     '<button type="button" class="cl-ib" onclick="mvAbrirParaInput(this.previousElementSibling)" title="Escolher: grupo › categoria › exercício">📂</button>' +
     (ex.nome && !mvAcharEx(ex.nome) && !mvEhPausa(ex.nome) ? '<button type="button" class="cl-ib cl-new" data-n="' + escAttr(ex.nome) + '" onclick="mvCadastrar(this.dataset.n)" title="Fora do banco (sem vídeo). Toque para cadastrar">＋</button>' : '') +
     ((!b.conjugado) ? '<input type="text" class="cl-exs cl-sr" placeholder="3×8 a 10" title="Séries × reps. Ex.: 3×8 a 10" value="' + escAttr(colSRTxt(ex)) + '" oninput="coletivasSRInput(this,' + q + ',' + j + ')"/>' :
     (b.conjugado ? '' : '<input type="text" class="cl-exs" placeholder="Sér." value="' + escAttr(ex.series || '') + '" oninput="coletivasSetEx(' + q + ',' + j + ',\'series\',this.value)"/>') +
-    '<input type="text" class="cl-exs" placeholder="Reps" value="' + escAttr(colRepsA(ex.reps || '')) + '" oninput="coletivasRepsInput(this,' + q + ',' + j + ')"/>') +
+    '<input type="text" class="cl-exs" placeholder="Reps · tempo · dist." title="Reps, tempo ou distância. Ex.: 10 · 40s · 600m" value="' + escAttr(colRepsA(ex.reps || '')) + '" oninput="coletivasRepsInput(this,' + q + ',' + j + ')"/>') +
     '<button type="button" class="cl-ib cl-pl' + ((ex.url || getUrl(ex.nome || '')) ? '' : ' sem') + '" onclick="coletivasVideo(' + q + ',' + j + ')" title="Ver vídeo · editar nome/link">▶</button>' +
-    '<button type="button" class="cl-ib" onclick="coletivasMoverEx(' + q + ',' + j + ',-1)" title="Subir">↑</button><button type="button" class="cl-ib" onclick="coletivasMoverEx(' + q + ',' + j + ',1)" title="Descer">↓</button>' +
     '<button type="button" class="cl-ib x" onclick="coletivasRemoverEx(' + q + ',' + j + ')" title="Remover">×</button></div>').join('');
-  return '<div class="cl-bloco' + (isC ? ' cond' : '') + '"' + (cor ? ' data-cor style="--cc:' + cor + '"' : '') + ' ondragover="coletivasDragOver(event)" ondragleave="this.classList.remove(\'drop\')" ondrop="coletivasDrop(event,' + q + ',' + i + ')">' +
-    '<div class="cl-bhd"><span class="cl-n" draggable="true" ondragstart="coletivasDragStart(event,' + q + ',' + i + ')" title="Arraste para reordenar">' + (i + 1) + '</span>' +
+  const recOn = coletivasRec.has(b.id), resumo = '<div class="cl-sum" onclick="coletivasRecolher(\'' + b.id + '\')">' + (b.exercicios || []).filter(e => e.nome).length + ' exerc. · ' + escAttr((b.exercicios || []).filter(e => e.nome).slice(0, 4).map(e => e.nome).join(', ')) + (((b.exercicios || []).length > 4) ? '…' : '') + '</div>';
+  return '<div class="cl-bloco' + (isC ? ' cond' : '') + (recOn ? ' rec' : '') + '"' + (cor ? ' data-cor style="--cc:' + cor + '"' : '') + ' ondragover="coletivasDragOver(event)" ondragleave="coletivasBlLeave(this)" ondrop="coletivasDrop(event,' + q + ',' + i + ')">' +
+    '<div class="cl-bhd"><span class="cl-n" draggable="true" ondragstart="coletivasDragStart(event,' + q + ',' + i + ')" title="Arraste para reordenar">' + (i + 1) + '</span><button type="button" class="cl-ib cl-rec" onclick="coletivasRecolher(\'' + b.id + '\')" title="' + (coletivasRec.has(b.id) ? 'Expandir bloco' : 'Recolher bloco') + '">' + (coletivasRec.has(b.id) ? '▸' : '▾') + '</button>' +
     '<select onchange="coletivasSetBloco(' + q + ',\'tipo\',this.value)"><option value="normal"' + (!isC ? ' selected' : '') + '>🏋️ Normal</option><option value="condicionamento"' + (isC ? ' selected' : '') + '>🔥 Condicionamento</option></select>' +
     (!isC ? '<input type="text" class="cl-nome" placeholder="Nome do bloco (Aquecimento, Parte principal, Finisher…)" value="' + escAttr(b.nome || '') + '" oninput="coletivasSetBloco(' + q + ',\'nome\',this.value)"/>' : '<span style="flex:1"></span>') +
     (!isC ? '<label class="cl-conj"><input type="checkbox"' + (b.conjugado ? ' checked' : '') + ' onchange="coletivasSetBloco(' + q + ',\'conjugado\',this.checked)"/>Conj.</label>' + (b.conjugado ? '<input type="text" class="cl-exs" placeholder="Séries" title="Séries do conjugado" value="' + escAttr(b.series || '') + '" oninput="coletivasSetBloco(' + q + ',\'series\',this.value)"/>' : '') : '') +
@@ -4110,13 +4129,14 @@ function renderColetivasBloco(dia, i, b, total){
     '<button type="button" class="cl-ib cl-tv' + (b.tv === false ? '' : ' on') + '" onclick="coletivasToggleTv(' + q + ',' + i + ')" title="' + (b.tv === false ? 'Fora da TV. Clique para mostrar na TV' : 'Aparece na TV. Clique para esconder da TV') + '">📺</button>' +
     '<button type="button" class="cl-ib' + (b.cron ? ' on' : '') + '" onclick="coletivasToggleCron(' + q + ')" title="Cronômetro deste bloco na TV (intervalos ou contínuo)">⏱</button>' +
     '<button type="button" class="cl-ib cl-cor"' + (cor ? ' style="--cc:' + cor + '"' : '') + ' onclick="coletivasPaleta(' + q + ')" title="Cor do bloco"></button>' +
-    '<button type="button" class="cl-ib" onclick="coletivasMoverBloco(' + q + ',-1)" title="Subir bloco"' + (i === 0 ? ' disabled' : '') + '>↑</button><button type="button" class="cl-ib" onclick="coletivasMoverBloco(' + q + ',1)" title="Descer bloco"' + (i === total - 1 ? ' disabled' : '') + '>↓</button>' +
-    '<button type="button" class="cl-ib" onclick="coletivasDupBloco(' + q + ')" title="Duplicar bloco">⧉</button><button type="button" class="cl-ib x" onclick="coletivasRemoverBloco(' + q + ')" title="Remover bloco">×</button></div>' + pal + cr +
+    '<button type="button" class="cl-ib" onclick="coletivasDupBloco(' + q + ')" title="Duplicar bloco">⧉</button><button type="button" class="cl-ib x" onclick="coletivasRemoverBloco(' + q + ')" title="Remover bloco">×</button></div>' + resumo + pal + cr +
     (isC ? '<div class="cl-row2"><input type="text" placeholder="Formato (ex.: AMRAP 15min, EMOM 12min)" value="' + escAttr(b.formato || '') + '" oninput="coletivasSetBloco(' + q + ',\'formato\',this.value)"/><input type="text" placeholder="Materiais" value="' + escAttr(b.materiais || '') + '" oninput="coletivasSetBloco(' + q + ',\'materiais\',this.value)"/></div>' : exs + '<button type="button" class="cl-addex" onclick="coletivasAddEx(' + q + ')">＋ exercício</button><button type="button" class="cl-addex" onclick="coletivasAddVarios(' + q + ')">📂 vários</button>') +
     '<textarea class="cl-ta" data-min="' + (isC ? 110 : 44) + '" placeholder="' + (isC ? 'Descreva o treino completo: rounds, movimentos, cargas, tempos, variações, escalas…' : 'Descrição, instruções, cargas, observações do bloco (aparece para o aluno)…') + '" oninput="coletivasAuto(this);coletivasSetBloco(' + q + ',\'detalhes\',this.value)">' + escAttr(b.detalhes || '') + '</textarea></div>';
 }
 const COLETIVAS_CORES = ['#1A9E72','#3580D8','#D45828','#C23B5A','#8A5CD0','#D9A21B','#2A9DB5','#6B7280'];
-let coletivasPalAberta = null, coletivasCronAberta = null;
+let coletivasPalAberta = null, coletivasCronAberta = null, coletivasRec = new Set();
+function coletivasRecolher(id){ if (coletivasRec.has(id)) coletivasRec.delete(id); else coletivasRec.add(id); renderColetivas(); }
+function coletivasRecolherTodos(on){ const bl = (coletivasData[coletivasDiaSel] || []); coletivasRec = on ? new Set(bl.map(b => b.id)) : new Set(); renderColetivas(); }
 function coletivasToggleCron(dia, i){ const b = coletivasData[dia][i]; coletivasCronAberta = (coletivasCronAberta === b.id) ? null : b.id; renderColetivas(); }
 function coletivasSetCron(dia, i, k, v){
   const b = coletivasData[dia][i]; b.cron = b.cron || { m: 'int' };
@@ -4127,9 +4147,36 @@ function coletivasPaleta(dia, i){ const b = coletivasData[dia][i]; coletivasPalA
 function coletivasSetCor(dia, i, cor){ const b = coletivasData[dia][i]; if (cor) b.cor = cor; else delete b.cor; coletivasPalAberta = null; renderColetivas(); coletivasMarcarSujo(); }
 function coletivasToggleTv(dia, i){ const b = coletivasData[dia][i]; if (b.tv === false) delete b.tv; else b.tv = false; renderColetivas(); coletivasMarcarSujo(); }
 let coletivasDrag = null;
+document.addEventListener('dragend', function(){ coletivasDrag = null; coletivasDragEx = null; try { coletivasLimpaDrop(); } catch (x) {} });
 function coletivasDragStart(e, dia, i){ coletivasDrag = { dia: dia, i: i }; try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'bloco'); const bl = e.target.closest('.cl-bloco'); if (bl) e.dataTransfer.setDragImage(bl, 20, 20); } catch (x) {} }
-function coletivasDragOver(e){ if (!coletivasDrag) return; e.preventDefault(); const bl = e.currentTarget; document.querySelectorAll('.cl-bloco.drop').forEach(x => { if (x !== bl) x.classList.remove('drop'); }); bl.classList.add('drop'); }
-function coletivasDrop(e, dia, j){ e.preventDefault(); const d = coletivasDrag; coletivasDrag = null; document.querySelectorAll('.cl-bloco.drop').forEach(x => x.classList.remove('drop')); if (!d || d.dia !== dia || d.i === j) return; const a = coletivasData[dia], m = a.splice(d.i, 1)[0]; a.splice(j, 0, m); renderColetivas(); coletivasMarcarSujo(); }
+function coletivasLimpaDrop(){ document.querySelectorAll('.cl-bloco.drop,.cl-bloco.drop-b,.cl-bloco.drop-a,.cl-ex.ex-b,.cl-ex.ex-a').forEach(x => x.classList.remove('drop', 'drop-b', 'drop-a', 'ex-b', 'ex-a')); }
+function coletivasBlLeave(el){ el.classList.remove('drop', 'drop-b', 'drop-a'); }
+function coletivasDragOver(e){
+  if (!coletivasDrag && !coletivasDragEx) return; e.preventDefault(); const bl = e.currentTarget;
+  if (coletivasDragEx) { if (e.target.closest && e.target.closest('.cl-ex')) return; coletivasLimpaDrop(); bl.classList.add('drop'); return; }
+  const r = bl.getBoundingClientRect(), a = (e.clientY - r.top) > r.height / 2;
+  document.querySelectorAll('.cl-bloco.drop-b,.cl-bloco.drop-a').forEach(x => { if (x !== bl) x.classList.remove('drop-b', 'drop-a'); });
+  bl.classList.toggle('drop-a', a); bl.classList.toggle('drop-b', !a);
+}
+function coletivasDrop(e, dia, j){
+  e.preventDefault();
+  if (coletivasDragEx) { const d = coletivasDragEx; coletivasDragEx = null; coletivasLimpaDrop(); if (d.dia !== dia || (e.target.closest && e.target.closest('.cl-ex'))) return; const a = coletivasData[dia], ex = a[d.i].exercicios.splice(d.j, 1)[0]; (a[j].exercicios = a[j].exercicios || []).push(ex); renderColetivas(); coletivasMarcarSujo(); return; }
+  const d = coletivasDrag, bl = e.currentTarget, depois = bl.classList.contains('drop-a'); coletivasDrag = null; coletivasLimpaDrop();
+  if (!d || d.dia !== dia) return;
+  const a = coletivasData[dia], m = a.splice(d.i, 1)[0]; let k = j + (depois ? 1 : 0); if (d.i < k) k--; a.splice(k, 0, m);
+  if (k !== d.i) { renderColetivas(); coletivasMarcarSujo(); }
+}
+let coletivasDragEx = null;
+function coletivasExStart(e, dia, i, j){ coletivasDragEx = { dia: dia, i: i, j: j }; try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'ex'); const r = e.target.closest('.cl-ex'); if (r) e.dataTransfer.setDragImage(r, 10, 10); } catch (x) {} }
+function coletivasExOver(e){ if (!coletivasDragEx) return; e.preventDefault(); e.stopPropagation(); const r = e.currentTarget, rc = r.getBoundingClientRect(), a = (e.clientY - rc.top) > rc.height / 2; coletivasLimpaDrop(); r.classList.add(a ? 'ex-a' : 'ex-b'); }
+function coletivasExLeave(el){ el.classList.remove('ex-a', 'ex-b'); }
+function coletivasExDrop(e, dia, i, j){
+  if (!coletivasDragEx) return; e.preventDefault(); e.stopPropagation();
+  const d = coletivasDragEx, depois = e.currentTarget.classList.contains('ex-a'); coletivasDragEx = null; coletivasLimpaDrop();
+  if (d.dia !== dia) return;
+  const a = coletivasData[dia], ex = a[d.i].exercicios.splice(d.j, 1)[0]; const dest = a[i].exercicios; let k = j + (depois ? 1 : 0); if (d.i === i && d.j < k) k--; dest.splice(k, 0, ex);
+  renderColetivas(); coletivasMarcarSujo();
+}
 function coletivasMoverBloco(dia, i, dir){ const a = coletivasData[dia], j = i + dir; if (j < 0 || j >= a.length) return; const t = a[i]; a[i] = a[j]; a[j] = t; renderColetivas(); coletivasMarcarSujo(); }
 function coletivasMoverEx(dia, i, j, dir){ const a = coletivasData[dia][i].exercicios, k = j + dir; if (k < 0 || k >= a.length) return; const t = a[j]; a[j] = a[k]; a[k] = t; renderColetivas(); coletivasMarcarSujo(); }
 function coletivasDupBloco(dia, i){ const c = JSON.parse(JSON.stringify(coletivasData[dia][i])); c.id = 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2,6); coletivasData[dia].splice(i + 1, 0, c); renderColetivas(); coletivasMarcarSujo(); }
@@ -4802,7 +4849,7 @@ function personalPubRender(){
 }
 
 // ══ v59: Início (dashboard), barra superior, Notas, abas da Configuração, Aparência ══
-var MOVH_VER = 'v72.1 · 22/12';
+var MOVH_VER = 'v72.4 · 22/12';
 function verAplicar(){ const e = document.querySelector('.sb-ver'); if (e) e.textContent = MOVH_VER; }
 
 // ── Visual (Rubro-Negro translúcido | Clean | Clássico) e tema ──
@@ -6331,7 +6378,7 @@ function mvAbrir(opt){
   else{_mv.g=gs[0]?gs[0].k:null;_mv.c=null;_mv.step=1;}
   const old=document.getElementById('mv-ov');if(old)old.remove();
   const ov=document.createElement('div');ov.id='mv-ov';ov.className='mv-ov';
-  ov.innerHTML='<div class="mv-sheet mv-wide" role="dialog" aria-modal="true"><div class="mv-hd"><span id="mv-tit"></span><button type="button" class="bic" onclick="mvFechar()" aria-label="Fechar">×</button></div><input type="search" id="mv-q" class="mv-q" placeholder="Buscar em todos os exercícios…" autocomplete="off"/><div class="mv-crumb" id="mv-crumb"></div><div class="mv-cols" id="mv-cols"><div class="mv-c1" id="mv-gr"></div><div class="mv-c2" id="mv-ct"></div><div class="mv-c3" id="mv-ls"></div>'+(_mv.multi?'<div class="mv-pv" id="mv-pv"></div>':'')+'</div><div class="mv-foot" id="mv-ft" style="display:none"></div></div>';
+  ov.innerHTML='<div class="mv-sheet mv-wide" role="dialog" aria-modal="true"><div class="mv-hd"><span id="mv-tit"></span><button type="button" class="bic" onclick="mvFechar()" aria-label="Fechar">×</button></div>'+(atual&&!opt.onMulti?'<div class="mv-cur" style="display:flex;align-items:center;gap:8px;padding:6px 14px;flex:none"><span>Selecionado</span><input type="text" id="mv-cur" value="'+String(atual).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'" aria-label="Nome do exercício selecionado"><button type="button" class="btn bp" onclick="mvEscolher(document.getElementById(\'mv-cur\').value.trim())">Aplicar nome</button><button type="button" class="btn bs" onclick="mvFechar()">Manter</button></div>':'')+'<input type="search" id="mv-q" class="mv-q" placeholder="Buscar em todos os exercícios…" autocomplete="off"/><div class="mv-crumb" id="mv-crumb"></div><div class="mv-cols" id="mv-cols"><div class="mv-c1" id="mv-gr"></div><div class="mv-c2" id="mv-ct"></div><div class="mv-c3" id="mv-ls"></div>'+(_mv.multi?'<div class="mv-pv" id="mv-pv"></div>':'')+'</div><div class="mv-foot" id="mv-ft" style="display:none"></div></div>';
   document.body.appendChild(ov);
   if(_mv.multi)document.getElementById('mv-cols').classList.add('mv-multi');
   ov.addEventListener('click',function(e){
@@ -19798,7 +19845,7 @@ function aPerRender(){
     if (b.detalhes) corpo += '<div class="cl-det">' + aEsc(b.detalhes) + '</div>';
     (b.exercicios || []).forEach(function(ex){
       if (!ex.nome) return;
-      var sr = b.conjugado ? (ex.reps ? (aEsc(ex.reps) + ' reps') : '') : ((ex.series || ex.reps) ? (aEsc(ex.series || '') + (ex.series && ex.reps ? '×' : '') + aEsc(ex.reps || '')) : '');
+      var sr = b.conjugado ? (ex.reps ? (aEsc(ex.reps) + (/^[\\d\\s\\/×x\\-–+.,]+$/.test(String(ex.reps)) ? ' reps' : '')) : '') : ((ex.series || ex.reps) ? (aEsc(ex.series || '') + (ex.series && ex.reps ? '×' : '') + aEsc(ex.reps || '')) : '');
       var pl = (ex.url && String(ex.url).indexOf('http') === 0) ? '<button type="button" class="cl-play" data-u="' + aEsc(ex.url) + '" onclick="aColPlay(this)" aria-label="Video">▶</button>' : '';
       var ch = (b.id || 'b') + '|' + aPerKey(ex.nome), kn = aPerKey(ex.nome);
       var v = aPerReg[aPerDia + '|' + ch] || { carga: '', obs: '', feito: false };
@@ -19881,7 +19928,7 @@ function aMontarColetivas(dados){
     }
     (b.exercicios || []).forEach(function(ex){
       if (!ex.nome) return;
-      var sr = b.conjugado ? (ex.reps ? (aEsc(ex.reps) + ' reps') : '') : ((ex.series || ex.reps) ? (aEsc(ex.series || '') + (ex.series && ex.reps ? '×' : '') + aEsc(ex.reps || '')) : '');
+      var sr = b.conjugado ? (ex.reps ? (aEsc(ex.reps) + (/^[\\d\\s\\/×x\\-–+.,]+$/.test(String(ex.reps)) ? ' reps' : '')) : '') : ((ex.series || ex.reps) ? (aEsc(ex.series || '') + (ex.series && ex.reps ? '×' : '') + aEsc(ex.reps || '')) : '');
       var pl = (ex.url && String(ex.url).indexOf('http') === 0) ? '<button type="button" class="cl-play" data-u="' + aEsc(ex.url) + '" onclick="aColPlay(this)" aria-label="Video">▶</button>' : '';
       corpo += '<div class="cl-ex-r"><span class="cl-ex-c">' + (sr || '•') + '</span><span class="cl-ex-n"><span>' + aEsc(ex.nome) + '</span>' + pl + '</span></div>';
     });
