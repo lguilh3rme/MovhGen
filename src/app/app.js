@@ -1337,6 +1337,7 @@ const COND_AJUSTE_FASE = { base: 1.0, intensificacao: 1.07, densidade: 1.0, delo
 // altera o que o professor digitou em série/descanso, só sugere um alvo pra
 // fase vigente do mesociclo.
 const A_VOLUME_AJUSTE_FASE = {
+  adaptacao:      { sets: -1, repMinF: 1.0,  repMaxF: 1.0,  restF: 1.0  }, // iniciante/retorno: 1 série a menos (mín. 2), RIR 3–4
   base:           { sets: 0,  repMinF: 1.0,  repMaxF: 1.0,  restF: 1.0  },
   intensificacao: { sets: 0,  repMinF: 0.85, repMaxF: 0.85, restF: 1.2  },
   densidade:      { sets: 0,  repMinF: 1.0,  repMaxF: 1.0,  restF: 0.65 },
@@ -1383,10 +1384,11 @@ function aFormatRestSegundos(totalSeg){
 function aFatorSemanaDentroFase(semanaDentroFase, duracaoSemanas, faseKey){
   duracaoSemanas = duracaoSemanas || 4;
   semanaDentroFase = Math.min(Math.max(semanaDentroFase || 1, 1), duracaoSemanas);
-  if (faseKey === 'deload' || faseKey === 'base') return { sets: 0, repF: 1.0, restF: 1.0 }; // base = progressão dupla (carga sobe pelo registro, não por fator de reps/descanso)
+  if (faseKey === 'deload' || faseKey === 'base' || faseKey === 'adaptacao') return { sets: 0, repF: 1.0, restF: 1.0 }; // base = progressão dupla (carga sobe pelo registro, não por fator de reps/descanso)
   const ultimaSemana = semanaDentroFase === duracaoSemanas && duracaoSemanas >= 3;
   if (ultimaSemana) return { sets: -1, repF: 1.08, restF: 1.10 };
   const passo = semanaDentroFase - 1; // 0 na semana 1, 1 na semana 2...
+  if (faseKey === 'densidade') return { sets: 0, repF: 1.0, restF: Math.max(0.85, 1 - passo * 0.05) }; // densidade: mesmo trabalho em menos descanso a cada semana
   return { sets: 0, repF: Math.max(0.85, 1 - passo * 0.04), restF: 1 + passo * 0.05 };
 }
 // Multiplicador leve baseado no RPE (1-10) que o aluno reportou na ÚLTIMA
