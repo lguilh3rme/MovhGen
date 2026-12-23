@@ -2939,6 +2939,8 @@ function aBlocoOut(b, faseAtual, ctxPrefix, bIdx, semanaDentroFase, duracaoSeman
       + (progHTML ? '<div class="cond-hoje">' + progHTML + '</div>' : '')
       + (b.desc ? '<div class="cond-desc">' + aProcessarZonasTexto(aEsc(b.desc).replace(/\n/g,'<br>')) + '</div>' : '')
       + condVideo
+      + (b.formato ? '<div class="cond-fmt">' + aEsc(b.formato) + '</div>' : '')
+      + ((b.metconExs || []).filter(e => e && e.nome).length ? '<div class="cond-lista">' + b.metconExs.filter(e => e && e.nome).map((e, j) => '<div class="cdl-i"><span class="cdl-n">' + (j + 1) + '</span><span class="cdl-t">' + aEsc(e.nome) + '</span>' + (e.reps ? '<b class="cdl-q">' + aEsc(e.reps) + '</b>' : '') + ((e.url || (typeof getUrl === 'function' && getUrl(e.nome))) ? "<button class='cdl-v' data-url='" + aEsc(e.url || getUrl(e.nome)) + "' onclick='aAbrirVideoModal(this.dataset.url)'>▶</button>" : '') + '</div>').join('') + '</div>' : '')
       + (exsCon ? '<div class="cond-exs">' + exsCon + '</div>' : '')
       + '</div></div>';
   }
