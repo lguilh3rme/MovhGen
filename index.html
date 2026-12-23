@@ -247,6 +247,37 @@ body.kb-arrastando .kb-add{border-color:var(--P);color:var(--P)}
 body.kb-arrastando .kb-card{cursor:grabbing}
 .kb-card .kb-drag-h,.kb-grupo-hd .kb-drag-h{cursor:grab}
 .kb-vazio{font-size:11px;color:var(--t3);padding:2px 0 6px;font-style:italic}
+html body .kb-barra{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0 0 6px}
+html body .kb-barra>details.card{flex:0 0 auto;margin:0!important;padding:3px 10px!important;border-radius:10px}
+html body .kb-barra>details.card[open]{flex:1 1 100%}
+html body .kb-barra>#kb-analise-wrap{flex:1 1 360px;min-width:0}
+html body .kb-barra #kb-analise-wrap>*{margin:0!important}
+html body .kb-col-head{flex-wrap:nowrap!important;padding:5px 7px!important;gap:4px!important}
+html body .kb-col-head .kb-col-nome{flex:1 1 auto;min-width:0}
+html body .kb-col-head .kb-col-foot{order:1;border:0!important;padding:0!important;font-size:10px!important;white-space:nowrap;text-align:right;flex:0 0 auto}
+html body .kb-col-head .kb-edit-btn{order:2}
+html body .kb-grupo{margin-bottom:5px!important}
+html body .kb-grupo-hd{margin-bottom:3px!important}
+html body .kb-card{padding:3px 6px!important;margin-bottom:3px!important}
+html body .kb-card-b{cursor:text;border-radius:5px;padding:0 4px}html body .kb-card-b:hover{background:var(--Pl);color:var(--Pd)}
+html body .kb-grupo .kb-add{padding:2px 4px!important;font-size:10.5px!important;line-height:1.3}
+html body .kb-add-bloco{padding:3px!important;font-size:10.5px!important;margin-top:0!important}
+html body .kb-col-body{padding:6px!important}
+.kb-pop{position:fixed;z-index:400;display:flex;gap:6px;align-items:flex-end;background:var(--card,#1b1d26);border:1px solid var(--P);border-radius:10px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.kb-pop label{display:flex;flex-direction:column;gap:2px;font-size:10px;color:var(--t3)}
+.kb-pop input{width:96px;padding:4px 6px;font-size:12.5px;border:1px solid var(--bd);border-radius:6px;background:var(--ip,#0f1117);color:var(--t1);font-family:inherit}
+.kb-pop .btn{padding:4px 9px}
+html body .kb-drag-h{display:none!important}
+html body .kb-card-n{font-size:13px!important;font-weight:600}
+html body .kb-card-b{font-size:12.5px!important;color:var(--t2)!important;font-weight:600}
+html body .kb-grupo-nome{font-size:11.5px!important}
+html body .kb-card{padding:4px 8px!important;cursor:grab}
+html body .kb-card.kb-mc{cursor:default;gap:4px;align-items:center}
+html body #day-pages .kb-card .kb-mc-n,html body #day-pages .kb-card .kb-mc-r{background:transparent!important;border:0!important;box-shadow:none!important;padding:1px 0!important;height:auto!important;min-height:0!important;font-size:13px!important;font-weight:600!important;font-family:inherit;color:var(--tx)!important;outline:0;border-radius:0!important}
+html body .kb-card .kb-mc-n{flex:1 1 auto;min-width:0;width:auto}
+html body .kb-card .kb-mc-r{flex:0 0 78px;width:78px!important;text-align:right;color:var(--t2)!important;border-bottom:1px dashed var(--bd)!important}
+html body .kb-card .kb-mc-r:focus,html body .kb-card .kb-mc-n:focus{border-bottom:1px solid var(--P)!important}
+html body .kb-mc-b{flex:0 0 auto;background:transparent;border:0;color:var(--t3);cursor:pointer;padding:0 3px;font-size:12px}html body .kb-mc-b:hover{color:var(--P)}
 .kb-add{width:100%;padding:5px;border:1.5px dashed var(--bd);border-radius:7px;background:transparent;color:var(--t3);font-size:11px;cursor:pointer;font-family:inherit;transition:all .12s}
 .kb-add:hover{border-color:var(--P);color:var(--Pd);background:var(--Pl);border-style:solid}
 .kb-add-bloco{margin-top:2px;border-color:var(--bd2)}
@@ -741,6 +772,66 @@ html body #page-coletivas .cl-ex.ex-b::before{top:-3px}html body #page-coletivas
 html body #page-coletivas .cl-grip{flex:0 0 12px;cursor:grab;color:var(--t3);font-size:13px;line-height:1;letter-spacing:-3px;user-select:none;text-align:center;opacity:.6}
 html body #page-coletivas .cl-grip:hover{opacity:1;color:var(--P)}
 html body #page-coletivas .cl-grip:active{cursor:grabbing}
+html body #cl-topo{display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap;margin:0 0 4px}
+html body #cl-topo #coletivas-barra{margin:0!important;flex:0 0 auto}
+html body #cl-topo #coletivas-painel{flex:1 1 340px;min-width:0;margin:0!important}
+html body #coletivas-painel>*{margin-top:0!important;margin-bottom:0!important}
+html body #page-coletivas .cl-day{display:flex!important;flex-wrap:wrap;align-items:center;gap:4px 8px}
+html body #page-coletivas .cl-day>.cl-tabrow,html body #page-coletivas .cl-day>.cl-blocos,html body #page-coletivas .cl-day>.cl-vazio{flex:1 1 100%;min-width:0}
+html body #page-coletivas .cl-day>.cl-sem{flex:0 1 auto;margin:0!important}html body #page-coletivas .cl-day>.cl-sem[open]{flex:1 1 100%}
+html body #page-coletivas .cl-day>.cl-resumo{flex:1 1 auto;margin:0!important;padding:3px 8px!important;font-size:10.5px}
+html body #page-coletivas .cl-day>.cl-meta{flex:1 1 100%;margin:0!important}
+html body #page-coletivas .cl-day>.cl-recbar{margin:0 0 0 auto}
+html body #page-coletivas .cl-tabrow{margin:0!important}
+html body #page-coletivas .cl-tab.drop{outline:2px dashed var(--P);outline-offset:1px;background:rgba(216,32,47,.12)}
+html body #page-coletivas .cl-blocos.pers{columns:auto 330px!important;column-width:330px!important;column-gap:8px!important}
+html body #page-coletivas .cl-blocos.pers .cl-bloco{padding:6px 7px!important;margin-bottom:8px!important}
+html body #page-coletivas .cl-blocos.pers .cl-bhd{display:flex!important;flex-wrap:nowrap!important;gap:4px!important;margin-bottom:4px!important;align-items:center}
+html body #page-coletivas .cl-blocos.pers .cl-bhd>*{order:0!important}
+html body #page-coletivas .cl-blocos.pers .cl-bhd::after{display:none!important}
+html body #page-coletivas .cl-blocos.pers .cl-bhd .cl-nome{flex:1 1 auto;min-width:0!important;order:0!important}
+html body #page-coletivas .cl-cond-t{font-size:12.5px;font-weight:800;padding:0 4px}
+html body #page-coletivas .cl-st{display:flex;gap:3px;flex:0 0 auto}html body #page-coletivas .cl-st i{font-style:normal;font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:8px;background:rgba(255,255,255,.1);color:var(--t2);white-space:nowrap}
+html body #page-coletivas .cl-bm{position:relative;flex:0 0 auto}
+html body #page-coletivas .cl-bm>summary{list-style:none;cursor:pointer;display:inline-flex!important;align-items:center;justify-content:center;font-weight:900}
+html body #page-coletivas .cl-bm>summary::-webkit-details-marker{display:none}
+html body #page-coletivas .cl-bm-m{position:absolute;right:0;top:26px;z-index:30;min-width:230px;background:var(--cd,#1b1d26);border:1px solid var(--bd);border-radius:10px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:6px}
+html body #page-coletivas .cl-bm-r{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+html body #page-coletivas .cl-bm-r .cl-ib{width:auto!important;flex:0 0 auto!important;padding:3px 8px;font-size:11px;height:24px!important;display:inline-flex!important;align-items:center;gap:4px}
+html body #page-coletivas .cl-bm-r .cl-cor{background:var(--cc,#888)!important;color:#fff}
+html body #page-coletivas .cl-bm-r select{width:auto!important;font-size:11px;padding:3px 4px}
+html body #page-coletivas .cl-bm-r input.cl-exs{width:56px!important}
+html body #page-coletivas .cl-blocos.pers .cl-ex{gap:3px!important;margin-bottom:2px!important}
+html body #page-coletivas .cl-blocos.pers .cl-exn{padding:3px 6px!important;font-size:12px!important}
+html body #page-coletivas .cl-blocos.pers input.cl-exs{padding:3px 2px!important;font-size:12px!important}
+html body #page-coletivas .cl-blocos.pers .cl-ex .cl-ib{width:20px!important;height:20px!important;flex:0 0 20px!important}
+html body #page-coletivas .cl-blocos.pers input.cl-exs[placeholder^="Reps"],html body #page-coletivas .cl-blocos.pers input.cl-exs.cl-sr{width:64px!important;flex:0 0 64px!important}
+html body #page-coletivas .cl-blocos.pers .cl-addex{padding:2px 8px;font-size:10.5px}
+html body #page-coletivas .cl-blocos.pers .cl-ta{min-height:26px!important;padding:4px 7px!important;font-size:11.5px}
+html body #page-coletivas .cl-dragging{opacity:.35}
+body.cl-arrastando #page-coletivas .cl-bloco{transition:box-shadow .1s}
+html body.cl-full:has(#page-coletivas.active) .app{grid-template-columns:1fr!important}
+html body.cl-full:has(#page-coletivas.active) .app>.sb{display:none!important}
+html body.cl-full #page-coletivas .cl-blocos.pers{columns:auto 300px!important;column-width:300px!important}
+html body #page-coletivas .cl-day>.cl-sem,html body #page-coletivas .cl-day>.cl-resumo{width:auto!important;flex:0 1 auto!important}
+html body #page-coletivas .cl-day>.cl-resumo{flex:1 1 auto!important}
+html body #page-coletivas .cl-day>.cl-meta{flex:1 1 auto!important;gap:2px 12px!important}
+html body #page-coletivas .cl-foco input{width:150px!important}
+html body #coletivas-wrap{display:flex!important;flex-wrap:wrap;align-items:center;gap:4px 8px}
+html body #coletivas-wrap>.cl-day{display:contents!important}
+html body #coletivas-wrap>.cl-tabrow,html body #coletivas-wrap .cl-blocos,html body #coletivas-wrap .cl-vazio{flex:1 1 100%!important;min-width:0}
+html body #coletivas-wrap>.cl-sem{flex:0 1 auto!important}
+html body #coletivas-wrap>.cl-sem[open]{flex:1 1 100%!important}
+html body #coletivas-wrap>.cl-resumo{flex:1 1 220px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #coletivas-wrap .cl-meta{flex:2 1 420px!important;display:flex;flex-wrap:nowrap!important;gap:2px 14px!important;margin:0!important;min-width:0}
+html body #coletivas-wrap .cl-meta>*{min-width:0}
+html body #coletivas-wrap .cl-padrao,html body #coletivas-wrap .cl-meta>div:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10.5px}
+html body #page-coletivas .cl-blocos.pers input.cl-exs[placeholder^="Reps"],html body #page-coletivas .cl-blocos.pers input.cl-exs.cl-sr{width:54px!important;flex:0 0 54px!important}
+html body.cl-full #page-coletivas .cl-blocos.pers{columns:auto 310px!important;column-width:310px!important}
+html body #coletivas-wrap>.cl-resumo{flex:1 1 300px!important;flex-wrap:nowrap!important;gap:12px!important}
+html body #coletivas-wrap>.cl-resumo>*{white-space:nowrap}
+html body #coletivas-wrap .cl-meta{flex:1 1 60%!important}
+html body #coletivas-wrap .cl-recbar{flex:0 0 auto;margin:0 0 0 auto}
 .cl-recbar{display:flex;justify-content:flex-end;margin:0 0 4px}html body .cl-recbar .btn{font-size:11px;padding:3px 10px}
 html body #coletivas-barra{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin:0 0 6px}
 html body #coletivas-barra #coletivas-semrow{margin:0!important}
@@ -1780,12 +1871,12 @@ body.tv-on{overflow:hidden}
       <button class="btn bp" id="coletivas-save-btn" onclick="mbSalvarAulasColetivas()" title="Salvar aulas coletivas">💾 Salvar</button>
     </div>
   </div>
-  <div id="coletivas-barra"><div id="coletivas-modo" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"></div>
+  <div id="cl-topo"><button type="button" class="btn bs" id="cl-full" onclick="document.body.classList.toggle('cl-full')" title="Esconder/mostrar o menu lateral para ver mais colunas" style="font-size:12px;padding:4px 9px">⇔</button><div id="coletivas-barra"><div id="coletivas-modo" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"></div>
   <div id="coletivas-semrow" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
     <button class="btn bs" id="coletivas-agenda-badge" style="font-size:10.5px;padding:4px 10px" onclick="coletivasToggleAgenda()">🗓️ Agenda ▼</button>
     <div id="coletivas-semana-nav" style="display:flex;align-items:center"></div>
   </div></div>
-  <div id="coletivas-painel" style="display:none"></div>
+  <div id="coletivas-painel" style="display:none"></div></div>
   <div id="coletivas-calendario"></div>
   <div id="coletivas-wrap"><div style="padding:20px;text-align:center;color:var(--t3)">Carregando…</div></div>
   <div id="coletivas-colar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center;padding:20px">
@@ -4034,7 +4125,7 @@ function coletivasRenderEditor(el, datas){
   }
   const tabs = datas.map(d => {
     const k = coletivasDateKey(d), n = (coletivasData[k] || []).length;
-    return '<button type="button" class="cl-tab' + (k === coletivasDiaSel ? ' on' : '') + (k === hojeKey ? ' hoje' : '') + '" onclick="coletivasSelDia(\'' + k + '\')"><b>' + COLETIVAS_DOW_LABEL[d.getDay()].slice(0,3) + '</b><span>' + String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0') + '</span>' + (n ? '<i>' + n + '</i>' : '') + '</button>';
+    return '<button type="button" class="cl-tab' + (k === coletivasDiaSel ? ' on' : '') + (k === hojeKey ? ' hoje' : '') + '" onclick="coletivasSelDia(\'' + k + '\')" ondragover="coletivasTabOver(event)" ondragleave="this.classList.remove(\'drop\')" ondrop="coletivasTabDrop(event,\'' + k + '\')"><b>' + COLETIVAS_DOW_LABEL[d.getDay()].slice(0,3) + '</b><span>' + String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0') + '</span>' + (n ? '<i>' + n + '</i>' : '') + '</button>';
   }).join('');
   const d = datas[keys.indexOf(coletivasDiaSel)];
   const blocos = coletivasData[coletivasDiaSel] || [];
@@ -4121,17 +4212,20 @@ function renderColetivasBloco(dia, i, b, total){
     '<button type="button" class="cl-ib x" onclick="coletivasRemoverEx(' + q + ',' + j + ')" title="Remover">×</button></div>').join('');
   const recOn = coletivasRec.has(b.id), resumo = '<div class="cl-sum" onclick="coletivasRecolher(\'' + b.id + '\')">' + (b.exercicios || []).filter(e => e.nome).length + ' exerc. · ' + escAttr((b.exercicios || []).filter(e => e.nome).slice(0, 4).map(e => e.nome).join(', ')) + (((b.exercicios || []).length > 4) ? '…' : '') + '</div>';
   return '<div class="cl-bloco' + (isC ? ' cond' : '') + (recOn ? ' rec' : '') + '"' + (cor ? ' data-cor style="--cc:' + cor + '"' : '') + ' ondragover="coletivasDragOver(event)" ondragleave="coletivasBlLeave(this)" ondrop="coletivasDrop(event,' + q + ',' + i + ')">' +
-    '<div class="cl-bhd"><span class="cl-n" draggable="true" ondragstart="coletivasDragStart(event,' + q + ',' + i + ')" title="Arraste para reordenar">' + (i + 1) + '</span><button type="button" class="cl-ib cl-rec" onclick="coletivasRecolher(\'' + b.id + '\')" title="' + (coletivasRec.has(b.id) ? 'Expandir bloco' : 'Recolher bloco') + '">' + (coletivasRec.has(b.id) ? '▸' : '▾') + '</button>' +
-    '<select onchange="coletivasSetBloco(' + q + ',\'tipo\',this.value)"><option value="normal"' + (!isC ? ' selected' : '') + '>🏋️ Normal</option><option value="condicionamento"' + (isC ? ' selected' : '') + '>🔥 Condicionamento</option></select>' +
-    (!isC ? '<input type="text" class="cl-nome" placeholder="Nome do bloco (Aquecimento, Parte principal, Finisher…)" value="' + escAttr(b.nome || '') + '" oninput="coletivasSetBloco(' + q + ',\'nome\',this.value)"/>' : '<span style="flex:1"></span>') +
-    (!isC ? '<label class="cl-conj"><input type="checkbox"' + (b.conjugado ? ' checked' : '') + ' onchange="coletivasSetBloco(' + q + ',\'conjugado\',this.checked)"/>Conj.</label>' + (b.conjugado ? '<input type="text" class="cl-exs" placeholder="Séries" title="Séries do conjugado" value="' + escAttr(b.series || '') + '" oninput="coletivasSetBloco(' + q + ',\'series\',this.value)"/>' : '') : '') +
-    (!isC ? '<button type="button" class="cl-ib cl-colb" onclick="coletivasSetColuna(' + q + ')" title="' + (colPersEhUnico(b) ? 'Em coluna própria. Clique para empilhar com os blocos curtos' : 'Empilhado. Clique para deixar em coluna própria') + '">' + (colPersEhUnico(b) ? '▮' : '▤') + '</button>' : '') +
-    '<button type="button" class="cl-ib cl-tv' + (b.tv === false ? '' : ' on') + '" onclick="coletivasToggleTv(' + q + ',' + i + ')" title="' + (b.tv === false ? 'Fora da TV. Clique para mostrar na TV' : 'Aparece na TV. Clique para esconder da TV') + '">📺</button>' +
-    '<button type="button" class="cl-ib' + (b.cron ? ' on' : '') + '" onclick="coletivasToggleCron(' + q + ')" title="Cronômetro deste bloco na TV (intervalos ou contínuo)">⏱</button>' +
-    '<button type="button" class="cl-ib cl-cor"' + (cor ? ' style="--cc:' + cor + '"' : '') + ' onclick="coletivasPaleta(' + q + ')" title="Cor do bloco"></button>' +
-    '<button type="button" class="cl-ib" onclick="coletivasDupBloco(' + q + ')" title="Duplicar bloco">⧉</button><button type="button" class="cl-ib x" onclick="coletivasRemoverBloco(' + q + ')" title="Remover bloco">×</button></div>' + resumo + pal + cr +
+    '<div class="cl-bhd"><span class="cl-n" draggable="true" ondragstart="coletivasDragStart(event,' + q + ',' + i + ')" title="Arraste para reordenar (pode soltar em outro dia)">' + (i + 1) + '</span><button type="button" class="cl-ib cl-rec" onclick="coletivasRecolher(\'' + b.id + '\')" title="' + (coletivasRec.has(b.id) ? 'Expandir bloco' : 'Recolher bloco') + '">' + (coletivasRec.has(b.id) ? '▸' : '▾') + '</button>' +
+    (!isC ? '<input type="text" class="cl-nome" placeholder="Nome do bloco" value="' + escAttr(b.nome || '') + '" oninput="coletivasSetBloco(' + q + ',\'nome\',this.value)"/>' : '<span class="cl-nome cl-cond-t">🔥 Condicionamento</span>') +
+    '<span class="cl-st">' + (b.conjugado ? '<i title="Conjugado">Conj' + (b.series ? ' ' + escAttr(b.series) + '×' : '') + '</i>' : '') + (b.tv === false ? '<i title="Fora da TV">📺✕</i>' : '') + (b.cron ? '<i title="Tem cronômetro">⏱</i>' : '') + '</span>' +
+    '<details class="cl-bm"><summary class="cl-ib" title="Opções do bloco">⋯</summary><div class="cl-bm-m">' +
+    '<div class="cl-bm-r"><select onchange="coletivasSetBloco(' + q + ',\'tipo\',this.value)"><option value="normal"' + (!isC ? ' selected' : '') + '>🏋️ Normal</option><option value="condicionamento"' + (isC ? ' selected' : '') + '>🔥 Condicionamento</option></select>' +
+    (!isC ? '<label class="cl-conj"><input type="checkbox"' + (b.conjugado ? ' checked' : '') + ' onchange="coletivasSetBloco(' + q + ',\'conjugado\',this.checked)"/>Conj.</label>' + (b.conjugado ? '<input type="text" class="cl-exs" placeholder="Séries" title="Séries do conjugado" value="' + escAttr(b.series || '') + '" oninput="coletivasSetBloco(' + q + ',\'series\',this.value)"/>' : '') : '') + '</div>' +
+    '<div class="cl-bm-r">' +
+    '<button type="button" class="cl-ib cl-tv' + (b.tv === false ? '' : ' on') + '" onclick="coletivasToggleTv(' + q + ',' + i + ')" title="' + (b.tv === false ? 'Fora da TV. Clique para mostrar' : 'Aparece na TV. Clique para esconder') + '">📺 TV</button>' +
+    '<button type="button" class="cl-ib' + (b.cron ? ' on' : '') + '" onclick="coletivasToggleCron(' + q + ')" title="Cronômetro deste bloco na TV">⏱ Cron.</button>' +
+    '<button type="button" class="cl-ib cl-cor"' + (cor ? ' style="--cc:' + cor + '"' : '') + ' onclick="coletivasPaleta(' + q + ')" title="Cor do bloco">Cor</button>' +
+    '<button type="button" class="cl-ib" onclick="coletivasDupBloco(' + q + ')" title="Duplicar bloco">⧉ Duplicar</button></div></div></details>' +
+    '<button type="button" class="cl-ib x" onclick="coletivasRemoverBloco(' + q + ')" title="Remover bloco">×</button></div>' + resumo + pal + cr +
     (isC ? '<div class="cl-row2"><input type="text" placeholder="Formato (ex.: AMRAP 15min, EMOM 12min)" value="' + escAttr(b.formato || '') + '" oninput="coletivasSetBloco(' + q + ',\'formato\',this.value)"/><input type="text" placeholder="Materiais" value="' + escAttr(b.materiais || '') + '" oninput="coletivasSetBloco(' + q + ',\'materiais\',this.value)"/></div>' : exs + '<button type="button" class="cl-addex" onclick="coletivasAddEx(' + q + ')">＋ exercício</button><button type="button" class="cl-addex" onclick="coletivasAddVarios(' + q + ')">📂 vários</button>') +
-    '<textarea class="cl-ta" data-min="' + (isC ? 110 : 44) + '" placeholder="' + (isC ? 'Descreva o treino completo: rounds, movimentos, cargas, tempos, variações, escalas…' : 'Descrição, instruções, cargas, observações do bloco (aparece para o aluno)…') + '" oninput="coletivasAuto(this);coletivasSetBloco(' + q + ',\'detalhes\',this.value)">' + escAttr(b.detalhes || '') + '</textarea></div>';
+    '<textarea class="cl-ta" data-min="' + (isC ? 90 : 30) + '" placeholder="' + (isC ? 'Descreva o treino completo: rounds, movimentos, cargas, tempos, variações, escalas…' : 'Descrição / observações (aparece p/ o aluno)') + '" oninput="coletivasAuto(this);coletivasSetBloco(' + q + ',\'detalhes\',this.value)">' + escAttr(b.detalhes || '') + '</textarea></div>';
 }
 const COLETIVAS_CORES = ['#1A9E72','#3580D8','#D45828','#C23B5A','#8A5CD0','#D9A21B','#2A9DB5','#6B7280'];
 let coletivasPalAberta = null, coletivasCronAberta = null, coletivasRec = new Set();
@@ -4147,8 +4241,31 @@ function coletivasPaleta(dia, i){ const b = coletivasData[dia][i]; coletivasPalA
 function coletivasSetCor(dia, i, cor){ const b = coletivasData[dia][i]; if (cor) b.cor = cor; else delete b.cor; coletivasPalAberta = null; renderColetivas(); coletivasMarcarSujo(); }
 function coletivasToggleTv(dia, i){ const b = coletivasData[dia][i]; if (b.tv === false) delete b.tv; else b.tv = false; renderColetivas(); coletivasMarcarSujo(); }
 let coletivasDrag = null;
-document.addEventListener('dragend', function(){ coletivasDrag = null; coletivasDragEx = null; try { coletivasLimpaDrop(); } catch (x) {} });
-function coletivasDragStart(e, dia, i){ coletivasDrag = { dia: dia, i: i }; try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'bloco'); const bl = e.target.closest('.cl-bloco'); if (bl) e.dataTransfer.setDragImage(bl, 20, 20); } catch (x) {} }
+document.addEventListener('dragend', function(){ coletivasDrag = null; coletivasDragEx = null; try { coletivasLimpaDrop(); } catch (x) {} document.querySelectorAll('.cl-dragging').forEach(x => x.classList.remove('cl-dragging')); document.body.classList.remove('cl-arrastando'); });
+document.addEventListener('dragover', function(e){
+  if (!coletivasDrag && !coletivasDragEx) return;
+  const M = 80, V = Math.min(26, 8 + Math.max(0, e.clientY < M ? M - e.clientY : e.clientY > innerHeight - M ? e.clientY - (innerHeight - M) : 0) / 3);
+  const dy = e.clientY < M + 40 ? -V : (e.clientY > innerHeight - M ? V : 0); if (!dy) return;
+  let n = e.target && e.target.closest ? e.target : null;
+  while (n && n !== document.body) { if (n.scrollHeight > n.clientHeight + 2 && /(auto|scroll)/.test(getComputedStyle(n).overflowY)) { n.scrollTop += dy; return; } n = n.parentElement; }
+  window.scrollBy(0, dy);
+});
+let coletivasUndo = [];
+function coletivasSnap(){ coletivasUndo.push(JSON.stringify(coletivasData)); if (coletivasUndo.length > 20) coletivasUndo.shift(); }
+function coletivasDesfazer(){ const t = coletivasUndo.pop(); if (!t) { notify('Nada para desfazer.'); return; } coletivasData = JSON.parse(t); renderColetivas(); coletivasMarcarSujo(); notify('↩ Movimento desfeito.'); }
+document.addEventListener('keydown', function(e){
+  if (!(e.ctrlKey || e.metaKey) || e.shiftKey || String(e.key).toLowerCase() !== 'z') return;
+  const t = e.target; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
+  const pg = document.getElementById('page-coletivas'); if (!pg || !pg.offsetParent || !coletivasUndo.length) return;
+  e.preventDefault(); coletivasDesfazer();
+});
+function coletivasTabOver(e){ if (!coletivasDrag) return; e.preventDefault(); e.currentTarget.classList.add('drop'); }
+function coletivasTabDrop(e, k){
+  e.preventDefault(); e.currentTarget.classList.remove('drop'); const d = coletivasDrag; coletivasDrag = null; coletivasLimpaDrop();
+  if (!d || d.dia === k) return; const m = coletivasData[d.dia].splice(d.i, 1)[0]; (coletivasData[k] = coletivasData[k] || []).push(m);
+  coletivasDiaSel = k; renderColetivas(); coletivasMarcarSujo(); notify('Bloco movido para ' + k.split('-').reverse().slice(0, 2).join('/') + ' · Ctrl+Z desfaz');
+}
+function coletivasDragStart(e, dia, i){ coletivasSnap(); coletivasDrag = { dia: dia, i: i }; const el0 = e.target.closest('.cl-bloco'); setTimeout(() => { if (el0) el0.classList.add('cl-dragging'); document.body.classList.add('cl-arrastando'); }, 0); try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'bloco'); const bl = e.target.closest('.cl-bloco'); if (bl) e.dataTransfer.setDragImage(bl, 20, 20); } catch (x) {} }
 function coletivasLimpaDrop(){ document.querySelectorAll('.cl-bloco.drop,.cl-bloco.drop-b,.cl-bloco.drop-a,.cl-ex.ex-b,.cl-ex.ex-a').forEach(x => x.classList.remove('drop', 'drop-b', 'drop-a', 'ex-b', 'ex-a')); }
 function coletivasBlLeave(el){ el.classList.remove('drop', 'drop-b', 'drop-a'); }
 function coletivasDragOver(e){
@@ -4167,7 +4284,7 @@ function coletivasDrop(e, dia, j){
   if (k !== d.i) { renderColetivas(); coletivasMarcarSujo(); }
 }
 let coletivasDragEx = null;
-function coletivasExStart(e, dia, i, j){ coletivasDragEx = { dia: dia, i: i, j: j }; try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'ex'); const r = e.target.closest('.cl-ex'); if (r) e.dataTransfer.setDragImage(r, 10, 10); } catch (x) {} }
+function coletivasExStart(e, dia, i, j){ coletivasSnap(); const el0 = e.target.closest('.cl-ex'); setTimeout(() => { if (el0) el0.classList.add('cl-dragging'); document.body.classList.add('cl-arrastando'); }, 0); coletivasDragEx = { dia: dia, i: i, j: j }; try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'ex'); const r = e.target.closest('.cl-ex'); if (r) e.dataTransfer.setDragImage(r, 10, 10); } catch (x) {} }
 function coletivasExOver(e){ if (!coletivasDragEx) return; e.preventDefault(); e.stopPropagation(); const r = e.currentTarget, rc = r.getBoundingClientRect(), a = (e.clientY - rc.top) > rc.height / 2; coletivasLimpaDrop(); r.classList.add(a ? 'ex-a' : 'ex-b'); }
 function coletivasExLeave(el){ el.classList.remove('ex-a', 'ex-b'); }
 function coletivasExDrop(e, dia, i, j){
@@ -4849,7 +4966,7 @@ function personalPubRender(){
 }
 
 // ══ v59: Início (dashboard), barra superior, Notas, abas da Configuração, Aparência ══
-var MOVH_VER = 'v72.4 · 22/12';
+var MOVH_VER = 'v72.9 · 23/12';
 function verAplicar(){ const e = document.querySelector('.sb-ver'); if (e) e.textContent = MOVH_VER; }
 
 // ── Visual (Rubro-Negro translúcido | Clean | Clássico) e tema ──
@@ -5261,7 +5378,7 @@ function pfComparacaoHTML(o){
 
 function pfChipsCompactos(vol, abrev){
   vol = vol || {};
-  return PF_MUSCULOS.filter(m => !m.opc || (vol[m.k]||0) > 0).map(m => { const n = vol[m.k]||0, min = m.volMin || 10, max = m.volMax || 20;
+  return PF_MUSCULOS.filter(m => !m.opc || (vol[m.k]||0) > 0).map(m => { const n = vol[m.k]||0, min = pfMinF(m), max = m.volMax || 20;
     const c = n === 0 ? 'z' : (n < min ? 'b' : (n > max ? 'a' : 'ok')), ic = n === 0 ? '✕' : (n < min ? '↓' : (n > max ? '↑' : '✓'));
     return '<span class="an-chip '+c+'" title="'+escAttr(m.k)+': '+n+' séries/sem (meta '+min+'–'+max+')">'+escAttr(abrev ? m.k.slice(0,3) : m.k)+' '+n+' '+ic+'</span>'; }).join('');
 }
@@ -5284,7 +5401,13 @@ function pfAnaliseHTML(o){
   </details>`;
 }
 // Alertas do Quadro (mesmas regras da Próxima fase, sobre o que está na tela)
+let _pfFase='';
+// Meta mínima de séries/sem: na fase de Adaptação (iniciante/retorno) o piso cai 40% (mín. 6). Fora dela, vale volMin.
+function pfMinF(m){const b=m.volMin||10;return _pfFase==='adaptacao'?Math.max(6,Math.round(b*0.6)):b;}
+// Descanso aceito: compostos 1'30–3', isoladores 45–90s (Schoenfeld 2016). Fora da faixa (ou vazio) é sinalizado.
+function pfRestOk(nome,rest){const r=parseRestSegundos(rest);if(!r)return false;return pfEhComposto(nome)?(r>=90&&r<=180):(r>=45&&r<=90);}
 function kbAnaliseDados(sem){
+  _pfFase=sem.fase||'';
   const vol = pfVolume(sem), alertas = [];
   const zero = PF_MUSCULOS.filter(m => !m.opc && (vol[m.k]||0) === 0).map(m => m.k);
   if (zero.length) alertas.push({t:'av', v:1, x:'Volume ZERO (sem séries): '+zero.join(' · ')+' — verifique se é intencional'});
@@ -5300,16 +5423,22 @@ function kbAnaliseDados(sem){
     });
     if(rep.length)alertas.push({t:'av',x:'Corrida/condicionamento IGUAL entre fases (sem progressão) em: '+rep.slice(0,4).join(', ')+(rep.length>4?'…':'')+' — defina o modelo (intervalado, contínuo, fartlek...) e ligue a progressão'});
   })();
-  const baixo = PF_MUSCULOS.filter(m => { const n = vol[m.k]||0; const min = m.volMin || 10; return (n === 0 && !m.opc) || (n > 0 && n < min); }).map(m => { const n = vol[m.k]||0; const min = m.volMin || 10; return n === 0 ? m.k+' volume ZERO — verifique se é intencional' : m.k+' '+n+'/'+min; });
+  const baixo = PF_MUSCULOS.filter(m => { const n = vol[m.k]||0; const min = pfMinF(m); return (n === 0 && !m.opc) || (n > 0 && n < min); }).map(m => { const n = vol[m.k]||0; const min = pfMinF(m); return n === 0 ? m.k+' volume ZERO — verifique se é intencional' : m.k+' '+n+'/'+min; });
   if (baixo.length) alertas.push({t:'av', v:1, x:'Volume abaixo do mínimo por grupamento: '+baixo.join(' · ')});
   pfRazoes(sem).forEach(x => alertas.push({t:'av', x}));
+  (function(){ // frequência: grupo com volume relevante concentrado em 1 só dia (2×/sem rende mais que 1× — Schoenfeld 2016)
+    if ((sem.dias||[]).length < 3) return;
+    const dias = {}, tot = pfVolume(sem, true);
+    (sem.dias||[]).forEach(d => { const v = pfVolume({dias:[d]}, true); Object.keys(v).forEach(k => { if (v[k] > 0) dias[k] = (dias[k]||0) + 1; }); });
+    const f1 = PF_MUSCULOS.filter(m => !m.opc && (tot[m.k]||0) >= 6 && (dias[m.k]||0) === 1).map(m => m.k);
+    if (f1.length) alertas.push({t:'av', x:'Frequência 1×/semana em: ' + f1.join(', ') + ' — dividir o volume em 2 dias costuma render mais (avaliar se é intencional)'});
+  })();
   const fora = [];
   (sem.dias||[]).forEach(d => (d.blocos||[]).forEach(b => { if (b.id !== 'pri') return; (b.exercicios||[]).forEach(e => {
     if (!e.nome) return;
-    const alvo = pfEhComposto(e.nome) ? 120 : 60;
-    if (parseRestSegundos(e.rest) !== alvo) fora.push(e.nome);
+    if (!pfRestOk(e.nome, e.rest)) fora.push(e.nome);
   }); }));
-  if (fora.length) alertas.push({t:'av', fix:'rest', sid:sem.id, btn:"Ajustar descanso", x:"Descanso fora do padrão (compostos 2', isoladores 1') em "+fora.length+': '+fora.slice(0,3).join(', ')+(fora.length>3?'…':''), dica:fora.join(', ')});
+  if (fora.length) alertas.push({t:'av', fix:'rest', sid:sem.id, btn:"Ajustar descanso", x:"Descanso fora da faixa (compostos 1'30–3', isoladores 45–90s) em "+fora.length+': '+fora.slice(0,3).join(', ')+(fora.length>3?'…':''), dica:fora.join(', ')});
   const semRegra = (sem.dias||[]).filter(d => { const b = pfBlocoPrincipal(d); return b && !/progress[aã]o dupla/i.test(b.obs||''); }).map(d => d.nome || 'Dia');
   if (semRegra.length) alertas.push({t:'av', fix:'regra', sid:sem.id, btn:'Aplicar regra', x:'Bloco principal sem a regra de RIR/progressão dupla na obs: '+semRegra.join(', '), dica:'Acrescenta à obs do bloco principal: '+REGRA_BASE});
   const db = (typeof mbAlunoSelecionadoId !== 'undefined' && mbAlunoSelecionadoId) ? _kbDb[mbAlunoSelecionadoId] : null;
@@ -5388,18 +5517,17 @@ function kbColsHTML(sem){
       body+=`<div class="kb-grupo" ondragover="kbDragOver(event)" ondrop="kbDropNoGrupo(event,'${d.id}',${bi})">
         <div class="kb-grupo-hd" draggable="true" ondragstart="kbDragStartBloco(event,'${d.id}',${bi})">
           <input type="checkbox" class="sel-cb" ${(exs.length&&exs.every(e=>_bkSel.has(e)))?'checked':''} title="Selecionar o bloco inteiro" onclick="event.stopPropagation()" onchange="bkBloco('${d.id}',${bi},this.checked)"/>
-          <span class="kb-drag-h" title="Arraste para reordenar o bloco">⋮⋮</span>
           <div class="bdot" style="border-left-color:${b.cor||'var(--P)'}"></div>
           <input class="kb-grupo-nome" value="${escAttr(b.nome||'Bloco')}" oninput="setBl('${d.id}',${bi},'nome',this.value)" onclick="event.stopPropagation()"/>
           ${d.blocos.length>2?`<button class="kb-rm-bloco" onclick="event.stopPropagation();kbRmBloco('${d.id}',${bi})" title="Remover bloco">×</button>`:''}
         </div>
-        ${isCon?kbCondFields(d.id,bi,b):''}
+        ${isCon?kbCondFields(d.id,bi,b)+kbCondExs(d.id,bi,b):''}
         ${exs.length?kbRenderExGrupo(d.id,bi,exs,b.conjGroups):(isCon?'':'<div class="kb-vazio">Sem exercícios ainda.</div>')}
-        <div style="display:flex;gap:4px">
+        ${isCon?(b.tipo==='MetCon'?`<div style="display:flex;gap:4px"><button class="kb-add" style="flex:1" onclick="kbMcAdd('${d.id}',${bi})">+ exercício</button></div>`:''):`<div style="display:flex;gap:4px">
           <button class="kb-add" style="flex:1" onclick="kbAddEx('${d.id}',${bi})">+ exercício</button>
           <button class="kb-add kb-add-sec" style="flex:1" onclick="addExVarios('${d.id}',${bi})" title="Vários de uma vez">📂 vários</button>
           <button class="kb-add kb-add-sec" style="flex:1;color:var(--Pd);border-color:var(--P)" onclick="kbAddCJPar('${d.id}',${bi})">🔗 conjugado</button>
-        </div>
+        </div>`}
       </div>`;
     });
     body+=`<button class="kb-add kb-add-bloco" onclick="kbAddBloco('${d.id}')">+ novo bloco</button>`;
@@ -5411,7 +5539,7 @@ function kbColsHTML(sem){
         <select class="kb-dow" onchange="setDF('${d.id}','diaSemana',this.value)" title="Dia real da semana em que este treino aparece para o aluno">${['','Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'].map(x=>`<option value="${x}"${(d.diaSemana||'')===x?' selected':''}>${x?x.slice(0,3):'dia?'}</option>`).join('')}</select>
         <button class="kb-edit-btn" onclick="dupDia('${sid}','${d.id}')" title="Duplicar este dia">⧉</button>
         <button class="kb-edit-btn" onclick="nav('${d.id}')" title="Editar este dia por completo (progressão automática, dia da semana, fase...)">✎</button>
-      <div class="kb-col-foot" id="kb-foot-${d.id}" title="Tempo previsto = execução das séries (3 s por repetição ou o tempo da isometria) + descanso + 15 s de preparo por exercício. Conjugado: um descanso por rodada.">${totalEx} exercício${totalEx!==1?'s':''} · ⏱️ ~${minutos} min</div>
+      <div class="kb-col-foot" id="kb-foot-${d.id}" title="Tempo previsto = execução das séries (3 s por repetição ou o tempo da isometria) + descanso + 15 s de preparo por exercício. Conjugado: um descanso por rodada.">${totalEx} ex · ⏱ ~${minutos} min</div>
       </div>
       <div class="kb-col-body">${body}</div>
     </div>`;
@@ -5607,8 +5735,7 @@ function renderKanbanSemanaUm(sid){
       <div class="kb-ttl"><span class="pg-title">🗂️ ${escAttr(sem.nome)}</span><span class="kb-resumo">${escAttr(((kbAnaliseDados(sem).ctx||[]).find(r=>r[0]==='Treino')||[])[1]||'')}</span></div>
       <div style="display:flex;gap:6px;flex-shrink:0"><button class="btn bs bs-btn" style="font-size:11px;padding:6px 12px" onclick="bsAbrir('${sid}')" title="Reaproveitar um dia de outro treino ou aluno">📚 Sessões</button><button class="btn bs kb-foco-btn" style="font-size:11px;padding:6px 12px" onclick="kbToggleFoco()" title="Esconde o menu lateral para caber mais colunas (só neste Quadro)">⛶ Foco</button><details class="pb-more"><summary class="btn bs" style="font-size:11px;padding:6px 12px" title="Mais ações da fase">⋯</summary><div class="pb-pop"><button class="pb-btn" style="justify-content:flex-start" onclick="mbAbrirColarTreino('${sid}')" title="Cola um treino em texto (Treino A / nome do exercício / 3x reps) e ele vira dias novos automaticamente">📋 Colar treino</button><button class="pb-btn" style="justify-content:flex-start" onclick="mbCopiarParaDocs('${sid}')" title="Copia a semana como tabela colorida para colar no Google Docs">📄 Copiar p/ Docs</button><button class="pb-btn" style="justify-content:flex-start" onclick="mbModeloChegada('${sid}')" title="Adiciona o dia 'Treino de chegada': mobilidade, 1 exercício por padrão de movimento e 8 min leves. Semana 1 = repetir; a carga sobe a partir da semana 2">🆕 Treino de chegada</button></div></details></div>
     </div>
-    ${kbDadosHTML()}
-    <div id="kb-analise-wrap">${kbAnaliseHTML(sem)}</div>
+    <div class="kb-barra">${kbDadosHTML()}<div id="kb-analise-wrap">${kbAnaliseHTML(sem)}</div></div>
     <div class="kb-board" style="--kbn:${sem.dias.length}">${cols}<div class="kb-col kb-col-novo" onclick="kbAddDia('${sid}')">
       <span style="font-size:20px">+</span><span style="font-size:11px;font-weight:700">Novo dia</span>
     </div></div>`;
@@ -6002,7 +6129,7 @@ function kbAtualizarFooter(did){
   const foot=document.getElementById('kb-foot-'+did);
   if(!foot)return;
   const{totalEx,minutos}=kbEstimarDia(d);
-  foot.textContent=`${totalEx} exercício${totalEx!==1?'s':''} · ⏱️ ~${minutos} min`;
+  foot.textContent=`${totalEx} ex · ⏱ ~${minutos} min`;
   kbAnaliseRefresh();
 }
 function kbCard(did,bi,i,ex){
@@ -6015,13 +6142,40 @@ function kbCard(did,bi,i,ex){
     ondrop="kbDropOnCard(event,'${did}',${bi},${i})"
     onclick="kbCardClick(event,'${did}',${bi},${i})">
     <input type="checkbox" class="sel-cb" ${sel?'checked':''} onclick="event.stopPropagation()" onchange="bkTogKb('${did}',${bi},${i},this.checked,this)"/>
-    <span class="kb-drag-h" onclick="event.stopPropagation()">⋮⋮</span>
     <div class="kb-card-txt">
       <div class="kb-card-n">${escAttr(ex.nome||'— clique pra escolher —')}</div>
-      ${badge?`<div class="kb-card-b">${badge}</div>`:''}
+      ${badge?`<div class="kb-card-b" title="Clique para editar séries × reps e descanso aqui mesmo" onclick="kbPopSR(event,'${did}',${bi},${i})">${badge}</div>`:''}
     </div>
   </div>`;
 }
+function kbCondExs(did,bi,b){
+  const l=b.metconExs||[];if(!l.length)return '';
+  return l.map((e,j)=>`<div class="kb-card kb-mc" onclick="event.stopPropagation()">
+    <input class="kb-mc-n" list="ex-datalist" value="${escAttr(e.nome||'')}" placeholder="Exercício" oninput="kbMcSet('${did}',${bi},${j},'nome',this.value)"/>
+    <button type="button" class="kb-mc-b" onclick="mvAbrirParaInput(this.previousElementSibling)" title="Escolher no banco">📂</button>
+    <input class="kb-mc-r" value="${escAttr(e.reps||'')}" placeholder="10 · 30s · 200m" oninput="kbMcSet('${did}',${bi},${j},'reps',this.value)"/>
+    <button type="button" class="kb-mc-b" onclick="kbMcRm('${did}',${bi},${j})" title="Remover">×</button></div>`).join('');
+}
+function kbMcAdd(did,bi){const b=fBloco(did,bi);if(!b)return;kbSnap(did);(b.metconExs=b.metconExs||[]).push({nome:'',url:'',reps:''});kbRefresh(did);setTimeout(()=>{const c=document.querySelectorAll('.kb-col[data-did="'+did+'"] .kb-grupo')[bi];const n=c&&c.querySelectorAll('.kb-mc-n');if(n&&n.length)n[n.length-1].focus();},60);}
+function kbMcSet(did,bi,j,f,v){const b=fBloco(did,bi),e=b&&b.metconExs&&b.metconExs[j];if(!e)return;e[f]=v;if(f==='nome'){const u=(typeof getUrl==='function')?getUrl(v):'';if(u)e.url=u;}kbAnaliseRefresh();}
+function kbMcRm(did,bi,j){const b=fBloco(did,bi);if(!b||!b.metconExs)return;kbSnap(did);b.metconExs.splice(j,1);kbRefresh(did);}
+function kbPopFechar(){const p=document.getElementById('kb-pop');if(p)p.remove();}
+function kbPopSR(ev,did,bi,i){
+  if(document.body.classList.contains('sel-mode'))return;
+  ev.stopPropagation();const b=fBloco(did,bi),ex=b&&b.exercicios&&b.exercicios[i];if(!ex)return;
+  kbPopFechar();const bd=ev.currentTarget,r=bd.getBoundingClientRect();let snap=false;
+  const p=document.createElement('div');p.id='kb-pop';p.className='kb-pop';
+  p.innerHTML='<label>Séries × reps<input id="kbp-s" value="'+escAttr(ex.series||'')+'" placeholder="3×12"/></label><label>Descanso<input id="kbp-r" value="'+escAttr(ex.rest||'')+'" placeholder="1\'30"/></label><button type="button" class="btn bs" title="Abrir a edição completa">›</button>';
+  document.body.appendChild(p);
+  p.style.left=Math.max(6,Math.min(r.left,innerWidth-270))+'px';p.style.top=(r.bottom+6+70>innerHeight?Math.max(6,r.top-76):r.bottom+6)+'px';
+  const ed=function(f,v){if(!snap){kbSnap(did);snap=true;}setEx(did,bi,i,f,v);bd.textContent=ex.series?(ex.rest?ex.series+' · '+ex.rest:ex.series):'';kbAtualizarFooter(did);};
+  p.querySelector('#kbp-s').oninput=function(){ed('series',this.value);};
+  p.querySelector('#kbp-r').oninput=function(){ed('rest',this.value);};
+  p.querySelector('button').onclick=function(){kbPopFechar();kbAbrirModalEx(did,bi,i);};
+  p.onkeydown=function(e){if(e.key==='Enter'||e.key==='Escape'){e.preventDefault();kbPopFechar();}};
+  p.querySelector('#kbp-s').focus();p.querySelector('#kbp-s').select();
+}
+document.addEventListener('mousedown',function(e){const p=document.getElementById('kb-pop');if(p&&!p.contains(e.target))p.remove();});
 function kbCardClick(ev,did,bi,i){if(document.body.classList.contains('sel-mode')){const cb=ev.currentTarget.querySelector('.sel-cb');if(cb){cb.checked=!cb.checked;bkTogKb(did,bi,i,cb.checked,cb);}return;}kbAbrirModalEx(did,bi,i);}
 function bkTogKb(did,bi,i,on,el){bkTog(did,bi,i,on);const c=el&&el.closest('.kb-card');if(c)c.classList.toggle('sel',!!on);}
 function kbAddEx(did,bi){
@@ -6053,7 +6207,7 @@ function kbFix(tipo, sid){
   if (tipo === 'rest' || tipo === 'todos') (sem.dias||[]).forEach(d => (d.blocos||[]).forEach(b => { if (b.id !== 'pri') return; (b.exercicios||[]).forEach(e => {
     if (!e.nome) return;
     const alvo = pfEhComposto(e.nome) ? 120 : 60;
-    if (parseRestSegundos(e.rest) !== alvo) { e.rest = alvo === 120 ? "2'" : "1'"; nRest++; }
+    if (!pfRestOk(e.nome, e.rest)) { e.rest = alvo === 120 ? "2'" : "1'"; nRest++; }
   }); }));
   if (tipo === 'regra' || tipo === 'todos') (sem.dias||[]).forEach(d => { const b = pfBlocoPrincipal(d); if (b && !/progress[aã]o dupla/i.test(b.obs||'')) { b.obs = (b.obs ? b.obs.replace(/\s+$/,'') + ' · ' : '') + REGRA_BASE; nRegra++; } });
   if (!nRest && !nRegra) { _kbUndo.pop(); notify('Nada para ajustar.'); return; }
@@ -13563,8 +13717,10 @@ function pfVolume(sem, soDiretas){
   (sem.dias||[]).forEach(d => (d.blocos||[]).forEach(b => { if (b.id === 'con') return; (b.exercicios||[]).forEach(e => {
     const mx = pfMusculosEx(e.nome), p = parseSeriesSimples(e.series);
     if (!p) return;
-    if (mx.d) v[mx.d.k] = (v[mx.d.k]||0) + p.sets;
-    if (!soDiretas) mx.s.forEach(m => { v[m.k] = (v[m.k]||0) + p.sets * 0.5; });
+    // Ativação/aquecimento não é série de trabalho: só conta o que é opcional/acessório (core, panturrilha, deltoide post.)
+    const aq = b.id === 'atv', cnt = m => !aq || m.opc;
+    if (mx.d && cnt(mx.d)) v[mx.d.k] = (v[mx.d.k]||0) + p.sets;
+    if (!soDiretas) mx.s.forEach(m => { if (cnt(m)) v[m.k] = (v[m.k]||0) + p.sets * 0.5; });
   }); }));
   return v;
 }
@@ -17302,6 +17458,7 @@ const COND_AJUSTE_FASE = { base: 1.0, intensificacao: 1.07, densidade: 1.0, delo
 // altera o que o professor digitou em série/descanso, só sugere um alvo pra
 // fase vigente do mesociclo.
 const A_VOLUME_AJUSTE_FASE = {
+  adaptacao:      { sets: -1, repMinF: 1.0,  repMaxF: 1.0,  restF: 1.0  }, // iniciante/retorno: 1 série a menos (mín. 2), RIR 3–4
   base:           { sets: 0,  repMinF: 1.0,  repMaxF: 1.0,  restF: 1.0  },
   intensificacao: { sets: 0,  repMinF: 0.85, repMaxF: 0.85, restF: 1.2  },
   densidade:      { sets: 0,  repMinF: 1.0,  repMaxF: 1.0,  restF: 0.65 },
@@ -17348,10 +17505,11 @@ function aFormatRestSegundos(totalSeg){
 function aFatorSemanaDentroFase(semanaDentroFase, duracaoSemanas, faseKey){
   duracaoSemanas = duracaoSemanas || 4;
   semanaDentroFase = Math.min(Math.max(semanaDentroFase || 1, 1), duracaoSemanas);
-  if (faseKey === 'deload' || faseKey === 'base') return { sets: 0, repF: 1.0, restF: 1.0 }; // base = progressão dupla (carga sobe pelo registro, não por fator de reps/descanso)
+  if (faseKey === 'deload' || faseKey === 'base' || faseKey === 'adaptacao') return { sets: 0, repF: 1.0, restF: 1.0 }; // base = progressão dupla (carga sobe pelo registro, não por fator de reps/descanso)
   const ultimaSemana = semanaDentroFase === duracaoSemanas && duracaoSemanas >= 3;
   if (ultimaSemana) return { sets: -1, repF: 1.08, restF: 1.10 };
   const passo = semanaDentroFase - 1; // 0 na semana 1, 1 na semana 2...
+  if (faseKey === 'densidade') return { sets: 0, repF: 1.0, restF: Math.max(0.85, 1 - passo * 0.05) }; // densidade: mesmo trabalho em menos descanso a cada semana
   return { sets: 0, repF: Math.max(0.85, 1 - passo * 0.04), restF: 1 + passo * 0.05 };
 }
 // Multiplicador leve baseado no RPE (1-10) que o aluno reportou na ÚLTIMA

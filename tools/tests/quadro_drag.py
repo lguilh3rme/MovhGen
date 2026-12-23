@@ -55,7 +55,7 @@ with sync_playwright() as p:
     u = pg.evaluate("_kbUndo.length"); pg.evaluate("()=>{kbMoverBloco(semanas[0].dias[0].id,1,semanas[0].dias[0].id,1)}")
     ck('mesmo lugar não registra', pg.evaluate("_kbUndo.length") == u)
     # 6) Análise técnica: correções automáticas
-    pg.evaluate("""()=>{const sem=semanas[0];sem.dias.forEach(d=>d.blocos.forEach(b=>{if(b.id==='pri'){b.obs='';b.exercicios=[{nome:'Agachamento Livre',series:'3',reps:'8',rest:"90s"},{nome:'Cadeira Extensora',series:'3',reps:'12',rest:"3'"}]}}));}""")
+    pg.evaluate("""()=>{const sem=semanas[0];sem.dias.forEach(d=>d.blocos.forEach(b=>{if(b.id==='pri'){b.obs='';b.exercicios=[{nome:'Agachamento Livre',series:'3',reps:'8',rest:"45s"},{nome:'Cadeira Extensora',series:'3',reps:'12',rest:"3'"}]}}));}""")
     al = pg.evaluate("kbAnaliseDados(semanas[0]).alertas.filter(a=>a.fix).map(a=>a.fix).join(',')")
     ck('alertas trazem ação (%s)' % al, 'rest' in al and 'regra' in al)
     pg.evaluate("kbFix('rest',semanas[0].id)")
