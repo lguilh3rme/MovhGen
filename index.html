@@ -301,6 +301,16 @@ html body .tb .tb-ctx .pbar{margin:0!important;flex:1 1 auto!important;min-width
 html body .tb .tb-ctx .pbar::-webkit-scrollbar{display:none}
 html body .tb .tb-ctx-b{flex:0 0 auto;margin-left:auto}
 html body .tb .tb-ctx-b::-webkit-scrollbar{display:none}
+/* v73.5 comparar no calendário */
+.pbc-cmp{margin-top:14px;padding-top:10px;border-top:1px solid var(--bd)}
+.pbc-cmp .cmp-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+#pbc-prog{margin-bottom:10px}
+#pbc-prog .kbpg{flex-wrap:nowrap}#pbc-prog .kbpg-i{flex:0 0 auto;white-space:nowrap}
+.cmp-r.ced{grid-template-columns:16px minmax(0,1.3fr) minmax(0,.9fr) 14px minmax(0,1.3fr) 54px!important;align-items:center}
+.cmp-r .v.ed{display:flex;gap:4px;min-width:0}
+.cmp-r .v.ed input{flex:1 1 0;min-width:0;width:100%;font-size:11px;padding:3px 6px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);font-family:inherit}
+.cmp-r .v.ed input:focus{outline:0;border-color:var(--P)}
+.cmp-r .ac{display:flex;gap:3px;justify-content:flex-end}.cmp-r .ac button{border:1px solid var(--bd);background:transparent;color:var(--t2);border-radius:6px;font-size:11px;padding:1px 6px;cursor:pointer}.cmp-r .ac button:hover{border-color:var(--P);color:var(--tx)}
 .kbx-tt{position:relative;display:flex;align-items:center;gap:8px;margin-bottom:.9rem}
 .kbx-tt>span{font-size:14px;flex:0 0 auto}
 .kbx-tt input{flex:1;min-width:0;font-size:15px;font-weight:600;background:transparent;border:0;border-bottom:1px dashed var(--bd);border-radius:0;padding:3px 2px;color:var(--tx)}
@@ -2999,8 +3009,8 @@ function pbarHTML(sid,did,mode){
   return `<div class="pbar" data-sid="${sid}" data-did="${did}" data-mode="${mode}">${sems}${dias}${mode==='dia'?`<button class="pb-chip" data-sid="${sid}" onclick="addDia(this.dataset.sid)" title="Adicionar dia">＋</button><button class="pb-chip" data-sid="${sid}" onclick="bsAbrir(this.dataset.sid)" title="Sessões prontas: copiar um dia de outro treino">📚</button>`:''}<span class="pb-sp"></span><button class="pb-btn${document.body.classList.contains('sel-mode')?' on':''}" onclick="selModeToggle()" title="Selecionar exercícios ou blocos para alterar em massa">☑ Em massa</button><button class="pb-btn" data-sid="${sid}" onclick="pbCalAbrir(this.dataset.sid)" title="Início, fim previsto e fases do treino do aluno (editável)">📅 Calendário</button>${mode==='kb'?'':`<button class="pb-btn" data-sid="${sid}" onclick="nav('kb-'+this.dataset.sid)">🗂️ Quadro</button>`}<details class="pb-more"><summary class="pb-btn" title="Mais opções">⋯</summary><div class="pb-pop"><button class="pb-btn" onclick="cmpAbrir()" title="Compara duas fases: o que entrou, saiu ou mudou (inclui o treino ativo do aluno)">🔍 Comparar fases</button><button class="pb-btn${mode==='kbg'?' on':''}" onclick="nav('kb-geral')" title="Todas as fases empilhadas de cima pra baixo, para comparar e ajustar">🧮 Quadro geral</button><button class="pb-btn${document.body.classList.contains('dock-open')?' on':''}" onclick="toggleDock()">📱 Como aluno</button><button class="pb-btn" onclick="nav('config')" title="Editor clássico (Configuração)">⚙️ Editor clássico</button></div></details>${(typeof mbProtoCarregadoId!=='undefined'&&mbProtoCarregadoId)?(_mbProtoAtivo?'<span class="pb-badge pb-ativo">🟢 No app'+(mbProtoDataInicio?' · '+mbPeriodoTxt(mbProtoDataInicio,{fimPrevisto:mbProtoFim,semanas:semanas}):'')+'</span>':mbBadgeProto(_mbProtoEstado, mbProtoDataInicio)+'<button class="pb-btn pf-prox" onclick="mbPublicarCarregado()" title="O aluno passa a ver este treino no app (o atual vai para o histórico)">🚀 Publicar para o aluno</button>'):''}${(typeof mbProtoCarregadoId!=='undefined'&&mbProtoCarregadoId&&_mbProtoAtivo&&typeof mbAlunoSelecionadoId!=='undefined'&&mbAlunoSelecionadoId)?'<button class="pb-btn pf-prox" onclick="pbProximaFase()" title="Gera um rascunho INATIVO da próxima fase a partir do treino ativo salvo">✨ Próxima fase</button>':''}<button class="pb-btn dest${_di.k==='novo'?' vazio':''}" onclick="pbSalvarComo()" title="Onde este treino será salvo — toque para trocar">${_di.k==='novo'?'👤 Escolher destino':escAttr(_di.txt)} ▾</button><button class="pb-btn sv${_pbDirty?' dirty':''}" onclick="pbSalvar()" title="Grava no destino indicado ao lado">${_di.acao}${_pbDirty?' ●':''}</button></div>`;
 }
 // ── Comparar fases (Quadro ⋯): diff de exercícios entre duas fases (do treino aberto e/ou do treino ATIVO do aluno) ──
-var _cmp = { fontes: [], a: 0, b: 1, todos: false };
-function cmpExs(d){ const o = []; (d.blocos || []).forEach(b => { (b.exercicios || []).forEach(e => { const n = String(e.nome || '').trim(); if (n) o.push({ n: n, k: n.toLowerCase(), s: String(e.series || ''), r: String(e.rest || '') }); }); }); return o; }
+var _cmp = { fontes: [], a: 0, b: 1, todos: false, sid: '', rows: [] };
+function cmpExs(d){ const o = []; (d.blocos || []).forEach((b, bi) => { (b.exercicios || []).forEach((e, ei) => { const n = String(e.nome || '').trim(); if (n) o.push({ n: n, k: n.toLowerCase(), s: String(e.series || ''), r: String(e.rest || ''), did: d.id, bi: bi, ei: ei, bn: b.nome || '', o: e }); }); }); return o; }
 function cmpSeries(s){ const m = String(s || '').match(/^(\d+)\s*[x×]/i); return m ? parseInt(m[1], 10) : 0; }
 function cmpDiff(A, B){
   const da = (A.dias || []).map(d => ({ d: d, x: cmpExs(d) })), db = (B.dias || []).map(d => ({ d: d, x: cmpExs(d) })), usada = {}, par = [];
@@ -3015,8 +3025,8 @@ function cmpDiff(A, B){
   let nov = 0, sai = 0, alt = 0, sa = 0, sb = 0;
   const dias = par.map(p => {
     const xa = p.a ? p.a.x : [], xb = p.b ? p.b.x : [], rows = [];
-    xb.forEach(e => { const f = xa.find(z => z.k === e.k); if (!f) { nov++; rows.push({ t: 'novo', n: e.n, a: '', b: e.s }); } else if (f.s !== e.s || f.r !== e.r) { alt++; rows.push({ t: 'alt', n: e.n, a: f.s + (f.r ? ' · ' + f.r : ''), b: e.s + (e.r ? ' · ' + e.r : '') }); } else rows.push({ t: 'ig', n: e.n, a: e.s, b: e.s }); });
-    xa.forEach(e => { if (!xb.some(z => z.k === e.k)) { sai++; rows.push({ t: 'sai', n: e.n, a: e.s, b: '' }); } });
+    xb.forEach(e => { const f = xa.find(z => z.k === e.k); if (!f) { nov++; rows.push({ t: 'novo', n: e.n, a: '', b: e.s, eb: e }); } else if (f.s !== e.s || f.r !== e.r) { alt++; rows.push({ t: 'alt', n: e.n, a: f.s + (f.r ? ' · ' + f.r : ''), b: e.s + (e.r ? ' · ' + e.r : ''), eb: e, ea: f }); } else rows.push({ t: 'ig', n: e.n, a: e.s, b: e.s, eb: e, ea: f }); });
+    xa.forEach(e => { if (!xb.some(z => z.k === e.k)) { sai++; rows.push({ t: 'sai', n: e.n, a: e.s, b: '', ea: e, didB: p.b ? p.b.d.id : '' }); } });
     const s1 = xa.reduce((t, e) => t + cmpSeries(e.s), 0), s2 = xb.reduce((t, e) => t + cmpSeries(e.s), 0); sa += s1; sb += s2;
     return { na: p.a ? (p.a.d.nome || '') : '', nb: p.b ? (p.b.d.nome || '') : '', s1: s1, s2: s2, rows: rows };
   });
@@ -3025,25 +3035,58 @@ function cmpDiff(A, B){
 function cmpHTML(){
   const fa = _cmp.fontes[_cmp.a], fb = _cmp.fontes[_cmp.b];
   const opt = sel => _cmp.fontes.map((f, i) => '<option value="' + i + '"' + (i === sel ? ' selected' : '') + '>' + escAttr(f.rot) + '</option>').join('');
-  let h = '<div class="cmp-top"><b>🔍 Comparar fases</b><span class="cmp-x" onclick="cmpFechar()" title="Fechar (Esc)">✕</span></div>';
+  let h = '<div class="cmp-top"><b>🔍 Comparar fases</b><small style="color:var(--t3);font-size:11px">clique numa fase da barra acima ou escolha aqui · edite os valores do "Depois" direto na lista</small></div>';
   h += '<div class="cmp-sel"><label>Antes<select onchange="cmpSet(\'a\',this.value)">' + opt(_cmp.a) + '</select></label><span>→</span><label>Depois<select onchange="cmpSet(\'b\',this.value)">' + opt(_cmp.b) + '</select></label><label class="cmp-ck"><input type="checkbox" ' + (_cmp.todos ? 'checked' : '') + ' onchange="cmpTodos(this.checked)"> mostrar iguais</label></div>';
   if (!fa || !fb) return h + '<div class="cmp-vz">Sem fases para comparar.</div>';
+  const ed = fb.src === 'aberto' && fa !== fb;
+  _cmp.rows = [];
   const R = cmpDiff(fa.sem, fb.sem), ic = { novo: '🟢', sai: '🔴', alt: '🟡', ig: '·' };
-  h += '<div class="cmp-res"><span class="cmp-n n">+' + R.nov + ' novos</span><span class="cmp-n s">−' + R.sai + ' saíram</span><span class="cmp-n a">~' + R.alt + ' alterados</span><span class="cmp-n">séries: ' + R.sa + ' → ' + R.sb + (R.sb !== R.sa ? ' (' + (R.sb > R.sa ? '+' : '') + (R.sb - R.sa) + ')' : '') + '</span></div>';
+  h += '<div class="cmp-res"><span class="cmp-n n">+' + R.nov + ' novos</span><span class="cmp-n s">−' + R.sai + ' saíram</span><span class="cmp-n a">~' + R.alt + ' alterados</span><span class="cmp-n">séries: ' + R.sa + ' → ' + R.sb + (R.sb !== R.sa ? ' (' + (R.sb > R.sa ? '+' : '') + (R.sb - R.sa) + ')' : '') + '</span>' + (ed ? '' : '<span class="cmp-n">só leitura (fase do treino ativo)</span>') + '</div>';
   R.dias.forEach(d => {
     const rows = d.rows.filter(r => _cmp.todos || r.t !== 'ig'); if (!rows.length && d.na && d.nb) return;
     const tit = d.na && d.nb ? (d.na === d.nb ? d.na : d.na + ' → ' + d.nb) : (d.nb ? d.nb + ' (dia novo)' : d.na + ' (dia removido)');
-    h += '<section class="cmp-dia"><h4>' + escAttr(tit) + '<small>' + d.s1 + ' → ' + d.s2 + ' séries</small></h4>' + rows.map(r => '<div class="cmp-r ' + r.t + '"><span>' + ic[r.t] + '</span><span class="nm">' + escAttr(r.n) + '</span><span class="v">' + escAttr(r.a || '—') + '</span><span class="ar">→</span><span class="v">' + escAttr(r.b || '—') + '</span></div>').join('') + '</section>';
+    h += '<section class="cmp-dia"><h4>' + escAttr(tit) + '<small>' + d.s1 + ' → ' + d.s2 + ' séries</small></h4>' + rows.map(r => {
+      const k = _cmp.rows.push(r) - 1;
+      let dep = '<span class="v">' + escAttr(r.b || '—') + '</span>', ac = '';
+      if (ed && r.eb) {
+        const e = r.eb, q = "'" + e.did + "'," + e.bi + ',' + e.ei;
+        dep = '<span class="v ed"><input data-k="' + e.did + e.bi + '-' + e.ei + 's" value="' + escAttr(e.s) + '" onchange="cmpEd(' + q + ',\'series\',this.value)" title="Séries × reps"/><input data-k="' + e.did + e.bi + '-' + e.ei + 'r" value="' + escAttr(e.r) + '" onchange="cmpEd(' + q + ',\'rest\',this.value)" title="Descanso"/></span>';
+        if (r.t === 'alt') ac += '<button type="button" onclick="cmpAcao(' + k + ',\'rev\')" title="Voltar ao valor do Antes">↶</button>';
+        if (r.t === 'novo') ac += '<button type="button" onclick="cmpAcao(' + k + ',\'rm\')" title="Tirar este exercício da fase">🗑</button>';
+      }
+      if (ed && r.t === 'sai' && r.didB) ac += '<button type="button" onclick="cmpAcao(' + k + ',\'add\')" title="Trazer de volta para a fase">＋</button>';
+      return '<div class="cmp-r ' + r.t + (ed ? ' ced' : '') + '"><span>' + ic[r.t] + '</span><span class="nm">' + escAttr(r.n) + '</span><span class="v">' + escAttr(r.a || '—') + '</span><span class="ar">→</span>' + dep + '<span class="ac">' + ac + '</span></div>';
+    }).join('') + '</section>';
   });
   if (!R.nov && !R.sai && !R.alt) h += '<div class="cmp-vz">As duas fases são iguais.</div>';
   return h;
 }
-function cmpRender(){ const m = document.getElementById('cmp-modal'); if (m) m.querySelector('.cmp-box').innerHTML = cmpHTML(); }
+// edição direto da comparação (só na fase aberta no Gerador)
+function cmpDepois(){ const f = _cmp.fontes[_cmp.b]; return f && f.src === 'aberto' ? f.sem : null; }
+function cmpPos(did){ _pbDirty = true; try { pbRefreshDest(); } catch (e) {} try { kbRefresh(did); } catch (e) {} setTimeout(cmpRender, 0); }
+function cmpEd(did, bi, ei, campo, v){ kbSnap(did); setEx(did, bi, ei, campo, v); cmpPos(did); }
+function cmpAcao(k, a){
+  const r = (_cmp.rows || [])[k]; if (!r) return;
+  if (a === 'rev' && r.eb && r.ea) { const e = r.eb; kbSnap(e.did); setEx(e.did, e.bi, e.ei, 'series', r.ea.o.series || ''); setEx(e.did, e.bi, e.ei, 'rest', r.ea.o.rest || ''); cmpPos(e.did); }
+  else if (a === 'rm' && r.eb) { const e = r.eb; kbSnap(e.did); rmEx(e.did, e.bi, e.ei); cmpPos(e.did); }
+  else if (a === 'add' && r.ea && r.didB) {
+    const d = fDia(r.didB); if (!d) return; kbSnap(r.didB);
+    let bi = (d.blocos || []).findIndex(b => (b.nome || '') === r.ea.bn && b.exercicios); if (bi < 0) bi = (d.blocos || []).findIndex(b => b.exercicios && b.id !== 'con'); if (bi < 0) { notify('Esse dia não tem bloco de exercícios.'); return; }
+    d.blocos[bi].exercicios.push(JSON.parse(JSON.stringify(r.ea.o))); cmpPos(r.didB);
+  }
+}
+function cmpPickFase(i){ _cmp.b = i; _cmp.a = i > 0 ? i - 1 : Math.min(1, _cmp.fontes.length - 1); cmpRender(); const p = document.getElementById('pbc-prog'); if (p) p.innerHTML = kbProgHTML(_cmp.sid, true); const c = document.getElementById('pbc-cmp'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+function cmpRender(){
+  const c = document.getElementById('pbc-cmp'); if (!c) return;
+  const fk = (document.activeElement && document.activeElement.dataset && document.activeElement.dataset.k) || '';
+  c.innerHTML = cmpHTML();
+  if (fk) { const n = c.querySelector('[data-k="' + fk + '"]'); if (n) n.focus(); }
+}
 function cmpSet(k, v){ _cmp[k] = parseInt(v, 10) || 0; cmpRender(); }
 function cmpTodos(v){ _cmp.todos = !!v; cmpRender(); }
 function cmpFechar(){ const m = document.getElementById('cmp-modal'); if (m) m.remove(); document.removeEventListener('keydown', cmpEsc); }
 function cmpEsc(e){ if (e.key === 'Escape') cmpFechar(); }
-async function cmpAbrir(){
+async function cmpPrep(){
   const nomeAb = (typeof mbProtoCarregadoId !== 'undefined' && mbProtoCarregadoId) ? (_mbProtoAtivo ? 'Ativo' : 'Rascunho') : 'Aberto';
   const fontes = (semanas || []).map(s => ({ rot: nomeAb + ' · ' + (s.nome || 'Fase'), sem: s, src: 'aberto' }));
   let ativoIdx = -1;
@@ -3060,10 +3103,10 @@ async function cmpAbrir(){
   _cmp.fontes = fontes; _cmp.todos = false;
   if (ativoIdx >= 0) { _cmp.a = ativoIdx; _cmp.b = Math.min(Math.max(0, fontes.findIndex(f => f.src === 'aberto')), fontes.length - 1); }
   else { let i = 0; try { i = faseIdxHoje(kbFaseDatas()); } catch (e) {} i = Math.min(Math.max(i, 0), Math.max(fontes.length - 2, 0)); _cmp.a = i; _cmp.b = Math.min(i + 1, fontes.length - 1); }
-  cmpFechar();
-  const m = document.createElement('div'); m.id = 'cmp-modal'; m.className = 'cmp-ov'; m.innerHTML = '<div class="cmp-box"></div>';
-  m.addEventListener('click', e => { if (e.target === m) cmpFechar(); });
-  document.body.appendChild(m); document.addEventListener('keydown', cmpEsc); cmpRender();
+}
+function cmpAbrir(){
+  const pg = document.querySelector('.page.active'); const s = (semanas || []).find(x => pg && pg.id === 'page-kb-' + x.id) || (semanas || [])[0];
+  if (s) pbCalAbrir(s.id, true);
 }
 function pbProximaFase(){
   if(typeof _pbDirty!=='undefined'&&_pbDirty&&!confirm('Há alterações não salvas no Quadro. A próxima fase é gerada a partir do treino SALVO no banco. Continuar?'))return;
@@ -5030,7 +5073,7 @@ function personalPubRender(){
 }
 
 // ══ v59: Início (dashboard), barra superior, Notas, abas da Configuração, Aparência ══
-var MOVH_VER = 'v73.4 · 25/12';
+var MOVH_VER = 'v73.5 · 25/12';
 function verAplicar(){ const e = document.querySelector('.sb-ver'); if (e) e.textContent = MOVH_VER; }
 
 // ── Visual (Rubro-Negro translúcido | Clean | Clássico) e tema ──
@@ -5834,7 +5877,7 @@ function kbFimPorFases(){
   return ultimaDataFim;
 }
 function kbFimEfetivo(){return mbProtoFim?new Date(mbProtoFim+'T00:00:00'):kbFimPorFases();}
-function kbProgHTML(sid){
+function kbProgHTML(sid,cmp){
   const fs=kbCvFases(),hoje=new Date();hoje.setHours(0,0,0,0);
   const tot=semanas.reduce((t,x)=>t+(parseInt(x.duracaoSemanas)||4),0)||1;
   const temD=fs.length>0;let atual=null,semGlob=0;
@@ -5844,10 +5887,10 @@ function kbProgHTML(sid){
     if(f){const dias=Math.round((f.b-f.a)/86400000)+1;if(hoje>f.b)pct=100;else if(hoje>=f.a){pct=Math.round((hoje-f.a)/86400000/dias*100);at=true;atual=f;semGlob+=Math.floor((hoje-f.a)/604800000)+1;}}
     if(f&&hoje>f.b)semGlob+=dur;
     const nome=(ft.label||x.nome||'Fase');
-    return '<button type="button" class="kbpg-s'+(x.id===sid?' ed':'')+(at?' at':'')+'" style="flex:'+dur+' 1 0;--c:'+cor+'" onclick="nav(\'kb-'+x.id+'\')" title="'+escAttr(nome)+' · '+dur+' sem.'+(f?' · '+kbFmtD(f.a)+' → '+kbFmtD(f.b):'')+' — clique para abrir no Quadro"><span class="kbpg-f" style="width:'+pct+'%"></span><span class="kbpg-t">'+(ft.emoji||'')+' '+escAttr(nome)+' <small>'+dur+'s</small></span></button>';
+    return '<button type="button" class="kbpg-s'+((cmp?i===_cmp.b:x.id===sid)?' ed':'')+(at?' at':'')+'" style="flex:'+dur+' 1 0;--c:'+cor+'" onclick="'+(cmp?'cmpPickFase('+i+')':'nav(\'kb-'+x.id+'\')')+'" title="'+escAttr(nome)+' · '+dur+' sem.'+(f?' · '+kbFmtD(f.a)+' → '+kbFmtD(f.b):'')+' — clique para abrir no Quadro"><span class="kbpg-f" style="width:'+pct+'%"></span><span class="kbpg-t">'+(ft.emoji||'')+' '+escAttr(nome)+' <small>'+dur+'s</small></span></button>';
   }).join('');
   const hojeTxt=temD?(atual?('Semana '+Math.min(tot,semGlob)+'/'+tot):(hoje<fs[0].a?'Ainda não começou':'Concluído')):'Sem datas';
-  return '<div class="kbpg"><div class="kbpg-bar">'+seg+'</div><button type="button" class="kbpg-i" onclick="pbCalAbrir(\''+sid+'\')" title="Abrir o calendário do treino">📅 '+hojeTxt+'</button></div>';
+  return '<div class="kbpg"><div class="kbpg-bar">'+seg+'</div>'+(cmp?'<span class="kbpg-i" style="cursor:default">'+hojeTxt+'</span>':'<button type="button" class="kbpg-i" onclick="pbCalAbrir(\''+sid+'\')" title="Abrir o calendário do treino">📅 '+hojeTxt+'</button>')+'</div>';
 }
 function kbPulsarGrupo(k){
   document.querySelectorAll('.kb-pulse,.kb-pulse2').forEach(x=>x.classList.remove('kb-pulse','kb-pulse2'));
@@ -6170,14 +6213,15 @@ function mbCalSync(cb){
   }catch(e){fim();}
 }
 function pbCalRender(sid){const m=document.getElementById('pb-cal');if(!m)return;m.querySelector('.pbc-in').innerHTML=kbCalHTML(sid);}
-function pbCalAbrir(sid){
+function pbCalAbrir(sid,foco){
   const old=document.getElementById('pb-cal');if(old)old.remove();
   _kbcv.ok=false;_kbcv.hist=[];_kbcv.dias=new Set();kbCvHoje();setTimeout(kbCvCarregar,0);
   const m=document.createElement('div');m.id='pb-cal';
   m.style.cssText='position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:12px';
   m.onclick=function(e){if(e.target===m)m.remove();};
-  m.innerHTML='<div class="card" style="width:min(760px,100%);max-height:92vh;overflow:auto;padding:14px;margin:0"><div class="pbc-in"></div><div style="text-align:right;margin-top:8px"><button class="btn bs" onclick="document.getElementById(\'pb-cal\').remove()">Fechar</button></div></div>';
-  document.body.appendChild(m);pbCalRender(sid);mbCalSync(function(){pbCalRender(sid);});
+  m.innerHTML='<div class="card" style="width:min(860px,100%);max-height:92vh;overflow:auto;padding:14px;margin:0"><div id="pbc-prog"></div><div class="pbc-in"></div><div id="pbc-cmp" class="pbc-cmp"><div class="cmp-vz">Carregando comparação…</div></div><div style="text-align:right;margin-top:8px"><button class="btn bs" onclick="document.getElementById(\'pb-cal\').remove()">Fechar</button></div></div>';
+  document.body.appendChild(m);_cmp.sid=sid;pbCalRender(sid);mbCalSync(function(){pbCalRender(sid);});
+  cmpPrep().then(function(){const p=document.getElementById('pbc-prog');if(p)p.innerHTML=kbProgHTML(sid,true);cmpRender();if(foco){const c=document.getElementById('pbc-cmp');if(c)c.scrollIntoView({block:'start'});}});
 }
 function kbCalSet(k,v,sid){
   if(!v)return;
@@ -6456,6 +6500,27 @@ function kbMoverBloco(sDid,sBi,tDid,tBi){
 // ══ Biblioteca de sessões: reaproveita um dia de qualquer protocolo (cópia; sem DDL, só leitura) ══
 var _bs={sid:null,itens:null,vis:[]};
 function bsNorm(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+// Modelos prontos do MOVH (aparecem no topo de 📚 Sessões): Híbrido base em 3 níveis (início / meio / fim)
+function bsModelos(){
+  const NV=[
+    {k:'Início',rd:3,cor:'#14B8A6',e:['Esteira corrida leve','400m'],r:['Remo','300m'],f:['Avanço Farmer (par de DB)','60m'],t:['Thruster DB','40 reps'],kb:['KB Swing','30 reps'],bu:['Burpee Line','12 reps'],cap:'Cap 28 min',obs:'Ritmo conversável na esteira. Técnica antes de carga.'},
+    {k:'Meio',rd:4,cor:'#3580D8',e:['Esteira corrida forte','500m'],r:['Remo','400m'],f:['Avanço Farmer (par de DB)','80m'],t:['Thruster DB','60 reps'],kb:['KB Swing','50 reps'],bu:['Burpee Line','20 reps'],cap:'Cap 36 min',obs:'Em dupla: as metragens e reps são divididas entre os dois (/2).'},
+    {k:'Fim',rd:5,cor:'#E11D2E',e:['Esteira corrida forte','600m'],r:['Remo','500m'],f:['Avanço Farmer (par de DB)','100m'],t:['Thruster DB','80 reps'],kb:['KB Swing','70 reps'],bu:['Burpee Line','30 reps'],cap:'Cap 44 min',obs:'Rodadas fortes: a corrida abre cada round. Meta: manter o pace do 1º ao último round.'}
+  ];
+  const ex=(n,s,r,o)=>({nome:n,url:getUrl(n)||'',series:s,rest:r,obs:o||''});
+  return NV.map(v=>{
+    const dia={nome:'Híbrido base · '+v.k,diaSemana:'',blocos:[
+      {id:'atv',nome:'Mobilidade (ao lado da esteira)',cor:'#1A9E72',obs:'Faça enquanto a dupla corre/espera a vez na esteira.',meta:'',exercicios:[ex('Cat-Cow','2×8','30s'),ex('Mobilidade 90/90 Quadril','2×6 cada','30s'),ex('Mobilidade Tornozelo na Parede','2×8 cada','30s')],conjGroups:{}},
+      {id:'aqc',nome:'Aquecimento conjugado',cor:'#E6C229',obs:'Em dupla: um executa enquanto o outro descansa, depois troca.',meta:'2 rodadas',exercicios:[ex('Goblet Squat','2×10','30s'),ex('Remada Curvada DB','2×10','30s'),ex('Prancha','2×30s','30s'),ex('KB Swing','2×12','30s')],conjGroups:{}},
+      {id:'con',nome:'Condicionamento',cor:'#D45828',tipo:'Híbrido',formato:v.rd+' rounds for time',duracao:v.cap.replace('Cap ',''),titulo:'Híbrido estilo Hyrox · '+v.k,desc:'A corrida abre cada round e as estações vêm em sequência. '+v.obs,metconExs:[
+        {nome:v.e[0],url:getUrl('Esteira')||'',reps:v.e[1]},{nome:v.r[0],url:getUrl('Remo')||'',reps:v.r[1]},{nome:v.f[0],url:'',reps:v.f[1]},{nome:v.t[0],url:'',reps:v.t[1]},{nome:v.kb[0],url:'',reps:v.kb[1]},{nome:v.bu[0],url:'',reps:v.bu[1]}
+      ]},
+      {id:'fim',nome:'Volta à calma',cor:'#64748B',obs:'Respiração nasal e FC baixando.',meta:'',exercicios:[ex('Caminhada Leve','1×3min',''),ex('Alongamento Quadríceps','1×30s cada',''),ex('Respiração Diafragmática','1×1min','')],conjGroups:{}}
+    ]};
+    const exs=[];dia.blocos.forEach(b=>{(b.exercicios||[]).forEach(e=>exs.push(e.nome));(b.metconExs||[]).forEach(e=>exs.push(e.nome+' '+e.reps));});
+    return {ord:NV.indexOf(v),dia:dia,nome:dia.nome,fase:'Modelo MOVH',proto:'Híbrido base',ativo:true,modelo:true,alunos:['⭐ Modelo MOVH'],exs:exs,busca:bsNorm('hibrido hyrox modelo movh base '+v.k+' '+exs.join(' '))};
+  });
+}
 function bsItens(protos,nomes){
   const lista=[],vistos={};
   protos.slice().sort((a,b)=>(b.ativo?1:0)-(a.ativo?1:0)||String(b.data_inicio||'').localeCompare(String(a.data_inicio||''))).forEach(p=>{
@@ -6480,7 +6545,7 @@ async function bsAbrir(sid){
   const box=document.getElementById('bs-lista');
   document.getElementById('bs-q').value='';
   openM('modal-sessoes');
-  if(!mbClient||!mbProfessor){box.innerHTML='<div style="font-size:12px;color:var(--t3)">Entre na sua conta para ver as sessões dos alunos.</div>';return;}
+  if(!mbClient||!mbProfessor){_bs.itens=bsModelos();bsRender();return;}
   box.innerHTML='<div style="font-size:12px;color:var(--t3)">Carregando…</div>';
   try{
     const [pr,al]=await Promise.all([
@@ -6489,7 +6554,7 @@ async function bsAbrir(sid){
     if(pr.error)throw pr.error;
     if(al.error)throw al.error;
     const nomes={};(al.data||[]).forEach(a=>{nomes[a.id]=a.nome;});
-    _bs.itens=bsItens(pr.data||[],nomes);
+    _bs.itens=bsModelos().concat(bsItens(pr.data||[],nomes));
     bsRender();
   }catch(e){box.innerHTML='<div style="font-size:12px;color:#c03030">Não consegui carregar: '+escAttr(e.message||e)+'</div>';}
 }
@@ -6505,7 +6570,7 @@ function bsRender(){
     const m=mapa[k];m.n++;m.ativo=m.ativo||x.ativo;x.alunos.forEach(a=>{if(m.alunos.indexOf(a)<0)m.alunos.push(a);});
   });
   const ord=_bs.ord||'pop';
-  const todos=Object.keys(mapa).map(k=>mapa[k]).sort((p,q)=>ord==='az'?p.it.nome.localeCompare(q.it.nome,'pt'):(q.ativo-p.ativo)||(q.alunos.length-p.alunos.length)||p.it.nome.localeCompare(q.it.nome,'pt'));
+  const todos=Object.keys(mapa).map(k=>mapa[k]).sort((p,q)=>(q.it.modelo?1:0)-(p.it.modelo?1:0)||(p.it.modelo?p.it.ord-q.it.ord:0)||(ord==='az'?p.it.nome.localeCompare(q.it.nome,'pt'):(q.ativo-p.ativo)||(q.alunos.length-p.alunos.length)||p.it.nome.localeCompare(q.it.nome,'pt')));
   _bs.vis=todos.slice(0,40).map(m=>m.it);
   const btn=(k,t)=>`<button type="button" onclick="_bs.ord='${k}';bsRender()" style="font-size:10.5px;padding:2px 9px;border-radius:99px;border:1px solid ${ord===k?'var(--P)':'var(--bd)'};background:${ord===k?'var(--P)':'transparent'};color:${ord===k?'#fff':'var(--t2)'};cursor:pointer;font-family:inherit">${t}</button>`;
   const cab=`<div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;font-size:11px;color:var(--t3)"><span>${todos.length} sessão(ões)</span><span style="flex:1"></span>Ordenar: ${btn('pop','Mais usadas')}${btn('az','A–Z')}</div>`;

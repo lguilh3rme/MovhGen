@@ -30,7 +30,7 @@ with sync_playwright() as p:
     n = lambda: pg.locator('#bs-lista .bs-item').count()
     txt = pg.locator('#bs-lista').inner_text()
     if len(sys.argv) > 2: pg.screenshot(path=sys.argv[2])
-    ck('Sessoes iguais agrupadas e dia vazio fora (2 itens)', n() == 2 and 'Ana, Bia' in txt)
+    ck('Sessoes iguais agrupadas e dia vazio fora (2 itens + 3 modelos MOVH)', n() == 5 and 'Ana, Bia' in txt and 'Híbrido base' in txt)
     ck('Nome com < aparece como texto', 'Supino <reto>' in pg.locator('#bs-lista').text_content())
     pg.fill('#bs-q', 'remada bia'); ck('Busca por exercicio + aluno', n() == 1)
     pg.fill('#bs-q', 'zzz'); ck('Busca sem resultado avisa', n() == 0 and 'Nenhuma' in pg.locator('#bs-lista').inner_text())
