@@ -301,6 +301,16 @@ html body .tb .tb-ctx .pbar{margin:0!important;flex:1 1 auto!important;min-width
 html body .tb .tb-ctx .pbar::-webkit-scrollbar{display:none}
 html body .tb .tb-ctx-b{flex:0 0 auto;margin-left:auto}
 html body .tb .tb-ctx-b::-webkit-scrollbar{display:none}
+.kbx-tt{position:relative;display:flex;align-items:center;gap:8px;margin-bottom:.9rem}
+.kbx-tt>span{font-size:14px;flex:0 0 auto}
+.kbx-tt input{flex:1;min-width:0;font-size:15px;font-weight:600;background:transparent;border:0;border-bottom:1px dashed var(--bd);border-radius:0;padding:3px 2px;color:var(--tx)}
+.kbx-tt input:focus{outline:0;border-bottom-color:var(--P)}
+.kbx-sug{display:none;position:absolute;left:22px;right:0;top:100%;z-index:6;background:var(--card);border:1px solid var(--bd);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35);overflow:hidden}
+.kbx-sug button{display:flex;width:100%;gap:8px;align-items:baseline;padding:7px 10px;background:none;border:0;border-bottom:1px solid var(--bd);color:var(--tx);font:inherit;font-size:12.5px;text-align:left;cursor:pointer}
+.kbx-sug button:last-child{border-bottom:0}.kbx-sug button:hover{background:rgba(128,128,128,.15)}.kbx-sug small{margin-left:auto;color:var(--t3);font-size:10.5px;white-space:nowrap}
+.kbx-side{display:none;position:fixed;z-index:3;left:calc(50% + 250px);top:50%;transform:translateY(-50%);width:min(460px,calc(50vw - 270px));background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:10px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.kbx-side.on{display:block}.kbx-x{position:absolute;top:-10px;right:-10px;padding:2px 8px!important;border-radius:50%!important;z-index:1}
+@media(max-width:1100px){.kbx-side{left:8px;right:8px;width:auto;top:10px;transform:none;z-index:210}}
 /* v73.3 menu lateral compacto */
 html body .sb{padding:.45rem .4rem .6rem}
 html body .sb-top{margin-bottom:.4rem;padding-bottom:.4rem}
@@ -2040,13 +2050,14 @@ body.tv-on{overflow:hidden}
 <!-- Modal: Editar/adicionar exercício direto do kanban -->
 <div class="mbg" id="modal-kb-ex">
   <div class="modal" style="max-width:480px">
-    <h3 id="kbex-modal-title">Exercício</h3>
+    <div class="kbx-tt"><span>✏️</span><input type="text" id="kbex-nome" autocomplete="off" placeholder="Novo exercício: digite ou escolha…" oninput="kbExNomeIn(this.value)" onfocus="kbExSug(this.value)" onblur="setTimeout(kbExSugOff,180)" title="Nome do exercício"/><div id="kbex-sug" class="kbx-sug"></div></div>
     <div id="kbex-modal-body" style="max-height:65vh;overflow-y:auto"></div>
     <div class="mfoot" style="display:flex;gap:8px;justify-content:space-between">
       <button class="bd-btn btn" onclick="kbRemoverExAtual()">🗑 Remover</button>
       <button class="btn bp" onclick="kbFecharModalEx()">✓ Concluir</button>
     </div>
   </div>
+  <div id="kbex-side" class="kbx-side"><button type="button" class="btn bs kbx-x" onclick="kbToggleVideoPreview()" title="Fechar vídeo">✕</button><div id="kbex-video"></div></div>
 </div>
 
 <!-- Modal: Gerenciar protocolos do aluno -->
@@ -5019,7 +5030,7 @@ function personalPubRender(){
 }
 
 // ══ v59: Início (dashboard), barra superior, Notas, abas da Configuração, Aparência ══
-var MOVH_VER = 'v73.3 · 25/12';
+var MOVH_VER = 'v73.4 · 25/12';
 function verAplicar(){ const e = document.querySelector('.sb-ver'); if (e) e.textContent = MOVH_VER; }
 
 // ── Visual (Rubro-Negro translúcido | Clean | Clássico) e tema ──
@@ -6608,7 +6619,7 @@ function kbAbrirModalEx(did,bi,i){
   if(!ex)return;
   _kbExAtual={did,bi,i,sid};
   _kbVideoOpen=false;_kbGavOrd=[];
-  const t=document.getElementById('kbex-modal-title');if(t)t.textContent=ex.nome?('✏️ '+ex.nome):'➕ Novo exercício';
+  const t=document.getElementById('kbex-nome');if(t)t.value=ex.nome||'';kbExSugOff();const sd=document.getElementById('kbex-side');if(sd)sd.classList.remove('on');
   const bd=document.getElementById('kbex-modal-body');if(bd)bd.innerHTML=kbModalBody(did,bi,i);
   openM('modal-kb-ex');
 }
@@ -6619,7 +6630,7 @@ function kbModalBody(did,bi,i){
   return `
     <div class="fr r2">
       <div class="fld"><span class="lbl">Categoria</span><button type="button" class="mv-catbtn" value="${escAttr(cat)}" onclick="mvAbrirParaInput(document.getElementById('kbex-nome'))" title="Escolher: grupo › categoria › exercício">${escAttr(mvBtnLabel(cat))}</button></div>
-      <div class="fld"><span class="lbl">Exercício</span><div style="display:flex;gap:6px"><input type="text" id="kbex-nome" list="ex-datalist" style="flex:1;min-width:0" value="${escAttr(ex.nome||'')}" placeholder="Digite ou escolha do banco…" oninput="kbSetExField('${did}',${bi},${i},'nome',this.value)"/><button type="button" class="btn bs" style="padding:5px 10px;flex-shrink:0" onclick="kbGavToggle()" title="Gaveta com todos os exercícios, por categoria (marque vários)">🗂️</button></div></div>
+      <div class="fld"><span class="lbl">Banco de exercícios</span><button type="button" class="btn bs" style="width:100%;padding:7px 10px" onclick="kbGavToggle()" title="Abre o banco com todos os exercícios por categoria (marque vários)">🗂️ Abrir banco · marcar vários</button></div>
     </div>
     <div class="fld" style="margin-top:8px">
       <span class="lbl">URL do vídeo (se não estiver no banco)</span>
@@ -6628,7 +6639,6 @@ function kbModalBody(did,bi,i){
         <button type="button" class="btn bs" style="padding:5px 11px;flex-shrink:0" onclick="kbToggleVideoPreview()" title="Ver vídeo">▶</button>
       </div>
     </div>
-    <div id="kbex-video" style="margin-top:8px"></div>
     <div class="preset-sect" style="margin-top:10px">
       <span class="preset-lbl">Séries × Reps</span>
       <div class="pills kbsp-${did}-${bi}-${i}">${kbSPills(did,bi,i,ex.series||'')}</div>
@@ -6908,10 +6918,29 @@ function kbSetExField(did,bi,i,field,val){
     const urlInp=document.getElementById(`kbex-url-${did}-${bi}-${i}`);
     if(urlInp&&ex)urlInp.value=ex.url||'';
     if(_kbVideoOpen)kbAtualizarVideoPreview(ex?ex.url:'');
-    const t=document.getElementById('kbex-modal-title');if(t)t.textContent=val?('✏️ '+val):'➕ Novo exercício';
   }
   if(field==='url'&&_kbVideoOpen)kbAtualizarVideoPreview(val);
 }
+// Nome do exercício no título do modal: digita, sugere do banco (gaveta simples) e atualiza a categoria
+function kbExNomeIn(v){
+  if(!_kbExAtual)return;
+  const{did,bi,i}=_kbExAtual;
+  kbSetExField(did,bi,i,'nome',v);
+  const bt=document.querySelector('#kbex-modal-body .mv-catbtn');
+  if(bt){const c=catDoExercicio(v);bt.value=c;bt.textContent=mvBtnLabel(c);}
+  kbExSug(v);
+}
+function kbExSug(v){
+  const box=document.getElementById('kbex-sug');if(!box)return;
+  const q=String(v||'').trim().toLowerCase();
+  if(q.length<2){box.style.display='none';return;}
+  const out=[];
+  Object.keys(REP).forEach(cat=>{(REP[cat]||[]).forEach(e=>{if(out.length<8&&e.n&&e.n.toLowerCase().indexOf(q)>=0&&e.n.toLowerCase()!==q)out.push([e.n,cat]);});});
+  box.innerHTML=out.map(x=>'<button type="button" data-n="'+escAttr(x[0])+'" onmousedown="event.preventDefault();kbExSugPick(this.dataset.n)"><b>'+escAttr(x[0])+'</b><small>'+escAttr(mvCatNome(x[1]))+'</small></button>').join('');
+  box.style.display=out.length?'block':'none';
+}
+function kbExSugOff(){const b=document.getElementById('kbex-sug');if(b)b.style.display='none';}
+function kbExSugPick(n){const t=document.getElementById('kbex-nome');if(t)t.value=n;kbExNomeIn(n);kbExSugOff();}
 let _kbVideoOpen=false;
 // Vídeo só aparece quando o professor pede (clicando ▶) — evita carregar
 // um iframe do YouTube pra cada exercício só de abrir o modal.
@@ -6920,6 +6949,7 @@ function kbToggleVideoPreview(){
   const{did,bi,i}=_kbExAtual;
   const b=fBloco(did,bi);const ex=b&&b.exercicios[i];
   _kbVideoOpen=!_kbVideoOpen;
+  const sd=document.getElementById('kbex-side');if(sd)sd.classList.toggle('on',_kbVideoOpen);
   kbAtualizarVideoPreview(_kbVideoOpen?(ex?ex.url:''):null);
 }
 function kbAtualizarVideoPreview(url){
@@ -6950,6 +6980,7 @@ function kbFecharModalEx(){
     if(sid)renderKanbanSemana(sid);
   }
   closeM('modal-kb-ex');
+  const sd=document.getElementById('kbex-side');if(sd)sd.classList.remove('on');_kbVideoOpen=false;
   _kbExAtual=null;
 }
 function kbRemoverExAtual(){
@@ -6958,6 +6989,7 @@ function kbRemoverExAtual(){
   rmEx(did,bi,i);
   if(sid)renderKanbanSemana(sid);
   closeM('modal-kb-ex');
+  const sd=document.getElementById('kbex-side');if(sd)sd.classList.remove('on');_kbVideoOpen=false;
   _kbExAtual=null;
 }
 
