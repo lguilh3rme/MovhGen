@@ -17,7 +17,7 @@ with sync_playwright() as p:
     assert len(R['dias'])==2 and R['dias'][0]['na']=='Push','FAIL pareamento'; print('OK pareia os dias')
     pg.evaluate("([a,b])=>{a.id='tsa';b.id='tsb';[a,b].forEach(s=>s.dias.forEach((d,i)=>{d.id=s.id+'d'+i;}));semanas=[a,b]; nav('home'); }",[A,B]); pg.wait_for_timeout(300)
     pg.evaluate("cmpAbrir()"); pg.wait_for_timeout(800)
-    assert pg.evaluate("document.querySelectorAll('#pbc-cmp .cmp-r.novo').length")==2; print('comparar abre no calendario e mostra os novos')
+    assert pg.evaluate("document.querySelectorAll('#pbc-cmp .cmp-r.novo').length")==2; print('OK comparar abre no calendario e mostra os novos')
     if len(sys.argv)>2: pg.screenshot(path=sys.argv[2])
     pg.evaluate("()=>{const i=document.querySelector('#pbc-cmp .cmp-r.ced .v.ed input');i.value='9x9';i.dispatchEvent(new Event('change',{bubbles:true}));}"); pg.wait_for_timeout(200)
     assert pg.evaluate("JSON.stringify(semanas).indexOf('9x9')>=0"); print('OK editar na comparacao altera a fase')
