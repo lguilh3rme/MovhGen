@@ -289,8 +289,8 @@ html body .kbpg-f{position:absolute;left:0;top:0;bottom:0;background:color-mix(i
 html body .kbpg-t{position:relative;display:block;font-size:10.5px;font-weight:800;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px;line-height:22px;text-align:left}
 html body .kbpg-t small{font-weight:600;color:var(--t2)}
 html body .kbpg-i{flex:0 0 auto;background:transparent;border:1px solid var(--bd);border-radius:99px;color:var(--t1);font-size:11px;font-weight:700;padding:3px 9px;cursor:pointer;font-family:inherit}html body .kbpg-i:hover{border-color:var(--P)}
-html body .kb-grupo-hd .kb-grupo-nome{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;height:auto!important;padding:2px 3px!important;font-size:11px!important;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
-html body .kb-grupo-hd .kb-grupo-nome:focus{background:var(--cl)!important;box-shadow:inset 0 -1px var(--P)!important}
+html body #day-pages .kb-grupo-hd .kb-grupo-nome{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;height:auto!important;padding:2px 3px!important;font-size:11px!important;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+html body #day-pages .kb-grupo-hd .kb-grupo-nome:focus{background:var(--cl)!important;box-shadow:inset 0 -1px var(--P)!important}
 html body .kb-grupo-hd .kb-rm-bloco{opacity:.35;font-size:13px;padding:0 4px;background:transparent;border:0;color:var(--t2);cursor:pointer}html body .kb-grupo-hd:hover .kb-rm-bloco{opacity:1}
 @keyframes kbpulse{0%,100%{box-shadow:0 0 0 0 transparent;transform:scale(1)}50%{box-shadow:0 0 0 3px var(--P),0 0 16px var(--P);transform:scale(1.025)}}
 @keyframes kbpulse2{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 2px rgba(255,255,255,.55),0 0 10px rgba(255,255,255,.3)}}
@@ -301,6 +301,25 @@ html body .tb .tb-ctx .pbar{margin:0!important;flex:0 1 auto!important;min-width
 html body .tb .tb-ctx .pbar::-webkit-scrollbar{display:none}
 html body .tb .tb-ctx-b{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;margin-left:auto}
 html body .tb .tb-ctx-b::-webkit-scrollbar{display:none}
+.kbcv-wrap{margin-bottom:10px;padding:8px;border:1px solid var(--bd);border-radius:10px;background:var(--cl)}
+.kbcv-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.kbcv-nav{display:flex;align-items:center;gap:4px}.kbcv-nav b{min-width:92px;text-align:center;font-size:13px}
+.kbcv-nav button,.kbcv-tg button{background:var(--cd,#1b1d26);border:1px solid var(--bd);color:var(--t1);border-radius:6px;padding:2px 8px;font-size:12px;cursor:pointer;font-family:inherit}
+.kbcv-tg{display:flex;gap:0}.kbcv-tg button{border-radius:0}.kbcv-tg button:first-child{border-radius:6px 0 0 6px}.kbcv-tg button:last-child{border-radius:0 6px 6px 0}.kbcv-tg button.on{background:var(--P);border-color:var(--P);color:#fff}
+.kbcv-at{color:#fff;font-size:11px;font-weight:800;padding:2px 9px;border-radius:10px}.kbcv-st{margin-left:auto;font-size:11px;color:var(--t3)}
+.kbcv-ano{display:grid;grid-template-columns:repeat(6,1fr);gap:8px 10px}
+.kbcv-mn{font-size:10.5px;font-weight:800;color:var(--t2);margin-bottom:2px;cursor:pointer}.kbcv-mn:hover{color:var(--P)}
+.kbcv-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.kbcv-d{display:block;aspect-ratio:1;border-radius:2px;font-style:normal;font-size:7px;line-height:1;color:rgba(255,255,255,.85);text-align:center;padding-top:20%;box-sizing:border-box;background-color:rgba(127,127,127,.12)}
+.kbcv-d.vz{background:none}.kbcv-d.hj{outline:2px solid #fff;outline-offset:-1px;z-index:1}.kbcv-d.ok{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9)}
+.kbcv-sem{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:10px;font-weight:800;color:var(--t3);text-align:center;margin-bottom:3px}
+.kbcv-grid.g{gap:4px}.kbcv-grid.g .kbcv-d.vz{aspect-ratio:auto;height:0}
+.kbcv-g{position:relative;min-height:46px;border:1px solid var(--bd);border-radius:7px;padding:3px 5px;font-size:11px}.kbcv-g.hj{outline:2px solid #fff}.kbcv-g b{font-size:12px}
+.kbcv-g .ck{position:absolute;right:4px;top:2px;color:#2ee6a0;font-weight:900;font-size:13px}
+.kbcv-g .ini{position:absolute;left:3px;right:3px;bottom:3px;font-size:8.5px;font-weight:800;color:#fff;border-radius:4px;padding:1px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kbcv-leg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:10.5px;color:var(--t2)}.kbcv-lg{display:inline-flex;align-items:center;gap:4px}.kbcv-lg i{width:10px;height:10px;border-radius:3px;display:inline-block}.kbcv-lg small{color:var(--t3)}
+.kbcv-lg i.ok-d{background:transparent;box-shadow:inset 0 0 0 1.5px #fff;border:1px solid var(--t3)}.kbcv-lg i.hj-d{background:transparent;outline:2px solid #fff;outline-offset:-1px;border:1px solid var(--t3)}
+@media(max-width:640px){.kbcv-ano{grid-template-columns:repeat(3,1fr)}}
 .kb-add{width:100%;padding:5px;border:1.5px dashed var(--bd);border-radius:7px;background:transparent;color:var(--t3);font-size:11px;cursor:pointer;font-family:inherit;transition:all .12s}
 .kb-add:hover{border-color:var(--P);color:var(--Pd);background:var(--Pl);border-style:solid}
 .kb-add-bloco{margin-top:2px;border-color:var(--bd2)}
@@ -4990,7 +5009,7 @@ function personalPubRender(){
 }
 
 // ══ v59: Início (dashboard), barra superior, Notas, abas da Configuração, Aparência ══
-var MOVH_VER = 'v73.0 · 23/12';
+var MOVH_VER = 'v73.1 · 24/12';
 function verAplicar(){ const e = document.querySelector('.sb-ver'); if (e) e.textContent = MOVH_VER; }
 
 // ── Visual (Rubro-Negro translúcido | Clean | Clássico) e tema ──
@@ -5822,6 +5841,63 @@ function kbPulsarGrupo(k){
   setTimeout(()=>document.querySelectorAll('.kb-pulse,.kb-pulse2').forEach(x=>x.classList.remove('kb-pulse','kb-pulse2')),2700);
   notify(k+': '+d1+' exercício'+(d1!==1?'s':'')+' direto'+(d1!==1?'s':'')+(d2?' + '+d2+' sinergista'+(d2!==1?'s':'')+' (conta 0,5)':''));
 }
+// ══ Calendário visual (ano/mês): fases do treino atual, ciclos anteriores e sessões feitas ══
+var _kbcv={modo:'ano',ano:new Date().getFullYear(),mes:new Date().getMonth(),hist:[],dias:new Set(),ok:false};
+const KBCV_COR={adaptacao:'#14B8A6',base:'#3B82F6',construcao:'#F59E0B',consolidacao:'#8B5CF6',deload:'#64748B',teste:'#EC4899',densidade:'#EF4444',intensificacao:'#EF4444'};
+const KBCV_MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+function kbCvFases(){
+  const di=mbProtoDataInicio;if(!di)return[];let fim=new Date(di+'T00:00:00');
+  return semanas.map(x=>{
+    const dur=parseInt(x.duracaoSemanas)||4;let a;
+    if(x.dataInicio)a=new Date(x.dataInicio+'T00:00:00');else{a=new Date(fim);a.setDate(a.getDate()+1);}
+    fim=new Date(a);fim.setDate(fim.getDate()+dur*7-1);
+    const ft=FASES_TEMPLATE[x.fase]||{};
+    return{a:a,b:new Date(fim),cor:KBCV_COR[x.fase]||'#10B981',nome:(ft.emoji||'')+' '+(ft.label||x.nome||'Fase'),sid:x.id,dur:dur};
+  });
+}
+function kbCvMapa(){
+  const m={},fs=kbCvFases(),hoje=new Date();hoje.setHours(0,0,0,0);
+  _kbcv.hist.forEach(h=>{for(let d=new Date(h.a);d<=h.b;d.setDate(d.getDate()+1))m[calDateKey(d)]={cor:'#64748B',t:h.nome,h:1};});
+  fs.forEach((f,i)=>{for(let d=new Date(f.a);d<=f.b;d.setDate(d.getDate()+1)){const k=calDateKey(d);m[k]={cor:f.cor,t:f.nome,ini:calDateKey(d)===calDateKey(f.a),atual:hoje>=f.a&&hoje<=f.b};}});
+  return{m:m,fs:fs,hoje:calDateKey(hoje)};
+}
+function kbCvCel(k,info,feito,hoje,n){
+  const bg=info?info.cor:'transparent',op=info?(feito?1:(info.h?.45:.38)):1;
+  return '<i class="kbcv-d'+(k===hoje?' hj':'')+(feito?' ok':'')+'" style="background:'+bg+';opacity:'+op+'" title="'+k.split('-').reverse().join('/')+(info?' · '+info.t:'')+(feito?' · treinou ✓':'')+'">'+(n||'')+'</i>';
+}
+function kbCvMes(ano,mes,mp,grande){
+  const m1=new Date(ano,mes,1),off=(m1.getDay()+6)%7,nd=new Date(ano,mes+1,0).getDate();let h='';
+  for(let i=0;i<off;i++)h+='<i class="kbcv-d vz"></i>';
+  for(let d=1;d<=nd;d++){const k=ano+'-'+String(mes+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'),inf=mp.m[k],fe=_kbcv.dias.has(k);
+    if(grande){h+='<div class="kbcv-g'+(k===mp.hoje?' hj':'')+'" style="'+(inf?'border-color:'+inf.cor+';background:'+inf.cor+(fe?'55':'22'):'')+'" title="'+(inf?inf.t:'')+'"><b>'+d+'</b>'+(fe?'<span class="ck">✓</span>':'')+(inf&&inf.ini?'<span class="ini" style="background:'+inf.cor+'">'+inf.t.replace(/^\S+\s/,'').slice(0,10)+'</span>':'')+'</div>';}
+    else h+=kbCvCel(k,inf,fe,mp.hoje,d);}
+  return h;
+}
+function kbCvHTML(){
+  const mp=kbCvMapa(),fs=mp.fs,c=_kbcv;let corpo='';
+  if(c.modo==='ano'){corpo='<div class="kbcv-ano">'+KBCV_MES.map((n,i)=>'<div class="kbcv-m"><div class="kbcv-mn" onclick="kbCvIr('+i+')">'+n.slice(0,3)+'</div><div class="kbcv-grid">'+kbCvMes(c.ano,i,mp,false)+'</div></div>').join('')+'</div>';}
+  else{corpo='<div class="kbcv-sem">'+['S','T','Q','Q','S','S','D'].map(x=>'<span>'+x+'</span>').join('')+'</div><div class="kbcv-grid g">'+kbCvMes(c.ano,c.mes,mp,true)+'</div>';}
+  const feitos=fs.length?fs.reduce((n,f)=>n+[..._kbcv.dias].filter(k=>k>=calDateKey(f.a)&&k<=calDateKey(f.b)).length,0):0;
+  const at=fs.find(f=>f.a<=new Date()&&new Date()<=f.b);let atTxt='';
+  if(at){const sem=Math.min(at.dur,Math.floor((new Date()-at.a)/604800000)+1);atTxt='<span class="kbcv-at" style="background:'+at.cor+'">'+at.nome+' · semana '+sem+'/'+at.dur+'</span>';}
+  const leg=fs.map(f=>'<span class="kbcv-lg"><i style="background:'+f.cor+'"></i>'+f.nome.trim()+' <small>'+kbFmtD(f.a)+'–'+kbFmtD(f.b)+'</small></span>').join('')+(c.hist.length?'<span class="kbcv-lg"><i style="background:#64748B"></i>Ciclos anteriores ('+c.hist.length+')</span>':'');
+  const titulo=c.modo==='ano'?c.ano:KBCV_MES[c.mes]+' '+c.ano;
+  return '<div class="kbcv-wrap"><div class="kbcv-top"><div class="kbcv-nav"><button type="button" onclick="kbCvNav(-1)">‹</button><b>'+titulo+'</b><button type="button" onclick="kbCvNav(1)">›</button><button type="button" onclick="kbCvHoje()">Hoje</button></div><div class="kbcv-tg"><button type="button" class="'+(c.modo==='ano'?'on':'')+'" onclick="kbCvModo(\'ano\')">Ano</button><button type="button" class="'+(c.modo==='mes'?'on':'')+'" onclick="kbCvModo(\'mes\')">Mês</button></div>'+atTxt+'<span class="kbcv-st">'+(c.ok?feitos+' sessões nesta etapa':'')+'</span></div>'+corpo+'<div class="kbcv-leg">'+leg+'<span class="kbcv-lg"><i class="ok-d"></i>dia treinado</span><span class="kbcv-lg"><i class="hj-d"></i>hoje</span></div></div>';
+}
+function kbCvRe(){document.querySelectorAll('.kbcv-wrap').forEach(e=>{e.outerHTML=kbCvHTML();});}
+function kbCvModo(m){_kbcv.modo=m;kbCvRe();}
+function kbCvIr(i){_kbcv.mes=i;_kbcv.modo='mes';kbCvRe();}
+function kbCvHoje(){const d=new Date();_kbcv.ano=d.getFullYear();_kbcv.mes=d.getMonth();kbCvRe();}
+function kbCvNav(n){const c=_kbcv;if(c.modo==='ano')c.ano+=n;else{c.mes+=n;if(c.mes<0){c.mes=11;c.ano--;}if(c.mes>11){c.mes=0;c.ano++;}}kbCvRe();}
+async function kbCvCarregar(){
+  if(!mbClient||!mbProtoCarregadoId)return;
+  try{
+    const p=await mbClient.from('protocolos').select('aluno_id').eq('id',mbProtoCarregadoId).single();const aid=p.data&&p.data.aluno_id;if(!aid)return;
+    const [pr,rg]=await Promise.all([mbClient.from('protocolos').select('id,nome,data_inicio,conteudo').eq('aluno_id',aid),mbClient.from('registros_sessao').select('criado_em').eq('aluno_id',aid)]);
+    _kbcv.hist=(pr.data||[]).filter(x=>x.id!==mbProtoCarregadoId&&x.data_inicio).map(x=>{const a=new Date(x.data_inicio+'T00:00:00'),n=((x.conteudo||{}).semanas||[]).reduce((t,sm)=>t+(parseInt(sm.duracaoSemanas)||4),0)||4,b=new Date(a);b.setDate(b.getDate()+n*7-1);return{nome:x.nome||'Ciclo anterior',a:a,b:b};});
+    _kbcv.dias=new Set((rg.data||[]).map(r=>calDateKey(new Date(r.criado_em))));_kbcv.ok=true;kbCvRe();
+  }catch(e){}
+}
 function kbCalHTML(sid){
   const hasP=(typeof mbProtoCarregadoId!=='undefined'&&mbProtoCarregadoId);
   if(!hasP)return `<div class="kb-cal"><div class="kb-cal-hd">📅 Calendário do treino</div><div class="kb-cal-body"><div class="kb-cal-dica">Disponível quando o treino de um aluno estiver salvo/carregado (escolha o aluno e salve, ou abra "Editar no Quadro" na aba Alunos).</div></div></div>`;
@@ -5902,6 +5978,7 @@ function kbCalHTML(sid){
   return `<div class="kb-cal${lv?' lv-'+lv:''}">
     <div class="kb-cal-hd">📅 Calendário do treino <span class="kb-cal-st">· ${resumo}</span></div>
     <div class="kb-cal-body">
+      ${ini?kbCvHTML():''}
       <div class="kb-cal-row">
         <label>Início do treino <input type="date" value="${di||''}" onchange="kbCalSet('ini',this.value,'${sid}')"/></label>
         <label>Fim previsto <input type="date" value="${fim?calDateKey(fim):''}" ${di?`min="${di}"`:''} onchange="kbCalSet('fim',this.value,'${sid}')"/></label>
@@ -6074,10 +6151,11 @@ function mbCalSync(cb){
 function pbCalRender(sid){const m=document.getElementById('pb-cal');if(!m)return;m.querySelector('.pbc-in').innerHTML=kbCalHTML(sid);}
 function pbCalAbrir(sid){
   const old=document.getElementById('pb-cal');if(old)old.remove();
+  _kbcv.ok=false;_kbcv.hist=[];_kbcv.dias=new Set();kbCvHoje();setTimeout(kbCvCarregar,0);
   const m=document.createElement('div');m.id='pb-cal';
   m.style.cssText='position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:12px';
   m.onclick=function(e){if(e.target===m)m.remove();};
-  m.innerHTML='<div class="card" style="width:min(560px,100%);max-height:90vh;overflow:auto;padding:14px;margin:0"><div class="pbc-in"></div><div style="text-align:right;margin-top:8px"><button class="btn bs" onclick="document.getElementById(\'pb-cal\').remove()">Fechar</button></div></div>';
+  m.innerHTML='<div class="card" style="width:min(760px,100%);max-height:92vh;overflow:auto;padding:14px;margin:0"><div class="pbc-in"></div><div style="text-align:right;margin-top:8px"><button class="btn bs" onclick="document.getElementById(\'pb-cal\').remove()">Fechar</button></div></div>';
   document.body.appendChild(m);pbCalRender(sid);mbCalSync(function(){pbCalRender(sid);});
 }
 function kbCalSet(k,v,sid){
