@@ -297,10 +297,44 @@ html body .kb-grupo-hd .kb-rm-bloco{opacity:.35;font-size:13px;padding:0 4px;bac
 .kb-pulse{animation:kbpulse .85s ease-in-out 3;position:relative;z-index:3}.kb-pulse2{animation:kbpulse2 .85s ease-in-out 3}
 html body .tb .tb-ctx{overflow:hidden}
 html body .tb .tb-ctx>b{flex:0 0 auto}
-html body .tb .tb-ctx .pbar{margin:0!important;flex:0 1 auto!important;min-width:0;max-width:46%;overflow-x:auto!important;scrollbar-width:none}
+html body .tb .tb-ctx .pbar{margin:0!important;flex:1 1 auto!important;min-width:0;max-width:none;overflow-x:auto!important;scrollbar-width:none}
 html body .tb .tb-ctx .pbar::-webkit-scrollbar{display:none}
-html body .tb .tb-ctx-b{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+html body .tb .tb-ctx-b{flex:0 0 auto;margin-left:auto}
 html body .tb .tb-ctx-b::-webkit-scrollbar{display:none}
+/* v73.3 dashboard do Início */
+.hm-dash{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:2px}
+@media(max-width:1100px){.hm-dash{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hd-c{border:1px solid var(--bd);background:var(--card);border-radius:12px;padding:9px 12px 10px;min-width:0;display:flex;flex-direction:column;gap:7px}
+.hd-c h4{margin:0;font-size:11.5px;font-weight:700;display:flex;align-items:baseline;gap:6px;color:var(--tx)}
+.hd-c h4 small{margin-left:auto;font-size:10.5px;font-weight:600;color:var(--t3)}
+.hd-bars{display:flex;align-items:flex-end;gap:3px;height:56px}
+.hd-bars i{flex:1;position:relative;border-radius:3px 3px 1px 1px;background:color-mix(in srgb,var(--P) 45%,transparent);min-height:4px}
+.hd-bars i.fs{background:color-mix(in srgb,var(--P) 25%,transparent)}
+.hd-bars i.hj{background:var(--P)}
+.hd-bars i em{position:absolute;left:50%;top:-12px;transform:translateX(-50%);font-style:normal;font-size:9px;color:var(--t3);display:none}
+.hd-bars i.hj em,.hd-bars i:hover em{display:block}
+.hd-ax{display:flex;gap:3px;margin-top:-3px}.hd-ax span{flex:1;text-align:center;font-size:8.5px;color:var(--t3)}
+.hd-st{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;background:rgba(128,128,128,.15)}.hd-st i{min-width:6px}
+.hd-lg{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--t2);min-width:0}
+.hd-lg li{display:flex;align-items:center;gap:6px;white-space:nowrap}.hd-lg li span{width:8px;height:8px;border-radius:50%;flex:0 0 auto}.hd-lg li b{margin-left:auto;color:var(--tx);padding-left:8px}
+.hd-hb{display:flex;flex-direction:column;gap:4px}
+.hd-hb div{display:grid;grid-template-columns:54px 1fr 20px;align-items:center;gap:6px;font-size:10.5px;color:var(--t2)}
+.hd-hb i{height:7px;border-radius:4px;background:rgba(128,128,128,.15);overflow:hidden;display:block}.hd-hb u{display:block;height:100%;border-radius:4px;min-width:2px}.hd-hb b{text-align:right;color:var(--tx)}
+.hd-pr{display:flex;align-items:center;gap:12px}
+.hd-dn{width:64px;height:64px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;position:relative}
+.hd-dn::after{content:'';position:absolute;inset:9px;border-radius:50%;background:var(--card)}.hd-dn b{position:relative;z-index:1;font-size:14px;font-family:var(--font-d)}
+.hd-pr .hd-lg{flex:1}
+@media(max-width:700px){.hd-c{padding:8px 10px}.hd-bars{height:44px}.hd-dn{width:54px;height:54px}.hd-dn::after{inset:8px}}
+/* v73.3 menu lateral compacto */
+html body .sb{padding:.45rem .4rem .6rem}
+html body .sb-top{margin-bottom:.4rem;padding-bottom:.4rem}
+html body .sb-clk{margin:0 2px 4px;min-height:0;padding:6px 8px 5px}
+html body .sb .ni{padding:5px 8px;font-size:12px;gap:7px;border-radius:7px}
+html body .sb .ni .ic{font-size:12.5px;width:15px}
+html body .sb .sn{margin:.45rem 0 0;padding:3px 8px 2px;font-size:9.5px;letter-spacing:.12em;color:#55554f}
+html body .sb .sep{margin:4px 0}
+html body .sb .sb-ver{margin-top:auto;padding:6px 8px 0;font-size:9.5px}
+@media(min-width:701px){html body #home-kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important}html body #home-kpis .hm-k span{overflow:visible;text-overflow:clip}}
 .kbcv-wrap{margin-bottom:10px;padding:8px;border:1px solid var(--bd);border-radius:10px;background:var(--cl)}
 .kbcv-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
 .kbcv-nav{display:flex;align-items:center;gap:4px}.kbcv-nav b{min-width:92px;text-align:center;font-size:13px}
@@ -5009,7 +5043,7 @@ function personalPubRender(){
 }
 
 // ══ v59: Início (dashboard), barra superior, Notas, abas da Configuração, Aparência ══
-var MOVH_VER = 'v73.1 · 24/12';
+var MOVH_VER = 'v73.3 · 25/12';
 function verAplicar(){ const e = document.querySelector('.sb-ver'); if (e) e.textContent = MOVH_VER; }
 
 // ── Visual (Rubro-Negro translúcido | Clean | Clássico) e tema ──
@@ -5227,6 +5261,36 @@ function homeTreinosHTML(at){
   return '<section class="card hm-c" id="hm-treinos"><h3>🏋️ Treinos <span class="sp"></span><small style="color:var(--t3);font-weight:500">por urgência</small></h3><div class="hm-f">'+chip('a','Atualizar',nU)+chip('r','Rascunhos',nR)+chip('t','Todos',L.length)+'</div><div class="hm-trl">'+linhas+'</div></section>';
 }
 var HM_DEM = ['💠','🔁','🆕','⚠️'];
+// ── Dashboard do Início (v73.3): só usa o que o painel de alunos já carregou ──
+function homeDashHTML(at){
+  const DIA = 86400000, h0 = new Date(); h0.setHours(0,0,0,0);
+  const key = t => { const d = new Date(t); return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate(); };
+  // 1) atividade: alunos que treinaram/registraram em cada um dos últimos 14 dias
+  const dias = [], mp = {};
+  for (let i = 13; i >= 0; i--) { const d = new Date(h0.getTime() - i * DIA); const o = { k: key(d), n: 0, w: d.getDay(), dd: d.getDate() }; dias.push(o); mp[o.k] = o; }
+  at.forEach(a => { const vis = {}; (a.registrosCarga || []).forEach(r => { if (r.criado_em) vis[key(r.criado_em)] = 1; }); if (a.ultimaSessao) vis[key(a.ultimaSessao)] = 1; Object.keys(vis).forEach(k => { if (mp[k]) mp[k].n++; }); });
+  const mx = Math.max(1, ...dias.map(d => d.n)), tot = dias.reduce((s, d) => s + d.n, 0), med = (tot / 14);
+  const L = 'DSTQQSS';
+  const barras = dias.map(d => '<i class="' + (d === dias[13] ? 'hj' : '') + (d.w === 0 || d.w === 6 ? ' fs' : '') + '" style="height:' + Math.max(4, Math.round(100 * d.n / mx)) + '%" title="' + String(d.dd).padStart(2,'0') + ' · ' + d.n + ' aluno(s)"><em>' + d.n + '</em></i>').join('');
+  const cAt = '<div class="hd-c"><h4>📈 Atividade · 14 dias <small>' + (med >= 10 ? Math.round(med) : med.toFixed(1).replace('.', ',')) + '/dia</small></h4><div class="hd-bars">' + barras + '</div><div class="hd-ax">' + dias.map(d => '<span>' + L[d.w] + '</span>').join('') + '</div></div>';
+  // 2) ciclo dos treinos
+  let semT = 0, venc = 0, em = 0;
+  at.forEach(a => { if (!a.protocoloAtivo) { semT++; return; } let f = []; try { f = mbFimAvisos(a); } catch(e){} if (f.some(x => x.k === 'treino' && x.n === 3)) venc++; else em++; });
+  const seg = (n, c, t) => n ? '<i style="flex:' + n + ';background:' + c + '" title="' + t + ': ' + n + '"></i>' : '';
+  const lg = (n, c, t) => '<li><span style="background:' + c + '"></span>' + t + ' <b>' + n + '</b></li>';
+  const cTr = '<div class="hd-c"><h4>🏋️ Ciclo dos treinos <small>' + at.length + ' alunos</small></h4><div class="hd-st">' + seg(em, '#1fb583', 'Em dia') + seg(venc, '#f0a35a', 'Vencendo') + seg(semT, '#d8202f', 'Sem treino') + '</div><ul class="hd-lg">' + lg(em, '#1fb583', 'em dia') + lg(venc, '#f0a35a', 'vencendo ≤7d') + lg(semT, '#d8202f', 'sem treino') + '</ul></div>';
+  // 3) acessos (vencimento do plano)
+  const B = [['Vencido', '#d8202f', 0], ['≤ 7 dias', '#f0a35a', 0], ['8–14', '#E6C229', 0], ['15–30', '#3580D8', 0], ['> 30', '#1fb583', 0], ['Sem data', '#888', 0]];
+  at.forEach(a => { if (!a.acesso_fim) { B[5][2]++; return; } const d = Math.ceil((new Date(a.acesso_fim + 'T23:59:59') - Date.now()) / DIA); B[d < 0 ? 0 : d <= 7 ? 1 : d <= 14 ? 2 : d <= 30 ? 3 : 4][2]++; });
+  const mb = Math.max(1, ...B.map(b => b[2]));
+  const cAc = '<div class="hd-c"><h4>💳 Acessos <small>vencimento</small></h4><div class="hd-hb">' + B.map(b => '<div><span>' + b[0] + '</span><i><u style="width:' + Math.round(100 * b[2] / mb) + '%;background:' + b[1] + '"></u></i><b>' + b[2] + '</b></div>').join('') + '</div></div>';
+  // 4) presença hoje
+  const P = { ok: 0, viu: 0, app: 0, off: 0, sumido: 0, nunca: 0 };
+  at.forEach(a => { let nv = 'nunca'; try { nv = mbPresenca(a).nv; } catch(e){} P[nv] = (P[nv] || 0) + 1; });
+  const pt = at.length || 1, pc = P.ok / pt * 100, pv = (P.ok + P.viu) / pt * 100, pa = (P.ok + P.viu + P.app) / pt * 100;
+  const cPr = '<div class="hd-c"><h4>🟢 Presença hoje <small>' + P.ok + ' de ' + at.length + '</small></h4><div class="hd-pr"><div class="hd-dn" style="background:conic-gradient(#1fb583 0 ' + pc + '%,#E6C229 0 ' + pv + '%,#3580D8 0 ' + pa + '%,rgba(128,128,128,.25) 0)"><b>' + Math.round(pc) + '%</b></div><ul class="hd-lg">' + lg(P.ok, '#1fb583', 'treinou') + lg(P.viu, '#E6C229', 'viu o treino') + lg(P.app, '#3580D8', 'abriu o app') + lg(P.off + P.nunca, '#888', 'sem sinal') + (P.sumido ? lg(P.sumido, '#d8202f', 'sumido 5d+') : '') + '</ul></div></div>';
+  return '<div class="hm-dash" style="grid-column:1/-1">' + cAt + cPr + cTr + cAc + '</div>';
+}
 function homeRender(){
   const pg = document.getElementById('page-home'); if (!pg) return;
   const nome = ((mbProfessor && mbProfessor.nome) || '').split(' ')[0];
@@ -5245,7 +5309,7 @@ function homeRender(){
   const semSinal = outros.filter(x => x.i === '🔴'), resto = outros.filter(x => x.i !== '🔴');
   const treinHoje = at.filter(a => { try { return mbPresenca(a).nv === 'ok'; } catch(e){ return false; } }).length;
   const kp = (cls, n, l, sh, ids) => '<button type="button" class="hm-k ' + cls + '"' + (ids ? ' data-ids="' + escAttr(ids.join(',')) + '" onclick="homePulsar(this)" title="Mostra na lista quem é"' : ' onclick="nav(\'alunos\')"') + '><b>' + n + '</b><span class="l">' + l + '</span><span class="s">' + sh + '</span></button>';
-  K.innerHTML = kp('g', at.length, 'alunos ativos', 'ativos') + kp('g', treinHoje, 'treinaram hoje', 'hoje') + kp('r', v7, 'vencendo em até 7 dias', 'vence ≤7d', v7i) + kp('o', v14, 'vencendo em 8–14 dias', 'vence 8–14d', v14i) + kp(dem.length ? 'o' : '', dem.length, 'demandas', 'demandas', dem.map(x => x.aid)) + kp('m', semSinal.length, 'sem sinal há 5d+', 'sem sinal', semSinal.map(x => x.aid));
+  K.innerHTML = kp('g', at.length, 'alunos ativos', 'ativos') + kp('g', treinHoje, 'treinaram hoje', 'hoje') + kp('r', v7, 'vencendo em até 7 dias', 'vence ≤7d', v7i) + kp('o', v14, 'vencendo em 8–14 dias', 'vence 8–14d', v14i) + kp(dem.length ? 'o' : '', dem.length, 'demandas', 'demandas', dem.map(x => x.aid)) + kp('m', semSinal.length, 'sem sinal há 5d+', 'sem sinal', semSinal.map(x => x.aid)) + homeDashHTML(at);
   const it = (x) => '<button type="button" class="hm-it n' + x.n + '" data-id="' + escAttr(x.aid || '') + '" onclick="homeIrAluno(this.dataset.id)"><span>' + x.i + '</span><span>' + escAttr(x.t) + '</span>' + ((x.i === '⏰' || x.i === '🏁' || x.i === '💠') ? '<span class="t"><span class="btn bp" style="font-size:9.5px;padding:2px 8px" data-id="' + escAttr(x.aid || '') + '" onclick="event.stopPropagation();mbCobrar(this.dataset.id)">💰<span class="bt"> Cobrar</span></span></span>' : (x.i === '⚠️' ? '<span class="t"><span class="btn bs" style="font-size:9.5px;padding:2px 8px" data-id="' + escAttr(x.aid || '') + '" onclick="event.stopPropagation();homeDorVista(this.dataset.id)" title="Já conversei: tira o alerta de dor da lista">✔ Visto</span></span>' : '')) + '</button>';
   const demT = dem.filter(x => x.i !== '💠'), pix = dem.filter(x => x.i === '💠');
   const restoT = resto.filter(x => x.i !== '⏰' && x.i !== '💠'), acesso = resto.filter(x => x.i === '⏰');
