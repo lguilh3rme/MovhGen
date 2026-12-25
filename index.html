@@ -281,6 +281,26 @@ html body .kb-mc-b{flex:0 0 auto;background:transparent;border:0;color:var(--t3)
 html body .kb-mc-i{flex:0 0 16px;font-size:10px;font-weight:800;color:var(--t3);text-align:center}
 html body .kb-analise-baixo{margin-top:8px}
 html body .kb-analise-baixo>details{margin:0!important}
+html body .kb-barra>.kbpg{flex:1 1 320px;min-width:0;display:flex;align-items:center;gap:8px}
+html body .kbpg-bar{flex:1;display:flex;gap:3px;height:24px;min-width:0}
+html body .kbpg-s{position:relative;overflow:hidden;border:1px solid var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border-radius:7px;padding:0;cursor:pointer;min-width:34px;font-family:inherit}
+html body .kbpg-s.ed{box-shadow:0 0 0 2px var(--c)}html body .kbpg-s.at{border-width:2px}
+html body .kbpg-f{position:absolute;left:0;top:0;bottom:0;background:color-mix(in srgb,var(--c) 55%,transparent)}
+html body .kbpg-t{position:relative;display:block;font-size:10.5px;font-weight:800;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px;line-height:22px;text-align:left}
+html body .kbpg-t small{font-weight:600;color:var(--t2)}
+html body .kbpg-i{flex:0 0 auto;background:transparent;border:1px solid var(--bd);border-radius:99px;color:var(--t1);font-size:11px;font-weight:700;padding:3px 9px;cursor:pointer;font-family:inherit}html body .kbpg-i:hover{border-color:var(--P)}
+html body .kb-grupo-hd .kb-grupo-nome{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;height:auto!important;padding:2px 3px!important;font-size:11px!important;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+html body .kb-grupo-hd .kb-grupo-nome:focus{background:var(--cl)!important;box-shadow:inset 0 -1px var(--P)!important}
+html body .kb-grupo-hd .kb-rm-bloco{opacity:.35;font-size:13px;padding:0 4px;background:transparent;border:0;color:var(--t2);cursor:pointer}html body .kb-grupo-hd:hover .kb-rm-bloco{opacity:1}
+@keyframes kbpulse{0%,100%{box-shadow:0 0 0 0 transparent;transform:scale(1)}50%{box-shadow:0 0 0 3px var(--P),0 0 16px var(--P);transform:scale(1.025)}}
+@keyframes kbpulse2{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 2px rgba(255,255,255,.55),0 0 10px rgba(255,255,255,.3)}}
+.kb-pulse{animation:kbpulse .85s ease-in-out 3;position:relative;z-index:3}.kb-pulse2{animation:kbpulse2 .85s ease-in-out 3}
+html body .tb .tb-ctx{overflow:hidden}
+html body .tb .tb-ctx>b{flex:0 0 auto}
+html body .tb .tb-ctx .pbar{margin:0!important;flex:0 1 auto!important;min-width:0;max-width:46%;overflow-x:auto!important;scrollbar-width:none}
+html body .tb .tb-ctx .pbar::-webkit-scrollbar{display:none}
+html body .tb .tb-ctx-b{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+html body .tb .tb-ctx-b::-webkit-scrollbar{display:none}
 .kb-add{width:100%;padding:5px;border:1.5px dashed var(--bd);border-radius:7px;background:transparent;color:var(--t3);font-size:11px;cursor:pointer;font-family:inherit;transition:all .12s}
 .kb-add:hover{border-color:var(--P);color:var(--Pd);background:var(--Pl);border-style:solid}
 .kb-add-bloco{margin-top:2px;border-color:var(--bd2)}
@@ -2900,6 +2920,7 @@ function mobIr(k){
   const n=document.getElementById('nav-'+k);if(n&&k!=='home')n.click();else nav(k);
 }
 function nav(id){
+  { const _sd = (typeof _kbSemDeDia === 'function') ? _kbSemDeDia(id) : null; if (_sd) { const _did = id; nav('kb-' + _sd); setTimeout(() => { const c = document.querySelector('.kb-col[data-did="' + _did + '"]'); if (c) { c.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); c.classList.add('kb-pulse'); setTimeout(() => c.classList.remove('kb-pulse'), 2600); } }, 120); return; } }
   document.querySelectorAll('#mobnav button').forEach(b=>b.classList.toggle('on',b.dataset.n===(id.indexOf('kb-')===0?'kb':id)));
   {const _a=document.querySelector('.app');if(_a){let f=false;try{f=id.indexOf('kb-')===0&&localStorage.getItem('movh_kb_foco')==='1';}catch(e){}_a.classList.toggle('foco',f);}}
   if(id==='kb-geral')renderKanbanGeral();else if(id.indexOf('kb-')===0)renderKanbanSemanaUm(id.slice(3));
@@ -5383,7 +5404,7 @@ function pfChipsCompactos(vol, abrev){
   vol = vol || {};
   return PF_MUSCULOS.filter(m => !m.opc || (vol[m.k]||0) > 0).map(m => { const n = vol[m.k]||0, min = pfMinF(m), max = m.volMax || 20;
     const c = n === 0 ? 'z' : (n < min ? 'b' : (n > max ? 'a' : 'ok')), ic = n === 0 ? '✕' : (n < min ? '↓' : (n > max ? '↑' : '✓'));
-    return '<span class="an-chip '+c+'" title="'+escAttr(m.k)+': '+n+' séries/sem (meta '+min+'–'+max+')">'+escAttr(abrev ? m.k.slice(0,3) : m.k)+' '+n+' '+ic+'</span>'; }).join('');
+    return '<span class="an-chip '+c+'" style="cursor:pointer" onclick="kbPulsarGrupo(\''+m.k+'\')" title="'+escAttr(m.k)+': '+n+' séries/sem (meta '+min+'–'+max+') — clique para destacar os exercícios no Quadro">'+escAttr(abrev ? m.k.slice(0,3) : m.k)+' '+n+' '+ic+'</span>'; }).join('');
 }
 function pfAnaliseHTML(o){
   const vol = o.vol || {};
@@ -5541,7 +5562,6 @@ function kbColsHTML(sem){
         <input class="kb-col-nome" value="${escAttr(d.nome)}" oninput="setDF('${d.id}','nome',this.value)" onblur="renderSB()" placeholder="Nome do dia"/>
         <select class="kb-dow" onchange="setDF('${d.id}','diaSemana',this.value)" title="Dia real da semana em que este treino aparece para o aluno">${['','Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'].map(x=>`<option value="${x}"${(d.diaSemana||'')===x?' selected':''}>${x?x.slice(0,3):'dia?'}</option>`).join('')}</select>
         <button class="kb-edit-btn" onclick="dupDia('${sid}','${d.id}')" title="Duplicar este dia">⧉</button>
-        <button class="kb-edit-btn" onclick="nav('${d.id}')" title="Editar este dia por completo (progressão automática, dia da semana, fase...)">✎</button>
       <div class="kb-col-foot" id="kb-foot-${d.id}" title="Tempo previsto = execução das séries (3 s por repetição ou o tempo da isometria) + descanso + 15 s de preparo por exercício. Conjugado: um descanso por rodada.">${totalEx} ex · ⏱ ~${minutos} min</div>
       </div>
       <div class="kb-col-body">${body}</div>
@@ -5738,7 +5758,7 @@ function renderKanbanSemanaUm(sid){
       <div class="kb-ttl"><span class="pg-title">🗂️ ${escAttr(sem.nome)}</span><span class="kb-resumo">${escAttr(((kbAnaliseDados(sem).ctx||[]).find(r=>r[0]==='Treino')||[])[1]||'')}</span></div>
       <div style="display:flex;gap:6px;flex-shrink:0"><button class="btn bs bs-btn" style="font-size:11px;padding:6px 12px" onclick="bsAbrir('${sid}')" title="Reaproveitar um dia de outro treino ou aluno">📚 Sessões</button><button class="btn bs kb-foco-btn" style="font-size:11px;padding:6px 12px" onclick="kbToggleFoco()" title="Esconde o menu lateral para caber mais colunas (só neste Quadro)">⛶ Foco</button><details class="pb-more"><summary class="btn bs" style="font-size:11px;padding:6px 12px" title="Mais ações da fase">⋯</summary><div class="pb-pop"><button class="pb-btn" style="justify-content:flex-start" onclick="mbAbrirColarTreino('${sid}')" title="Cola um treino em texto (Treino A / nome do exercício / 3x reps) e ele vira dias novos automaticamente">📋 Colar treino</button><button class="pb-btn" style="justify-content:flex-start" onclick="mbCopiarParaDocs('${sid}')" title="Copia a semana como tabela colorida para colar no Google Docs">📄 Copiar p/ Docs</button><button class="pb-btn" style="justify-content:flex-start" onclick="mbModeloChegada('${sid}')" title="Adiciona o dia 'Treino de chegada': mobilidade, 1 exercício por padrão de movimento e 8 min leves. Semana 1 = repetir; a carga sobe a partir da semana 2">🆕 Treino de chegada</button></div></details></div>
     </div>
-    <div class="kb-barra">${kbDadosHTML()}</div>
+    <div class="kb-barra">${kbDadosHTML()}${kbProgHTML(sem.id)}</div>
     <div class="kb-board" style="--kbn:${sem.dias.length}">${cols}<div class="kb-col kb-col-novo" onclick="kbAddDia('${sid}')">
       <span style="font-size:20px">+</span><span style="font-size:11px;font-weight:700">Novo dia</span>
     </div></div>
@@ -5774,6 +5794,34 @@ function kbFimPorFases(){
   return ultimaDataFim;
 }
 function kbFimEfetivo(){return mbProtoFim?new Date(mbProtoFim+'T00:00:00'):kbFimPorFases();}
+function kbProgHTML(sid){
+  const fs=kbCvFases(),hoje=new Date();hoje.setHours(0,0,0,0);
+  const tot=semanas.reduce((t,x)=>t+(parseInt(x.duracaoSemanas)||4),0)||1;
+  const temD=fs.length>0;let atual=null,semGlob=0;
+  const seg=semanas.map((x,i)=>{
+    const dur=parseInt(x.duracaoSemanas)||4,f=fs[i],ft=FASES_TEMPLATE[x.fase]||{},cor=KBCV_COR[x.fase]||'#10B981';
+    let pct=0,at=false;
+    if(f){const dias=Math.round((f.b-f.a)/86400000)+1;if(hoje>f.b)pct=100;else if(hoje>=f.a){pct=Math.round((hoje-f.a)/86400000/dias*100);at=true;atual=f;semGlob+=Math.floor((hoje-f.a)/604800000)+1;}}
+    if(f&&hoje>f.b)semGlob+=dur;
+    const nome=(ft.label||x.nome||'Fase');
+    return '<button type="button" class="kbpg-s'+(x.id===sid?' ed':'')+(at?' at':'')+'" style="flex:'+dur+' 1 0;--c:'+cor+'" onclick="nav(\'kb-'+x.id+'\')" title="'+escAttr(nome)+' · '+dur+' sem.'+(f?' · '+kbFmtD(f.a)+' → '+kbFmtD(f.b):'')+' — clique para abrir no Quadro"><span class="kbpg-f" style="width:'+pct+'%"></span><span class="kbpg-t">'+(ft.emoji||'')+' '+escAttr(nome)+' <small>'+dur+'s</small></span></button>';
+  }).join('');
+  const hojeTxt=temD?(atual?('Semana '+Math.min(tot,semGlob)+'/'+tot):(hoje<fs[0].a?'Ainda não começou':'Concluído')):'Sem datas';
+  return '<div class="kbpg"><div class="kbpg-bar">'+seg+'</div><button type="button" class="kbpg-i" onclick="pbCalAbrir(\''+sid+'\')" title="Abrir o calendário do treino">📅 '+hojeTxt+'</button></div>';
+}
+function kbPulsarGrupo(k){
+  document.querySelectorAll('.kb-pulse,.kb-pulse2').forEach(x=>x.classList.remove('kb-pulse','kb-pulse2'));
+  const pg=document.querySelector('.page.active');if(!pg)return;const sem=semanas.find(x=>pg.id==='page-kb-'+x.id);if(!sem)return;
+  let d1=0,d2=0,first=null;
+  (sem.dias||[]).forEach(d=>{const col=pg.querySelector('.kb-col[data-did="'+d.id+'"]');if(!col)return;const gr=col.querySelectorAll('.kb-grupo');
+    (d.blocos||[]).forEach((b,bi)=>{if(b.id==='con'||(b.tipo&&!b.exercicios))return;const aq=b.id==='atv',cards=gr[bi]?gr[bi].querySelectorAll('.kb-card:not(.kb-mc)'):[];
+      (b.exercicios||[]).forEach((e,i)=>{const mx=pfMusculosEx(e.nome),el=cards[i];if(!el||!parseSeriesSimples(e.series))return;
+        const dir=mx.d&&mx.d.k===k&&(!aq||mx.d.opc),syn=!dir&&mx.s.some(m=>m.k===k&&(!aq||m.opc));
+        if(dir||syn){el.classList.add(dir?'kb-pulse':'kb-pulse2');dir?d1++:d2++;if(!first)first=el;}});});});
+  if(first)first.scrollIntoView({behavior:'smooth',block:'center',inline:'center'});
+  setTimeout(()=>document.querySelectorAll('.kb-pulse,.kb-pulse2').forEach(x=>x.classList.remove('kb-pulse','kb-pulse2')),2700);
+  notify(k+': '+d1+' exercício'+(d1!==1?'s':'')+' direto'+(d1!==1?'s':'')+(d2?' + '+d2+' sinergista'+(d2!==1?'s':'')+' (conta 0,5)':''));
+}
 function kbCalHTML(sid){
   const hasP=(typeof mbProtoCarregadoId!=='undefined'&&mbProtoCarregadoId);
   if(!hasP)return `<div class="kb-cal"><div class="kb-cal-hd">📅 Calendário do treino</div><div class="kb-cal-body"><div class="kb-cal-dica">Disponível quando o treino de um aluno estiver salvo/carregado (escolha o aluno e salve, ou abra "Editar no Quadro" na aba Alunos).</div></div></div>`;
