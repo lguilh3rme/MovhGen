@@ -301,6 +301,37 @@ html body .tb .tb-ctx .pbar{margin:0!important;flex:1 1 auto!important;min-width
 html body .tb .tb-ctx .pbar::-webkit-scrollbar{display:none}
 html body .tb .tb-ctx-b{flex:0 0 auto;margin-left:auto}
 html body .tb .tb-ctx-b::-webkit-scrollbar{display:none}
+.bs-abas{display:flex;gap:4px;margin-bottom:8px;flex-wrap:wrap}.bs-aba{font:inherit;font-size:11px;padding:4px 11px;border-radius:99px;border:1px solid var(--bd);background:transparent;color:var(--t2);cursor:pointer}.bs-aba.on{background:var(--P);border-color:var(--P);color:#fff}
+/* v73.6 calendário compacto + trilho de fases */
+html body #pb-cal .kbcv-wrap{margin-bottom:8px;padding:6px 8px}
+html body #pb-cal .kbcv-ano{gap:4px 10px}
+html body #pb-cal .kbcv-grid{gap:1px}
+html body #pb-cal .kbcv-d{aspect-ratio:auto;height:12px;padding:0;line-height:12px;font-size:8px}
+html body #pb-cal .kbcv-d.vz{height:0}
+html body #pb-cal .kbcv-ano.s6{grid-template-columns:repeat(6,1fr)}
+html body #pb-cal .kbcv-ano.s6 .kbcv-d{height:19px;line-height:19px;font-size:9.5px}
+html body #pb-cal .kbcv-ano.s6 .kbcv-d.vz{height:0}
+html body #pb-cal .kbcv-g{min-height:32px;padding:1px 4px}
+html body #pb-cal .kbcv-g .ini{bottom:1px;font-size:8px}
+html body #pb-cal .kbcv-leg{margin-top:4px}
+.kbf-hd{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;margin:8px 0 5px}.kbf-hd small{font-weight:500;color:var(--t3);font-size:10.5px}.kbf-hd .btn{margin-left:auto;font-size:11px;padding:2px 9px}
+.kbf-trilho{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.kbf{border:1px solid var(--bd);border-top:3px solid var(--c);border-radius:8px;padding:5px 8px 6px;background:var(--card);min-width:0;cursor:grab}
+.kbf.passou{opacity:.62}.kbf.atual{border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset}.kbf.drag{opacity:.35}.kbf.drop{outline:2px dashed var(--P);outline-offset:1px}
+.kbf-n{display:block;width:100%;text-align:left;background:none;border:0;padding:0;color:var(--tx);font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kbf-n small{color:var(--t3);font-weight:500}
+.kbf-d{font-size:10.5px;color:var(--t3);margin:1px 0 4px}
+.kbf-c{display:flex;align-items:center;gap:4px;font-size:11px}.kbf-c button{border:1px solid var(--bd);background:transparent;color:var(--t2);border-radius:5px;padding:0 6px;cursor:pointer;font-size:11px;line-height:18px}.kbf-c b{font-size:11px;white-space:nowrap}
+.kbf-c input{margin-left:auto;width:112px;min-width:0;font-size:10px;padding:1px 4px;border:1px solid var(--bd);border-radius:5px;background:var(--bg);color:var(--tx)}
+/* v73.5 comparar no calendário */
+.pbc-cmp{margin-top:14px;padding-top:10px;border-top:1px solid var(--bd)}
+.pbc-cmp .cmp-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+#pbc-prog{margin-bottom:10px}
+#pbc-prog .kbpg{flex-wrap:nowrap}#pbc-prog .kbpg-i{flex:0 0 auto;white-space:nowrap}
+.cmp-r.ced{grid-template-columns:16px minmax(0,1.3fr) minmax(0,.9fr) 14px minmax(0,1.3fr) 54px!important;align-items:center}
+.cmp-r .v.ed{display:flex;gap:4px;min-width:0}
+.cmp-r .v.ed input{flex:1 1 0;min-width:0;width:100%;font-size:11px;padding:3px 6px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);font-family:inherit}
+.cmp-r .v.ed input:focus{outline:0;border-color:var(--P)}
+.cmp-r .ac{display:flex;gap:3px;justify-content:flex-end}.cmp-r .ac button{border:1px solid var(--bd);background:transparent;color:var(--t2);border-radius:6px;font-size:11px;padding:1px 6px;cursor:pointer}.cmp-r .ac button:hover{border-color:var(--P);color:var(--tx)}
 .kbx-tt{position:relative;display:flex;align-items:center;gap:8px;margin-bottom:.9rem}
 .kbx-tt>span{font-size:14px;flex:0 0 auto}
 .kbx-tt input{flex:1;min-width:0;font-size:15px;font-weight:600;background:transparent;border:0;border-bottom:1px dashed var(--bd);border-radius:0;padding:3px 2px;color:var(--tx)}
@@ -2999,8 +3030,8 @@ function pbarHTML(sid,did,mode){
   return `<div class="pbar" data-sid="${sid}" data-did="${did}" data-mode="${mode}">${sems}${dias}${mode==='dia'?`<button class="pb-chip" data-sid="${sid}" onclick="addDia(this.dataset.sid)" title="Adicionar dia">＋</button><button class="pb-chip" data-sid="${sid}" onclick="bsAbrir(this.dataset.sid)" title="Sessões prontas: copiar um dia de outro treino">📚</button>`:''}<span class="pb-sp"></span><button class="pb-btn${document.body.classList.contains('sel-mode')?' on':''}" onclick="selModeToggle()" title="Selecionar exercícios ou blocos para alterar em massa">☑ Em massa</button><button class="pb-btn" data-sid="${sid}" onclick="pbCalAbrir(this.dataset.sid)" title="Início, fim previsto e fases do treino do aluno (editável)">📅 Calendário</button>${mode==='kb'?'':`<button class="pb-btn" data-sid="${sid}" onclick="nav('kb-'+this.dataset.sid)">🗂️ Quadro</button>`}<details class="pb-more"><summary class="pb-btn" title="Mais opções">⋯</summary><div class="pb-pop"><button class="pb-btn" onclick="cmpAbrir()" title="Compara duas fases: o que entrou, saiu ou mudou (inclui o treino ativo do aluno)">🔍 Comparar fases</button><button class="pb-btn${mode==='kbg'?' on':''}" onclick="nav('kb-geral')" title="Todas as fases empilhadas de cima pra baixo, para comparar e ajustar">🧮 Quadro geral</button><button class="pb-btn${document.body.classList.contains('dock-open')?' on':''}" onclick="toggleDock()">📱 Como aluno</button><button class="pb-btn" onclick="nav('config')" title="Editor clássico (Configuração)">⚙️ Editor clássico</button></div></details>${(typeof mbProtoCarregadoId!=='undefined'&&mbProtoCarregadoId)?(_mbProtoAtivo?'<span class="pb-badge pb-ativo">🟢 No app'+(mbProtoDataInicio?' · '+mbPeriodoTxt(mbProtoDataInicio,{fimPrevisto:mbProtoFim,semanas:semanas}):'')+'</span>':mbBadgeProto(_mbProtoEstado, mbProtoDataInicio)+'<button class="pb-btn pf-prox" onclick="mbPublicarCarregado()" title="O aluno passa a ver este treino no app (o atual vai para o histórico)">🚀 Publicar para o aluno</button>'):''}${(typeof mbProtoCarregadoId!=='undefined'&&mbProtoCarregadoId&&_mbProtoAtivo&&typeof mbAlunoSelecionadoId!=='undefined'&&mbAlunoSelecionadoId)?'<button class="pb-btn pf-prox" onclick="pbProximaFase()" title="Gera um rascunho INATIVO da próxima fase a partir do treino ativo salvo">✨ Próxima fase</button>':''}<button class="pb-btn dest${_di.k==='novo'?' vazio':''}" onclick="pbSalvarComo()" title="Onde este treino será salvo — toque para trocar">${_di.k==='novo'?'👤 Escolher destino':escAttr(_di.txt)} ▾</button><button class="pb-btn sv${_pbDirty?' dirty':''}" onclick="pbSalvar()" title="Grava no destino indicado ao lado">${_di.acao}${_pbDirty?' ●':''}</button></div>`;
 }
 // ── Comparar fases (Quadro ⋯): diff de exercícios entre duas fases (do treino aberto e/ou do treino ATIVO do aluno) ──
-var _cmp = { fontes: [], a: 0, b: 1, todos: false };
-function cmpExs(d){ const o = []; (d.blocos || []).forEach(b => { (b.exercicios || []).forEach(e => { const n = String(e.nome || '').trim(); if (n) o.push({ n: n, k: n.toLowerCase(), s: String(e.series || ''), r: String(e.rest || '') }); }); }); return o; }
+var _cmp = { fontes: [], a: 0, b: 1, todos: false, sid: '', rows: [] };
+function cmpExs(d){ const o = []; (d.blocos || []).forEach((b, bi) => { (b.exercicios || []).forEach((e, ei) => { const n = String(e.nome || '').trim(); if (n) o.push({ n: n, k: n.toLowerCase(), s: String(e.series || ''), r: String(e.rest || ''), did: d.id, bi: bi, ei: ei, bn: b.nome || '', o: e }); }); }); return o; }
 function cmpSeries(s){ const m = String(s || '').match(/^(\d+)\s*[x×]/i); return m ? parseInt(m[1], 10) : 0; }
 function cmpDiff(A, B){
   const da = (A.dias || []).map(d => ({ d: d, x: cmpExs(d) })), db = (B.dias || []).map(d => ({ d: d, x: cmpExs(d) })), usada = {}, par = [];
@@ -3015,8 +3046,8 @@ function cmpDiff(A, B){
   let nov = 0, sai = 0, alt = 0, sa = 0, sb = 0;
   const dias = par.map(p => {
     const xa = p.a ? p.a.x : [], xb = p.b ? p.b.x : [], rows = [];
-    xb.forEach(e => { const f = xa.find(z => z.k === e.k); if (!f) { nov++; rows.push({ t: 'novo', n: e.n, a: '', b: e.s }); } else if (f.s !== e.s || f.r !== e.r) { alt++; rows.push({ t: 'alt', n: e.n, a: f.s + (f.r ? ' · ' + f.r : ''), b: e.s + (e.r ? ' · ' + e.r : '') }); } else rows.push({ t: 'ig', n: e.n, a: e.s, b: e.s }); });
-    xa.forEach(e => { if (!xb.some(z => z.k === e.k)) { sai++; rows.push({ t: 'sai', n: e.n, a: e.s, b: '' }); } });
+    xb.forEach(e => { const f = xa.find(z => z.k === e.k); if (!f) { nov++; rows.push({ t: 'novo', n: e.n, a: '', b: e.s, eb: e }); } else if (f.s !== e.s || f.r !== e.r) { alt++; rows.push({ t: 'alt', n: e.n, a: f.s + (f.r ? ' · ' + f.r : ''), b: e.s + (e.r ? ' · ' + e.r : ''), eb: e, ea: f }); } else rows.push({ t: 'ig', n: e.n, a: e.s, b: e.s, eb: e, ea: f }); });
+    xa.forEach(e => { if (!xb.some(z => z.k === e.k)) { sai++; rows.push({ t: 'sai', n: e.n, a: e.s, b: '', ea: e, didB: p.b ? p.b.d.id : '' }); } });
     const s1 = xa.reduce((t, e) => t + cmpSeries(e.s), 0), s2 = xb.reduce((t, e) => t + cmpSeries(e.s), 0); sa += s1; sb += s2;
     return { na: p.a ? (p.a.d.nome || '') : '', nb: p.b ? (p.b.d.nome || '') : '', s1: s1, s2: s2, rows: rows };
   });
@@ -3025,25 +3056,58 @@ function cmpDiff(A, B){
 function cmpHTML(){
   const fa = _cmp.fontes[_cmp.a], fb = _cmp.fontes[_cmp.b];
   const opt = sel => _cmp.fontes.map((f, i) => '<option value="' + i + '"' + (i === sel ? ' selected' : '') + '>' + escAttr(f.rot) + '</option>').join('');
-  let h = '<div class="cmp-top"><b>🔍 Comparar fases</b><span class="cmp-x" onclick="cmpFechar()" title="Fechar (Esc)">✕</span></div>';
+  let h = '<div class="cmp-top"><b>🔍 Comparar fases</b><small style="color:var(--t3);font-size:11px">clique numa fase da barra acima ou escolha aqui · edite os valores do "Depois" direto na lista</small></div>';
   h += '<div class="cmp-sel"><label>Antes<select onchange="cmpSet(\'a\',this.value)">' + opt(_cmp.a) + '</select></label><span>→</span><label>Depois<select onchange="cmpSet(\'b\',this.value)">' + opt(_cmp.b) + '</select></label><label class="cmp-ck"><input type="checkbox" ' + (_cmp.todos ? 'checked' : '') + ' onchange="cmpTodos(this.checked)"> mostrar iguais</label></div>';
   if (!fa || !fb) return h + '<div class="cmp-vz">Sem fases para comparar.</div>';
+  const ed = fb.src === 'aberto' && fa !== fb;
+  _cmp.rows = [];
   const R = cmpDiff(fa.sem, fb.sem), ic = { novo: '🟢', sai: '🔴', alt: '🟡', ig: '·' };
-  h += '<div class="cmp-res"><span class="cmp-n n">+' + R.nov + ' novos</span><span class="cmp-n s">−' + R.sai + ' saíram</span><span class="cmp-n a">~' + R.alt + ' alterados</span><span class="cmp-n">séries: ' + R.sa + ' → ' + R.sb + (R.sb !== R.sa ? ' (' + (R.sb > R.sa ? '+' : '') + (R.sb - R.sa) + ')' : '') + '</span></div>';
+  h += '<div class="cmp-res"><span class="cmp-n n">+' + R.nov + ' novos</span><span class="cmp-n s">−' + R.sai + ' saíram</span><span class="cmp-n a">~' + R.alt + ' alterados</span><span class="cmp-n">séries: ' + R.sa + ' → ' + R.sb + (R.sb !== R.sa ? ' (' + (R.sb > R.sa ? '+' : '') + (R.sb - R.sa) + ')' : '') + '</span>' + (ed ? '' : '<span class="cmp-n">só leitura (fase do treino ativo)</span>') + '</div>';
   R.dias.forEach(d => {
     const rows = d.rows.filter(r => _cmp.todos || r.t !== 'ig'); if (!rows.length && d.na && d.nb) return;
     const tit = d.na && d.nb ? (d.na === d.nb ? d.na : d.na + ' → ' + d.nb) : (d.nb ? d.nb + ' (dia novo)' : d.na + ' (dia removido)');
-    h += '<section class="cmp-dia"><h4>' + escAttr(tit) + '<small>' + d.s1 + ' → ' + d.s2 + ' séries</small></h4>' + rows.map(r => '<div class="cmp-r ' + r.t + '"><span>' + ic[r.t] + '</span><span class="nm">' + escAttr(r.n) + '</span><span class="v">' + escAttr(r.a || '—') + '</span><span class="ar">→</span><span class="v">' + escAttr(r.b || '—') + '</span></div>').join('') + '</section>';
+    h += '<section class="cmp-dia"><h4>' + escAttr(tit) + '<small>' + d.s1 + ' → ' + d.s2 + ' séries</small></h4>' + rows.map(r => {
+      const k = _cmp.rows.push(r) - 1;
+      let dep = '<span class="v">' + escAttr(r.b || '—') + '</span>', ac = '';
+      if (ed && r.eb) {
+        const e = r.eb, q = "'" + e.did + "'," + e.bi + ',' + e.ei;
+        dep = '<span class="v ed"><input data-k="' + e.did + e.bi + '-' + e.ei + 's" value="' + escAttr(e.s) + '" onchange="cmpEd(' + q + ',\'series\',this.value)" title="Séries × reps"/><input data-k="' + e.did + e.bi + '-' + e.ei + 'r" value="' + escAttr(e.r) + '" onchange="cmpEd(' + q + ',\'rest\',this.value)" title="Descanso"/></span>';
+        if (r.t === 'alt') ac += '<button type="button" onclick="cmpAcao(' + k + ',\'rev\')" title="Voltar ao valor do Antes">↶</button>';
+        if (r.t === 'novo') ac += '<button type="button" onclick="cmpAcao(' + k + ',\'rm\')" title="Tirar este exercício da fase">🗑</button>';
+      }
+      if (ed && r.t === 'sai' && r.didB) ac += '<button type="button" onclick="cmpAcao(' + k + ',\'add\')" title="Trazer de volta para a fase">＋</button>';
+      return '<div class="cmp-r ' + r.t + (ed ? ' ced' : '') + '"><span>' + ic[r.t] + '</span><span class="nm">' + escAttr(r.n) + '</span><span class="v">' + escAttr(r.a || '—') + '</span><span class="ar">→</span>' + dep + '<span class="ac">' + ac + '</span></div>';
+    }).join('') + '</section>';
   });
   if (!R.nov && !R.sai && !R.alt) h += '<div class="cmp-vz">As duas fases são iguais.</div>';
   return h;
 }
-function cmpRender(){ const m = document.getElementById('cmp-modal'); if (m) m.querySelector('.cmp-box').innerHTML = cmpHTML(); }
+// edição direto da comparação (só na fase aberta no Gerador)
+function cmpDepois(){ const f = _cmp.fontes[_cmp.b]; return f && f.src === 'aberto' ? f.sem : null; }
+function cmpPos(did){ _pbDirty = true; try { pbRefreshDest(); } catch (e) {} try { kbRefresh(did); } catch (e) {} setTimeout(cmpRender, 0); }
+function cmpEd(did, bi, ei, campo, v){ kbSnap(did); setEx(did, bi, ei, campo, v); cmpPos(did); }
+function cmpAcao(k, a){
+  const r = (_cmp.rows || [])[k]; if (!r) return;
+  if (a === 'rev' && r.eb && r.ea) { const e = r.eb; kbSnap(e.did); setEx(e.did, e.bi, e.ei, 'series', r.ea.o.series || ''); setEx(e.did, e.bi, e.ei, 'rest', r.ea.o.rest || ''); cmpPos(e.did); }
+  else if (a === 'rm' && r.eb) { const e = r.eb; kbSnap(e.did); rmEx(e.did, e.bi, e.ei); cmpPos(e.did); }
+  else if (a === 'add' && r.ea && r.didB) {
+    const d = fDia(r.didB); if (!d) return; kbSnap(r.didB);
+    let bi = (d.blocos || []).findIndex(b => (b.nome || '') === r.ea.bn && b.exercicios); if (bi < 0) bi = (d.blocos || []).findIndex(b => b.exercicios && b.id !== 'con'); if (bi < 0) { notify('Esse dia não tem bloco de exercícios.'); return; }
+    d.blocos[bi].exercicios.push(JSON.parse(JSON.stringify(r.ea.o))); cmpPos(r.didB);
+  }
+}
+function cmpPickFase(i){ _cmp.b = i; _cmp.a = i > 0 ? i - 1 : Math.min(1, _cmp.fontes.length - 1); cmpRender(); const p = document.getElementById('pbc-prog'); if (p) p.innerHTML = kbProgHTML(_cmp.sid, true); const c = document.getElementById('pbc-cmp'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+function cmpRender(){
+  const c = document.getElementById('pbc-cmp'); if (!c) return;
+  const fk = (document.activeElement && document.activeElement.dataset && document.activeElement.dataset.k) || '';
+  c.innerHTML = cmpHTML();
+  if (fk) { const n = c.querySelector('[data-k="' + fk + '"]'); if (n) n.focus(); }
+}
 function cmpSet(k, v){ _cmp[k] = parseInt(v, 10) || 0; cmpRender(); }
 function cmpTodos(v){ _cmp.todos = !!v; cmpRender(); }
 function cmpFechar(){ const m = document.getElementById('cmp-modal'); if (m) m.remove(); document.removeEventListener('keydown', cmpEsc); }
 function cmpEsc(e){ if (e.key === 'Escape') cmpFechar(); }
-async function cmpAbrir(){
+async function cmpPrep(){
   const nomeAb = (typeof mbProtoCarregadoId !== 'undefined' && mbProtoCarregadoId) ? (_mbProtoAtivo ? 'Ativo' : 'Rascunho') : 'Aberto';
   const fontes = (semanas || []).map(s => ({ rot: nomeAb + ' · ' + (s.nome || 'Fase'), sem: s, src: 'aberto' }));
   let ativoIdx = -1;
@@ -3060,10 +3124,10 @@ async function cmpAbrir(){
   _cmp.fontes = fontes; _cmp.todos = false;
   if (ativoIdx >= 0) { _cmp.a = ativoIdx; _cmp.b = Math.min(Math.max(0, fontes.findIndex(f => f.src === 'aberto')), fontes.length - 1); }
   else { let i = 0; try { i = faseIdxHoje(kbFaseDatas()); } catch (e) {} i = Math.min(Math.max(i, 0), Math.max(fontes.length - 2, 0)); _cmp.a = i; _cmp.b = Math.min(i + 1, fontes.length - 1); }
-  cmpFechar();
-  const m = document.createElement('div'); m.id = 'cmp-modal'; m.className = 'cmp-ov'; m.innerHTML = '<div class="cmp-box"></div>';
-  m.addEventListener('click', e => { if (e.target === m) cmpFechar(); });
-  document.body.appendChild(m); document.addEventListener('keydown', cmpEsc); cmpRender();
+}
+function cmpAbrir(){
+  const pg = document.querySelector('.page.active'); const s = (semanas || []).find(x => pg && pg.id === 'page-kb-' + x.id) || (semanas || [])[0];
+  if (s) pbCalAbrir(s.id, true);
 }
 function pbProximaFase(){
   if(typeof _pbDirty!=='undefined'&&_pbDirty&&!confirm('Há alterações não salvas no Quadro. A próxima fase é gerada a partir do treino SALVO no banco. Continuar?'))return;
@@ -5030,7 +5094,7 @@ function personalPubRender(){
 }
 
 // ══ v59: Início (dashboard), barra superior, Notas, abas da Configuração, Aparência ══
-var MOVH_VER = 'v73.4 · 25/12';
+var MOVH_VER = 'v73.6 · 26/12';
 function verAplicar(){ const e = document.querySelector('.sb-ver'); if (e) e.textContent = MOVH_VER; }
 
 // ── Visual (Rubro-Negro translúcido | Clean | Clássico) e tema ──
@@ -5834,7 +5898,7 @@ function kbFimPorFases(){
   return ultimaDataFim;
 }
 function kbFimEfetivo(){return mbProtoFim?new Date(mbProtoFim+'T00:00:00'):kbFimPorFases();}
-function kbProgHTML(sid){
+function kbProgHTML(sid,cmp){
   const fs=kbCvFases(),hoje=new Date();hoje.setHours(0,0,0,0);
   const tot=semanas.reduce((t,x)=>t+(parseInt(x.duracaoSemanas)||4),0)||1;
   const temD=fs.length>0;let atual=null,semGlob=0;
@@ -5844,10 +5908,10 @@ function kbProgHTML(sid){
     if(f){const dias=Math.round((f.b-f.a)/86400000)+1;if(hoje>f.b)pct=100;else if(hoje>=f.a){pct=Math.round((hoje-f.a)/86400000/dias*100);at=true;atual=f;semGlob+=Math.floor((hoje-f.a)/604800000)+1;}}
     if(f&&hoje>f.b)semGlob+=dur;
     const nome=(ft.label||x.nome||'Fase');
-    return '<button type="button" class="kbpg-s'+(x.id===sid?' ed':'')+(at?' at':'')+'" style="flex:'+dur+' 1 0;--c:'+cor+'" onclick="nav(\'kb-'+x.id+'\')" title="'+escAttr(nome)+' · '+dur+' sem.'+(f?' · '+kbFmtD(f.a)+' → '+kbFmtD(f.b):'')+' — clique para abrir no Quadro"><span class="kbpg-f" style="width:'+pct+'%"></span><span class="kbpg-t">'+(ft.emoji||'')+' '+escAttr(nome)+' <small>'+dur+'s</small></span></button>';
+    return '<button type="button" class="kbpg-s'+((cmp?i===_cmp.b:x.id===sid)?' ed':'')+(at?' at':'')+'" style="flex:'+dur+' 1 0;--c:'+cor+'" onclick="'+(cmp?'cmpPickFase('+i+')':'nav(\'kb-'+x.id+'\')')+'" title="'+escAttr(nome)+' · '+dur+' sem.'+(f?' · '+kbFmtD(f.a)+' → '+kbFmtD(f.b):'')+' — clique para abrir no Quadro"><span class="kbpg-f" style="width:'+pct+'%"></span><span class="kbpg-t">'+(ft.emoji||'')+' '+escAttr(nome)+' <small>'+dur+'s</small></span></button>';
   }).join('');
   const hojeTxt=temD?(atual?('Semana '+Math.min(tot,semGlob)+'/'+tot):(hoje<fs[0].a?'Ainda não começou':'Concluído')):'Sem datas';
-  return '<div class="kbpg"><div class="kbpg-bar">'+seg+'</div><button type="button" class="kbpg-i" onclick="pbCalAbrir(\''+sid+'\')" title="Abrir o calendário do treino">📅 '+hojeTxt+'</button></div>';
+  return '<div class="kbpg"><div class="kbpg-bar">'+seg+'</div>'+(cmp?'<span class="kbpg-i" style="cursor:default">'+hojeTxt+'</span>':'<button type="button" class="kbpg-i" onclick="pbCalAbrir(\''+sid+'\')" title="Abrir o calendário do treino">📅 '+hojeTxt+'</button>')+'</div>';
 }
 function kbPulsarGrupo(k){
   document.querySelectorAll('.kb-pulse,.kb-pulse2').forEach(x=>x.classList.remove('kb-pulse','kb-pulse2'));
@@ -5896,20 +5960,23 @@ function kbCvMes(ano,mes,mp,grande){
 }
 function kbCvHTML(){
   const mp=kbCvMapa(),fs=mp.fs,c=_kbcv;let corpo='';
-  if(c.modo==='ano'){corpo='<div class="kbcv-ano">'+KBCV_MES.map((n,i)=>'<div class="kbcv-m"><div class="kbcv-mn" onclick="kbCvIr('+i+')">'+n.slice(0,3)+'</div><div class="kbcv-grid">'+kbCvMes(c.ano,i,mp,false)+'</div></div>').join('')+'</div>';}
+  const bloco=(n,i)=>'<div class="kbcv-m"><div class="kbcv-mn" onclick="kbCvIr('+i+')">'+n+'</div><div class="kbcv-grid">'+kbCvMes(c.ano,i,mp,false)+'</div></div>';
+  const s0=c.mes<6?0:6;
+  if(c.modo==='ano'){corpo='<div class="kbcv-ano">'+KBCV_MES.map((n,i)=>bloco(n.slice(0,3),i)).join('')+'</div>';}
+  else if(c.modo==='sem'){corpo='<div class="kbcv-ano s6">'+KBCV_MES.slice(s0,s0+6).map((n,i)=>bloco(n,s0+i)).join('')+'</div>';}
   else{corpo='<div class="kbcv-sem">'+['S','T','Q','Q','S','S','D'].map(x=>'<span>'+x+'</span>').join('')+'</div><div class="kbcv-grid g">'+kbCvMes(c.ano,c.mes,mp,true)+'</div>';}
   const feitos=fs.length?fs.reduce((n,f)=>n+[..._kbcv.dias].filter(k=>k>=calDateKey(f.a)&&k<=calDateKey(f.b)).length,0):0;
   const at=fs.find(f=>f.a<=new Date()&&new Date()<=f.b);let atTxt='';
   if(at){const sem=Math.min(at.dur,Math.floor((new Date()-at.a)/604800000)+1);atTxt='<span class="kbcv-at" style="background:'+at.cor+'">'+at.nome+' · semana '+sem+'/'+at.dur+'</span>';}
   const leg=fs.map(f=>'<span class="kbcv-lg"><i style="background:'+f.cor+'"></i>'+f.nome.trim()+' <small>'+kbFmtD(f.a)+'–'+kbFmtD(f.b)+'</small></span>').join('')+(c.hist.length?'<span class="kbcv-lg"><i style="background:#64748B"></i>Ciclos anteriores ('+c.hist.length+')</span>':'');
-  const titulo=c.modo==='ano'?c.ano:KBCV_MES[c.mes]+' '+c.ano;
-  return '<div class="kbcv-wrap"><div class="kbcv-top"><div class="kbcv-nav"><button type="button" onclick="kbCvNav(-1)">‹</button><b>'+titulo+'</b><button type="button" onclick="kbCvNav(1)">›</button><button type="button" onclick="kbCvHoje()">Hoje</button></div><div class="kbcv-tg"><button type="button" class="'+(c.modo==='ano'?'on':'')+'" onclick="kbCvModo(\'ano\')">Ano</button><button type="button" class="'+(c.modo==='mes'?'on':'')+'" onclick="kbCvModo(\'mes\')">Mês</button></div>'+atTxt+'<span class="kbcv-st">'+(c.ok?feitos+' sessões nesta etapa':'')+'</span></div>'+corpo+'<div class="kbcv-leg">'+leg+'<span class="kbcv-lg"><i class="ok-d"></i>dia treinado</span><span class="kbcv-lg"><i class="hj-d"></i>hoje</span></div></div>';
+  const titulo=c.modo==='ano'?c.ano:c.modo==='sem'?((c.mes<6?1:2)+'º sem. '+c.ano):KBCV_MES[c.mes]+' '+c.ano;
+  return '<div class="kbcv-wrap"><div class="kbcv-top"><div class="kbcv-nav"><button type="button" onclick="kbCvNav(-1)">‹</button><b>'+titulo+'</b><button type="button" onclick="kbCvNav(1)">›</button><button type="button" onclick="kbCvHoje()">Hoje</button></div><div class="kbcv-tg"><button type="button" class="'+(c.modo==='ano'?'on':'')+'" onclick="kbCvModo(\'ano\')">Ano</button><button type="button" class="'+(c.modo==='sem'?'on':'')+'" onclick="kbCvModo(\'sem\')">Semestre</button><button type="button" class="'+(c.modo==='mes'?'on':'')+'" onclick="kbCvModo(\'mes\')">Mês</button></div>'+atTxt+'<span class="kbcv-st">'+(c.ok?feitos+' sessões nesta etapa':'')+'</span></div>'+corpo+'<div class="kbcv-leg">'+leg+'<span class="kbcv-lg"><i class="ok-d"></i>dia treinado</span><span class="kbcv-lg"><i class="hj-d"></i>hoje</span></div></div>';
 }
 function kbCvRe(){document.querySelectorAll('.kbcv-wrap').forEach(e=>{e.outerHTML=kbCvHTML();});}
 function kbCvModo(m){_kbcv.modo=m;kbCvRe();}
 function kbCvIr(i){_kbcv.mes=i;_kbcv.modo='mes';kbCvRe();}
 function kbCvHoje(){const d=new Date();_kbcv.ano=d.getFullYear();_kbcv.mes=d.getMonth();kbCvRe();}
-function kbCvNav(n){const c=_kbcv;if(c.modo==='ano')c.ano+=n;else{c.mes+=n;if(c.mes<0){c.mes=11;c.ano--;}if(c.mes>11){c.mes=0;c.ano++;}}kbCvRe();}
+function kbCvNav(n){const c=_kbcv;if(c.modo==='ano')c.ano+=n;else{c.mes+=n*(c.modo==='sem'?6:1);while(c.mes<0){c.mes+=12;c.ano--;}while(c.mes>11){c.mes-=12;c.ano++;}}kbCvRe();}
 async function kbCvCarregar(){
   if(!mbClient||!mbProtoCarregadoId)return;
   try{
@@ -5919,6 +5986,40 @@ async function kbCvCarregar(){
     _kbcv.dias=new Set((rg.data||[]).map(r=>calDateKey(new Date(r.criado_em))));_kbcv.ok=true;kbCvRe();
   }catch(e){}
 }
+// ── Fases no calendário: arrastar para reordenar, ± semanas e Ctrl+Z ──
+var _kbfU=[], _kbfDrag='';
+function kbFaseUndoPush(){_kbfU.push({o:semanas.slice(),m:semanas.map(x=>[x.dataInicio,x.duracaoSemanas,x.travado]),i:mbProtoDataInicio,f:mbProtoFim});if(_kbfU.length>30)_kbfU.shift();}
+function kbFaseApos(sid){try{renderAll();}catch(e){}kbCalRefresh(sid);const p=document.getElementById('pbc-prog');if(p)p.innerHTML=kbProgHTML(sid,true);if(document.getElementById('pbc-cmp'))cmpPrep().then(cmpRender);}
+function kbFaseUndo(sid){
+  const u=_kbfU.pop();if(!u){notify('Nada para desfazer.');return;}
+  semanas.length=0;u.o.forEach((x,i)=>{const m=u.m[i];['dataInicio','duracaoSemanas','travado'].forEach((k,j)=>{if(m[j]===undefined)delete x[k];else x[k]=m[j];});semanas.push(x);});
+  mbProtoDataInicio=u.i;mbProtoFim=u.f;kbFaseApos(sid);notify('↩ Desfeito.');
+}
+// recalcula em sequência a partir de t0; fase travada mantém a própria data
+function kbFaseCascata(t0){
+  let a=new Date(t0+'T00:00:00');
+  semanas.forEach(x=>{if(x.travado&&x.dataInicio)a=new Date(x.dataInicio+'T00:00:00');else x.dataInicio=calDateKey(a);a.setDate(a.getDate()+(parseInt(x.duracaoSemanas)||4)*7);});
+}
+function kbFaseInicio0(){return (semanas[0]&&semanas[0].dataInicio)||mbProtoDataInicio;}
+function kbFaseDur(n,faseSid,sid){
+  const x=semanas.find(s=>s.id===faseSid);if(!x)return;const d=Math.max(1,(parseInt(x.duracaoSemanas)||4)+n);
+  kbFaseUndoPush();const t0=kbFaseInicio0();x.duracaoSemanas=d;if(t0)kbFaseCascata(t0);kbFaseApos(sid);
+}
+function kbFaseDrag(e){_kbfDrag=e.currentTarget.dataset.sid;e.dataTransfer.setData('text/plain',_kbfDrag);e.dataTransfer.effectAllowed='move';e.currentTarget.classList.add('drag');}
+function kbFaseOver(e){if(!_kbfDrag||e.currentTarget.dataset.sid===_kbfDrag)return;e.preventDefault();e.currentTarget.classList.add('drop');}
+function kbFaseDragFim(){_kbfDrag='';document.querySelectorAll('.kbf.drag,.kbf.drop').forEach(x=>x.classList.remove('drag','drop'));}
+function kbFaseDrop(e,sid){e.preventDefault();const alvo=e.currentTarget.dataset.sid,de=_kbfDrag;kbFaseDragFim();kbFaseMover(de,alvo,sid);}
+function kbFaseMover(de,alvo,sid){
+  const i=semanas.findIndex(x=>x.id===de),j=semanas.findIndex(x=>x.id===alvo);if(i<0||j<0||i===j)return;
+  if(semanas[j].travado){notify('Essa fase está travada (🔒).');return;}
+  kbFaseUndoPush();const t0=kbFaseInicio0();const [m]=semanas.splice(i,1);semanas.splice(j,0,m);if(t0)kbFaseCascata(t0);kbFaseApos(sid);notify('Fases reordenadas. Ctrl+Z desfaz.');
+}
+// com o calendário aberto, Ctrl+Z desfaz as fases (e não o Quadro por baixo)
+document.addEventListener('keydown',function(e){
+  if(!(e.ctrlKey||e.metaKey)||e.shiftKey||String(e.key).toLowerCase()!=='z'||!document.getElementById('pb-cal'))return;
+  if(/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))return;
+  e.preventDefault();e.stopImmediatePropagation();if(_kbfU.length)kbFaseUndo(_cmp.sid||semanas[0].id);else if(typeof kbDesfazer==='function')kbDesfazer();
+},true);
 function kbCalHTML(sid){
   const hasP=(typeof mbProtoCarregadoId!=='undefined'&&mbProtoCarregadoId);
   if(!hasP)return `<div class="kb-cal"><div class="kb-cal-hd">📅 Calendário do treino</div><div class="kb-cal-body"><div class="kb-cal-dica">Disponível quando o treino de um aluno estiver salvo/carregado (escolha o aluno e salve, ou abra "Editar no Quadro" na aba Alunos).</div></div></div>`;
@@ -5939,31 +6040,17 @@ function kbCalHTML(sid){
     let ultimaDataFim = ini;
     linhas=semanas.map((x, idx)=>{
       const dur=parseInt(x.duracaoSemanas)||4;
-      // Usar dataInicio explícita da semana se existir, senão calcular em cascata
-      let a;
-      if (x.dataInicio) {
-        a = new Date(x.dataInicio + 'T00:00:00');
-        // Atualizar ultimaDataFim para o fim desta fase
-        ultimaDataFim = new Date(a);
-        ultimaDataFim.setDate(ultimaDataFim.getDate() + dur*7 - 1);
-      } else {
-        a = new Date(ultimaDataFim);
-        a.setDate(a.getDate() + 1); // dia seguinte ao fim da fase anterior
-        ultimaDataFim = new Date(a);
-        ultimaDataFim.setDate(ultimaDataFim.getDate() + dur*7 - 1);
-      }
-      const b = new Date(ultimaDataFim);
-      const ft=FASES_TEMPLATE[x.fase];
-      const foco=x.focoDim&&FOCO_TREINO[x.focoDim]?(' · '+FOCO_TREINO[x.focoDim].emoji+' '+(x.focoItem||FOCO_TREINO[x.focoDim].label)):'';
-      const cls=(hoje>=a&&hoje<=b)?' atual':(hoje>b?' passou':'');
-      const travado = x.travado ? ' 🔒' : '';
-      const dataInicioStr = x.dataInicio || '';
-      return `<div class="kb-cal-f ${cls}${x.id===sid?' edit':''}" data-sid="${x.id}" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;border:1px solid var(--bd);background:var(--cl);margin-bottom:4px">
-        <button type="button" class="kb-cal-f-btn" data-sid="${x.id}" onclick="nav('kb-'+this.dataset.sid)" title="Abrir esta fase no Quadro" style="flex:1;text-align:left;padding:4px 8px;background:none;border:none;cursor:pointer;font-size:11px"><span class="kb-cal-fn">${ft?ft.emoji+' ':''}${escAttr((x.nome||'').replace(/^Semana\s*/i,'Fase '))}${escAttr(foco)}${travado}</span></button>
-        <input type="date" class="kb-cal-f-data" value="${dataInicioStr}" onchange="kbCalSetFaseInicio(this.value,'${x.id}','${sid}')" title="Início da fase" style="width:130px;font-size:10px" ${x.travado?'disabled':''}/>
-        <span class="kb-cal-fd" style="font-size:10px;color:var(--t3);white-space:nowrap">${kbFmtD(a)} → ${kbFmtD(b)} · ${dur} sem.</span>
-        <button type="button" class="btn bs" onclick="kbToggleTravar('${x.id}','${sid}')" title="${x.travado?'Destravadar (permite cascata)':'Travar (impede cascata ao mudar datas anteriores)'}" style="font-size:10px;padding:2px 6px">${x.travado?'🔓':'🔒'}</button>
-      </div>`;
+      let a; if(x.dataInicio)a=new Date(x.dataInicio+'T00:00:00');else{a=new Date(ultimaDataFim);if(idx)a.setDate(a.getDate()+1);}
+      ultimaDataFim=new Date(a);ultimaDataFim.setDate(ultimaDataFim.getDate()+dur*7-1);
+      const b=new Date(ultimaDataFim),ft=FASES_TEMPLATE[x.fase]||{},cor=KBCV_COR[x.fase]||'#10B981';
+      const cls=(hoje>=a&&hoje<=b)?' atual':(hoje>b?' passou':''),q="'"+x.id+"','"+sid+"'";
+      const nome=(x.nome||'').replace(/^Semana\s*/i,'Fase ');
+      return '<div class="kbf'+cls+(x.id===sid?' edit':'')+'" style="--c:'+cor+';flex:'+dur+' 1 150px" draggable="'+(x.travado?'false':'true')+'" data-sid="'+x.id+'" ondragstart="kbFaseDrag(event)" ondragover="kbFaseOver(event)" ondragleave="this.classList.remove(\'drop\')" ondrop="kbFaseDrop(event,\''+sid+'\')" ondragend="kbFaseDragFim()">'
+        +'<button type="button" class="kbf-n" onclick="document.getElementById(\'pb-cal\')&&document.getElementById(\'pb-cal\').remove();nav(\'kb-'+x.id+'\')" title="Abrir no Quadro">'+(ft.emoji||'')+' '+escAttr(ft.label||nome)+' <small>'+escAttr(nome)+'</small></button>'
+        +'<div class="kbf-d">'+kbFmtD(a)+' → '+kbFmtD(b)+'</div>'
+        +'<div class="kbf-c"><button type="button" onclick="kbFaseDur(-1,'+q+')" title="Menos 1 semana">−</button><b>'+dur+' sem.</b><button type="button" onclick="kbFaseDur(1,'+q+')" title="Mais 1 semana">+</button>'
+        +'<input type="date" value="'+(x.dataInicio||calDateKey(a))+'" onchange="kbFaseUndoPush();kbCalSetFaseInicio(this.value,'+q+')" title="Início da fase"'+(x.travado?' disabled':'')+'/>'
+        +'<button type="button" onclick="kbFaseUndoPush();kbToggleTravar('+q+')" title="'+(x.travado?'Destravar':'Travar datas')+'">'+(x.travado?'🔒':'🔓')+'</button></div></div>';
     }).join('');
     // Próxima fase recomendada (rascunho separado no Calendário)
     // Regra: Adaptação só para iniciante/retorno (primeira fase).
@@ -6007,8 +6094,9 @@ function kbCalHTML(sid){
         <button type="button" class="btn bs" onclick="kbCalAdd(7,'${sid}')" title="Estende o fim em 1 semana">+1 sem.</button>
         ${mbProtoFim?`<button type="button" class="btn bs" onclick="kbCalReset('${sid}')" title="Volta a calcular o fim pela soma das fases">↺ ${porF?'pelas fases ('+kbFmtD(porF)+')':'limpar fim'}</button>`:''}
       </div>
-      ${linhas||ext||prox?`<div class="kb-cal-fases">${linhas}${prox}${ext}</div>`:''}
-      <div class="kb-cal-dica">${dica}</div>
+      ${linhas?`<div class="kbf-hd">Fases <small>arraste para reordenar · Ctrl+Z desfaz · grave com 💾 Atualizar aluno</small><button type="button" class="btn bs" onclick="kbFaseUndo('${sid}')">↩ Desfazer</button></div><div class="kbf-trilho">${linhas}</div>`:''}
+      ${ext||prox?`<div class="kb-cal-fases">${prox}${ext}</div>`:''}
+      ${ini?'':`<div class="kb-cal-dica">${dica}</div>`}
     </div>
   </div>`;
 }
@@ -6170,14 +6258,16 @@ function mbCalSync(cb){
   }catch(e){fim();}
 }
 function pbCalRender(sid){const m=document.getElementById('pb-cal');if(!m)return;m.querySelector('.pbc-in').innerHTML=kbCalHTML(sid);}
-function pbCalAbrir(sid){
+function pbCalAbrir(sid,foco){
+  _kbfU=[];
   const old=document.getElementById('pb-cal');if(old)old.remove();
   _kbcv.ok=false;_kbcv.hist=[];_kbcv.dias=new Set();kbCvHoje();setTimeout(kbCvCarregar,0);
   const m=document.createElement('div');m.id='pb-cal';
   m.style.cssText='position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:12px';
   m.onclick=function(e){if(e.target===m)m.remove();};
-  m.innerHTML='<div class="card" style="width:min(760px,100%);max-height:92vh;overflow:auto;padding:14px;margin:0"><div class="pbc-in"></div><div style="text-align:right;margin-top:8px"><button class="btn bs" onclick="document.getElementById(\'pb-cal\').remove()">Fechar</button></div></div>';
-  document.body.appendChild(m);pbCalRender(sid);mbCalSync(function(){pbCalRender(sid);});
+  m.innerHTML='<div class="card" style="width:min(980px,100%);max-height:94vh;overflow:auto;padding:14px;margin:0"><div id="pbc-prog"></div><div class="pbc-in"></div><div id="pbc-cmp" class="pbc-cmp"><div class="cmp-vz">Carregando comparação…</div></div><div style="text-align:right;margin-top:8px"><button class="btn bs" onclick="document.getElementById(\'pb-cal\').remove()">Fechar</button></div></div>';
+  document.body.appendChild(m);_cmp.sid=sid;pbCalRender(sid);mbCalSync(function(){pbCalRender(sid);});
+  cmpPrep().then(function(){const p=document.getElementById('pbc-prog');if(p)p.innerHTML=kbProgHTML(sid,true);cmpRender();if(foco){const c=document.getElementById('pbc-cmp');if(c)c.scrollIntoView({block:'start'});}});
 }
 function kbCalSet(k,v,sid){
   if(!v)return;
@@ -6456,6 +6546,64 @@ function kbMoverBloco(sDid,sBi,tDid,tBi){
 // ══ Biblioteca de sessões: reaproveita um dia de qualquer protocolo (cópia; sem DDL, só leitura) ══
 var _bs={sid:null,itens:null,vis:[]};
 function bsNorm(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+// Modelos prontos do MOVH (aparecem no topo de 📚 Sessões): Híbrido base em 3 níveis (início / meio / fim)
+function bsModelos(){
+  const NV=[
+    {k:'Início',rd:3,cor:'#14B8A6',e:['Esteira corrida leve','400m'],r:['Remo','300m'],f:['Avanço Farmer (par de DB)','60m'],t:['Thruster DB','40 reps'],kb:['KB Swing','30 reps'],bu:['Burpee Line','12 reps'],cap:'Cap 28 min',obs:'Ritmo conversável na esteira. Técnica antes de carga.'},
+    {k:'Meio',rd:4,cor:'#3580D8',e:['Esteira corrida forte','500m'],r:['Remo','400m'],f:['Avanço Farmer (par de DB)','80m'],t:['Thruster DB','60 reps'],kb:['KB Swing','50 reps'],bu:['Burpee Line','20 reps'],cap:'Cap 36 min',obs:'Em dupla: as metragens e reps são divididas entre os dois (/2).'},
+    {k:'Fim',rd:5,cor:'#E11D2E',e:['Esteira corrida forte','600m'],r:['Remo','500m'],f:['Avanço Farmer (par de DB)','100m'],t:['Thruster DB','80 reps'],kb:['KB Swing','70 reps'],bu:['Burpee Line','30 reps'],cap:'Cap 44 min',obs:'Rodadas fortes: a corrida abre cada round. Meta: manter o pace do 1º ao último round.'}
+  ];
+  const ex=(n,s,r,o)=>({nome:n,url:getUrl(n)||'',series:s,rest:r,obs:o||''});
+  return NV.map(v=>{
+    const dia={nome:'Híbrido base · '+v.k,diaSemana:'',blocos:[
+      {id:'atv',nome:'Mobilidade (ao lado da esteira)',cor:'#1A9E72',obs:'Faça enquanto a dupla corre/espera a vez na esteira.',meta:'',exercicios:[ex('Cat-Cow','2×8','30s'),ex('Mobilidade 90/90 Quadril','2×6 cada','30s'),ex('Mobilidade Tornozelo na Parede','2×8 cada','30s')],conjGroups:{}},
+      {id:'aqc',nome:'Aquecimento conjugado',cor:'#E6C229',obs:'Em dupla: um executa enquanto o outro descansa, depois troca.',meta:'2 rodadas',exercicios:[ex('Goblet Squat','2×10','30s'),ex('Remada Curvada DB','2×10','30s'),ex('Prancha','2×30s','30s'),ex('KB Swing','2×12','30s')],conjGroups:{}},
+      {id:'con',nome:'Condicionamento',cor:'#D45828',tipo:'Híbrido',formato:v.rd+' rounds for time',duracao:v.cap.replace('Cap ',''),titulo:'Híbrido estilo Hyrox · '+v.k,desc:'A corrida abre cada round e as estações vêm em sequência. '+v.obs,metconExs:[
+        {nome:v.e[0],url:getUrl('Esteira')||'',reps:v.e[1]},{nome:v.r[0],url:getUrl('Remo')||'',reps:v.r[1]},{nome:v.f[0],url:'',reps:v.f[1]},{nome:v.t[0],url:'',reps:v.t[1]},{nome:v.kb[0],url:'',reps:v.kb[1]},{nome:v.bu[0],url:'',reps:v.bu[1]}
+      ]},
+      {id:'fim',nome:'Volta à calma',cor:'#64748B',obs:'Respiração nasal e FC baixando.',meta:'',exercicios:[ex('Caminhada Leve','1×3min',''),ex('Alongamento Quadríceps','1×30s cada',''),ex('Respiração Diafragmática','1×1min','')],conjGroups:{}}
+    ]};
+    const exs=[];dia.blocos.forEach(b=>{(b.exercicios||[]).forEach(e=>exs.push(e.nome));(b.metconExs||[]).forEach(e=>exs.push(e.nome+' '+e.reps));});
+    return {ord:NV.indexOf(v),dia:dia,nome:dia.nome,fase:'Modelo MOVH',proto:'Híbrido base',ativo:true,modelo:true,alunos:['⭐ Modelo MOVH'],exs:exs,busca:bsNorm('hibrido hyrox modelo movh base '+v.k+' '+exs.join(' '))};
+  });
+}
+// Abas da biblioteca: protocolos inteiros mais usados e splits
+function bsAbas(){const b=(k,t)=>'<button type="button" class="bs-aba'+((_bs.aba||'ses')===k?' on':'')+'" onclick="_bs.aba=\''+k+'\';bsRender()">'+t+'</button>';return '<div class="bs-abas">'+b('ses','Sessões (1 dia)')+b('pro','Protocolos mais usados')+b('spl','Splits')+'</div>';}
+function bsProtos(protos,nomes){
+  const m={};
+  protos.slice().sort((a,b)=>String(b.data_inicio||'').localeCompare(String(a.data_inicio||''))).forEach(p=>{
+    const c=p.conteudo||{},ss=c.semanas||[];if(!ss.length)return;
+    const dias=(ss[0].dias||[]);const k=dias.map(d=>(d.blocos||[]).map(b=>(b.exercicios||[]).map(e=>bsNorm(e.nome)).join(',')).join(';')).join('|');if(!k.replace(/[|;,]/g,''))return;
+    const nome=c.nome||p.nome||'Protocolo';
+    const g=m[k]||(m[k]={p:p,nome:nome,alunos:[],ativo:false,dias:dias.map(d=>d.nome||'Dia'),sem:ss.length});
+    const al=nomes[p.aluno_id]||'Aluno';if(g.alunos.indexOf(al)<0)g.alunos.push(al);g.ativo=g.ativo||!!p.ativo;
+    g.busca=bsNorm((g.busca||'')+' '+nome+' '+al+' '+g.dias.join(' '));
+  });
+  return Object.keys(m).map(k=>m[k]).sort((a,b)=>(b.alunos.length-a.alunos.length)||(b.ativo-a.ativo)||a.nome.localeCompare(b.nome,'pt'));
+}
+function bsRenderOutras(box){
+  const termos=bsNorm(document.getElementById('bs-q').value).split(/\s+/).filter(Boolean),so=document.getElementById('bs-ativos').checked;
+  const card=(tit,sub,linha,acao)=>'<div class="bs-item" style="border:1px solid var(--bd2);border-radius:8px;padding:7px 10px;margin-bottom:5px;display:flex;gap:8px;align-items:center"><div style="flex:1;min-width:0"><b style="font-size:12.5px">'+tit+'</b> <span style="font-size:10.5px;color:var(--t3)">'+sub+'</span><div style="font-size:10.5px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+linha+'</div></div><button class="btn bp" style="font-size:11px;padding:4px 12px;flex-shrink:0" onclick="'+acao+'">Usar como base</button></div>';
+  let h='';
+  if(_bs.aba==='pro'){
+    _bs.vp=(_bs.protos||[]).filter(g=>(!so||g.ativo)&&termos.every(t=>g.busca.indexOf(t)>=0)).slice(0,30);
+    h=_bs.vp.map((g,i)=>card(escAttr(g.nome),g.dias.length+' dias · '+g.sem+' fase(s) · '+g.alunos.length+' aluno(s)'+(g.ativo?' · <span style="color:#1fb583">ativo</span>':''),escAttr(g.dias.join(' · '))+' — '+escAttr(g.alunos.slice(0,3).join(', ')),'bsUsarProto('+i+')')).join('')||'<div class="cmp-vz">Nenhum protocolo encontrado.</div>';
+  }else{
+    h=SPLITS.map((x,i)=>({x:x,i:i})).filter(o=>termos.every(t=>bsNorm(o.x.nome+' '+(o.x.desc||'')+' '+(o.x.divisao||'')).indexOf(t)>=0)).map(o=>card(escAttr((o.x.icone||'')+' '+o.x.nome),((o.x.semanas[0]||{}).dias||[]).length+' dias · '+escAttr(o.x.divisao||''),escAttr(o.x.desc||''),'bsUsarSplit('+o.i+')')).join('');
+  }
+  box.innerHTML=bsAbas()+h;
+}
+function bsPodeTrocar(){return !_pbDirty||confirm('Há alterações não salvas. Trocar o treino aberto mesmo assim?');}
+function bsUsarSplit(i){if(!SPLITS[i]||!bsPodeTrocar())return;_selSplit=SPLITS[i];closeM('modal-sessoes');loadSplit();if(semanas[0])nav('kb-'+semanas[0].id);}
+function bsUsarProto(i){
+  const g=(_bs.vp||[])[i];if(!g||!bsPodeTrocar())return;
+  mbAplicarProtoNoEditor({id:null,nome:g.nome,ativo:true,data_inicio:null,conteudo:g.p.conteudo});
+  // entra como base nova: sem vínculo, datas, loop ou testes do aluno de origem
+  semanas.forEach(x=>{delete x.dataInicio;delete x.travado;});testesAgendados.length=0;calendarioOverrides={};mbProtoCarregadoId=null;mbProtoFim=null;
+  const w=document.getElementById('mb-update-wrap');if(w)w.style.display='none';
+  closeM('modal-sessoes');renderAll();pbMarcarLimpo();if(semanas[0])nav('kb-'+semanas[0].id);
+  notify('Protocolo copiado como base: ajuste e use 💾 Salvar para o aluno.');
+}
 function bsItens(protos,nomes){
   const lista=[],vistos={};
   protos.slice().sort((a,b)=>(b.ativo?1:0)-(a.ativo?1:0)||String(b.data_inicio||'').localeCompare(String(a.data_inicio||''))).forEach(p=>{
@@ -6476,11 +6624,11 @@ function bsItens(protos,nomes){
 }
 async function bsAbrir(sid){
   if(!semanas.some(x=>x.id===sid))return;
-  _bs.sid=sid;_bs.itens=null;
+  _bs.sid=sid;_bs.itens=null;_bs.protos=[];_bs.aba='ses';
   const box=document.getElementById('bs-lista');
   document.getElementById('bs-q').value='';
   openM('modal-sessoes');
-  if(!mbClient||!mbProfessor){box.innerHTML='<div style="font-size:12px;color:var(--t3)">Entre na sua conta para ver as sessões dos alunos.</div>';return;}
+  if(!mbClient||!mbProfessor){_bs.itens=bsModelos();bsRender();return;}
   box.innerHTML='<div style="font-size:12px;color:var(--t3)">Carregando…</div>';
   try{
     const [pr,al]=await Promise.all([
@@ -6489,12 +6637,14 @@ async function bsAbrir(sid){
     if(pr.error)throw pr.error;
     if(al.error)throw al.error;
     const nomes={};(al.data||[]).forEach(a=>{nomes[a.id]=a.nome;});
-    _bs.itens=bsItens(pr.data||[],nomes);
+    _bs.protos=bsProtos(pr.data||[],nomes);
+    _bs.itens=bsModelos().concat(bsItens(pr.data||[],nomes));
     bsRender();
   }catch(e){box.innerHTML='<div style="font-size:12px;color:#c03030">Não consegui carregar: '+escAttr(e.message||e)+'</div>';}
 }
 function bsRender(){
   const box=document.getElementById('bs-lista');if(!box||!_bs.itens)return;
+  if(_bs.aba==='pro'||_bs.aba==='spl'){bsRenderOutras(box);return;}
   const termos=bsNorm(document.getElementById('bs-q').value).split(/\s+/).filter(Boolean);
   const so=document.getElementById('bs-ativos').checked;
   // sessões iguais (mesmo nome e mesmos exercícios) viram uma só, com todos os alunos que a usam
@@ -6505,11 +6655,11 @@ function bsRender(){
     const m=mapa[k];m.n++;m.ativo=m.ativo||x.ativo;x.alunos.forEach(a=>{if(m.alunos.indexOf(a)<0)m.alunos.push(a);});
   });
   const ord=_bs.ord||'pop';
-  const todos=Object.keys(mapa).map(k=>mapa[k]).sort((p,q)=>ord==='az'?p.it.nome.localeCompare(q.it.nome,'pt'):(q.ativo-p.ativo)||(q.alunos.length-p.alunos.length)||p.it.nome.localeCompare(q.it.nome,'pt'));
+  const todos=Object.keys(mapa).map(k=>mapa[k]).sort((p,q)=>(q.it.modelo?1:0)-(p.it.modelo?1:0)||(p.it.modelo?p.it.ord-q.it.ord:0)||(ord==='az'?p.it.nome.localeCompare(q.it.nome,'pt'):(q.ativo-p.ativo)||(q.alunos.length-p.alunos.length)||p.it.nome.localeCompare(q.it.nome,'pt')));
   _bs.vis=todos.slice(0,40).map(m=>m.it);
   const btn=(k,t)=>`<button type="button" onclick="_bs.ord='${k}';bsRender()" style="font-size:10.5px;padding:2px 9px;border-radius:99px;border:1px solid ${ord===k?'var(--P)':'var(--bd)'};background:${ord===k?'var(--P)':'transparent'};color:${ord===k?'#fff':'var(--t2)'};cursor:pointer;font-family:inherit">${t}</button>`;
   const cab=`<div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;font-size:11px;color:var(--t3)"><span>${todos.length} sessão(ões)</span><span style="flex:1"></span>Ordenar: ${btn('pop','Mais usadas')}${btn('az','A–Z')}</div>`;
-  box.innerHTML=cab+(todos.slice(0,40).map((m,i)=>{
+  box.innerHTML=bsAbas()+cab+(todos.slice(0,40).map((m,i)=>{
     const x=m.it;let min='';try{const r=kbEstimarDia(x.dia);min=' · ~'+Math.round(r.minutos)+' min';}catch(e){}
     return `<div class="bs-item" style="border:1px solid var(--bd2);border-radius:8px;padding:7px 10px;margin-bottom:5px">
     <div style="display:flex;gap:8px;align-items:center">
@@ -10283,7 +10433,7 @@ function loadSplit(){
       })
     }))
   }));
-  _dest=null;mbProtoCarregadoId=null;mbProtoDataInicio=null;mbProtoFim=null;calendarioOverrides={};calMesAtual=null;
+  _kbUndo=[];_kbfU=[];_dest=null;mbProtoCarregadoId=null;mbProtoDataInicio=null;mbProtoFim=null;calendarioOverrides={};calMesAtual=null;
   const _uw=document.getElementById('mb-update-wrap');if(_uw)_uw.style.display='none';
   renderAll();
   pbMarcarLimpo();
@@ -10895,12 +11045,18 @@ async function mbCarregarPainelAlunos() {
 
   // Busca TODOS os alunos do professor (ativos e bloqueados) — diferente de
   // mbCarregarAlunos(), que só traz os ativos para o dropdown de seleção.
-  const { data: todosAlunos } = await mbClient
+  const { data: todosAlunos, error: errAlunos } = await mbClient
     .from('alunos')
     .select('*')
     .eq('professor_id', mbProfessor.id)
     .order('nome');
 
+  if (errAlunos) {
+    document.getElementById('alunos-loading').style.display = 'none';
+    document.getElementById('alunos-content').style.display = 'block';
+    notify('⚠️ Não consegui atualizar os alunos (' + (errAlunos.message || 'sem conexão') + '). Mostrando a última lista.');
+    return;
+  }
   const alunos = todosAlunos || [];
   const alunoIds = alunos.map(a => a.id);
 
@@ -14604,7 +14760,8 @@ async function mbExcluirTeste(testeId){
 }
 
 function mbAplicarProtoNoEditor(proto) {
-  const c = proto.conteudo || {};
+  const c = JSON.parse(JSON.stringify(proto.conteudo || {})); // cópia: editar e descartar não altera o cache
+  _kbUndo = []; _kbfU = [];
 
   // substitui o estado do editor
   semanas.length = 0;
@@ -15105,10 +15262,11 @@ async function mbSalvarProtocolo() {
       antigosIds = (antigos || []).map(x => String(x.id));
     } catch(_) {}
     // desativa protocolos antigos desse aluno antes de salvar o novo como ativo
-    await mbClient.from('protocolos')
+    const des = await mbClient.from('protocolos')
       .update({ ativo: false })
       .eq('aluno_id', mbAlunoSelecionadoId)
       .eq('ativo', true);
+    if (des && des.error) throw des.error;
 
     const { data: novoProto, error } = await mbClient.from('protocolos').insert({
       aluno_id: mbAlunoSelecionadoId,
@@ -15117,7 +15275,11 @@ async function mbSalvarProtocolo() {
       conteudo,
       ativo: true
     }).select('id, data_inicio').maybeSingle();
-    if (error) throw error;
+    if (error) {
+      // o novo não entrou: religa o que estava ativo para o aluno não ficar sem treino
+      if (antigosIds.length) await mbClient.from('protocolos').update({ ativo: true }).in('id', antigosIds);
+      throw error;
+    }
     if (novoProto && antigosIds.length) {
       try { await mbClient.from('links_treino').update({ protocolo_id: String(novoProto.id) }).in('protocolo_id', antigosIds); } catch(_) {}
     }
@@ -15126,6 +15288,9 @@ async function mbSalvarProtocolo() {
       mbProtoDataInicio = novoProto.data_inicio || null;
       calMesAtual = mbProtoDataInicio ? new Date(mbProtoDataInicio + 'T00:00:00') : null;
       renderCalProto();
+      _mbProtoAtivo = true;
+      const al = (mbPainelAlunos || []).find(x => String(x.id) === String(mbAlunoSelecionadoId));
+      if (al) al.protocoloAtivo = { id: novoProto.id, aluno_id: al.id, nome, ativo: true, data_inicio: novoProto.data_inicio || null, conteudo: JSON.parse(JSON.stringify(conteudo)) };
     }
 
     mbShowMsg('mb-save-msg', 'Protocolo salvo no banco com sucesso!', 'ok');
@@ -15183,13 +15348,17 @@ async function mbAtualizarProtocolo() {
   };
 
   try {
+    const atual = await mbClient.from('protocolos').select('conteudo').eq('id', mbProtoCarregadoId).maybeSingle();
+    if (atual && atual.error) throw atual.error;
+    const final = Object.assign({}, (atual && atual.data && atual.data.conteudo) || {}, conteudo); // mantém loop e outros campos fora do editor
     const { error } = await mbClient.from('protocolos')
-      .update(Object.assign({ conteudo, nome }, mbProtoDataInicio ? { data_inicio: mbProtoDataInicio } : {}))
+      .update(Object.assign({ conteudo: final, nome }, mbProtoDataInicio ? { data_inicio: mbProtoDataInicio } : {}))
       .eq('id', mbProtoCarregadoId);
     if (error) throw error;
     document.getElementById('mb-proto-editando').textContent = '✅ Atualizado: ' + nome;
     mbShowMsg('mb-save-msg', '✅ Protocolo atualizado com sucesso no banco!', 'ok');
     pbMarcarLimpo();
+    (mbPainelAlunos || []).forEach(al => { const p = al.protocoloAtivo; if (p && String(p.id) === String(mbProtoCarregadoId)) { p.conteudo = JSON.parse(JSON.stringify(final)); delete p._conteudo; p.nome = nome; if (mbProtoDataInicio) p.data_inicio = mbProtoDataInicio; } });
     if (!_mbProtoAtivo && mbAlunoSelecionadoId) {
       // rascunho inativo: o aluno continua vendo o treino antigo até ele ser ativado
       mbShowMsg('mb-save-msg', '⚠️ Salvo, mas este protocolo é um RASCUNHO INATIVO: o aluno ainda vê o treino antigo no app.', 'err');
