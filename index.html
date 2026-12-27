@@ -252,9 +252,15 @@ html body .kb-barra>details.card{flex:0 0 auto;margin:0!important;padding:3px 10
 html body .kb-barra>details.card[open]{flex:1 1 100%}
 html body .kb-barra>#kb-analise-wrap{flex:1 1 360px;min-width:0}
 html body .kb-barra #kb-analise-wrap>*{margin:0!important}
-html body .kb-col-head{flex-wrap:nowrap!important;padding:5px 7px!important;gap:4px!important}
-html body .kb-col-head .kb-col-nome{flex:1 1 auto;min-width:0}
-html body .kb-col-head .kb-col-foot{order:1;border:0!important;padding:0!important;font-size:10px!important;white-space:nowrap;text-align:right;flex:0 0 auto}
+html body .kb-col-head{flex-wrap:wrap!important;padding:5px 7px!important;gap:4px!important}
+html body .kb-col-head .kb-col-nome{flex:1 1 calc(100% - 34px);width:0;min-width:0}html body .kb-col-head>span:first-child{display:none}
+html body .kb-dows{order:3;display:flex;gap:2px;flex:1 1 auto}
+html body .kb-dows button{width:19px;height:19px;padding:0;border-radius:5px;border:1px solid var(--bd);background:transparent;color:var(--t3);font:700 10px/1 inherit;cursor:pointer}
+html body .kb-dows button.usado{border-style:dashed;color:var(--t2)}
+html body .kb-dows button.on{background:var(--P);border-color:var(--P);color:#fff}
+.kbpg-add{flex:0 0 auto}.kbpg-menu{position:relative}.kbpg-menu>summary{list-style:none;cursor:pointer}.kbpg-menu>div{position:absolute;right:0;top:100%;z-index:60;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:3px;width:260px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.kbpg-menu>div button{text-align:left;background:transparent;border:0;color:var(--tx);border-radius:6px;padding:5px 8px;font:600 11.5px inherit;cursor:pointer}.kbpg-menu>div button:hover{background:var(--cl)}.kbpg-menu>div small{display:block;color:var(--t3);font-weight:500}
+html body .kb-col-head .kb-col-foot{order:4;border:0!important;padding:0!important;font-size:10px!important;white-space:nowrap;text-align:right;flex:0 0 auto}
 html body .kb-col-head .kb-edit-btn{order:2}
 html body .kb-grupo{margin-bottom:5px!important}
 html body .kb-grupo-hd{margin-bottom:3px!important}
@@ -275,10 +281,10 @@ html body .kb-card{padding:4px 8px!important;cursor:grab}
 html body .kb-card.kb-mc{cursor:default;gap:4px;align-items:center}
 html body #day-pages .kb-card .kb-mc-n,html body #day-pages .kb-card .kb-mc-r{background:transparent!important;border:0!important;box-shadow:none!important;padding:1px 0!important;height:auto!important;min-height:0!important;font-size:13px!important;font-weight:600!important;font-family:inherit;color:var(--tx)!important;outline:0;border-radius:0!important}
 html body .kb-card .kb-mc-n{flex:1 1 auto;min-width:0;width:auto}
-html body .kb-card .kb-mc-r{flex:0 0 78px;width:78px!important;text-align:right;color:var(--t2)!important;border-bottom:1px dashed var(--bd)!important}
+html body .kb-card .kb-mc-r{flex:0 0 46px;width:46px!important;text-align:right;color:var(--t2)!important;border-bottom:1px dashed var(--bd)!important}
 html body .kb-card .kb-mc-r:focus,html body .kb-card .kb-mc-n:focus{border-bottom:1px solid var(--P)!important}
 html body .kb-mc-b{flex:0 0 auto;background:transparent;border:0;color:var(--t3);cursor:pointer;padding:0 3px;font-size:12px}html body .kb-mc-b:hover{color:var(--P)}
-html body .kb-mc-i{flex:0 0 16px;font-size:10px;font-weight:800;color:var(--t3);text-align:center}
+html body .kb-mc-i{flex:0 0 10px;font-size:10px;font-weight:800;color:var(--t3);text-align:center}
 html body .kb-analise-baixo{margin-top:8px}
 html body .kb-analise-baixo>details{margin:0!important}
 html body .kb-barra>.kbpg{flex:1 1 320px;min-width:0;display:flex;align-items:center;gap:8px}
@@ -297,7 +303,9 @@ html body .kb-grupo-hd .kb-rm-bloco{opacity:.35;font-size:13px;padding:0 4px;bac
 .kb-pulse{animation:kbpulse .85s ease-in-out 3;position:relative;z-index:3}.kb-pulse2{animation:kbpulse2 .85s ease-in-out 3}
 html body .tb .tb-ctx{overflow:hidden}
 html body .tb .tb-ctx>b{flex:0 0 auto}
-html body .tb .tb-ctx .pbar{margin:0!important;flex:1 1 auto!important;min-width:0;max-width:none;overflow-x:auto!important;scrollbar-width:none}
+html body .tb .tb-ctx .pbar{margin:0!important;flex:1 1 auto!important;min-width:0;max-width:none;overflow:visible!important;flex-wrap:wrap!important;justify-content:flex-end;row-gap:4px!important}
+html body .tb .pbar .pb-btn.sv{order:9}html body .tb .pbar .pb-btn.dest{order:8}
+html body .tb .pbar .pb-btn.sv.dirty{box-shadow:0 0 0 2px var(--P)}
 html body .tb .tb-ctx .pbar::-webkit-scrollbar{display:none}
 html body .tb .tb-ctx-b{flex:0 0 auto;margin-left:auto}
 html body .tb .tb-ctx-b::-webkit-scrollbar{display:none}
@@ -726,7 +734,7 @@ body.dock-open #aluno-dock{display:flex}
 @media(hover:hover){.kb-add-sec{display:none!important}.kb-grupo:hover .kb-add-sec,.kb-grupo:focus-within .kb-add-sec{display:block!important}}
 @media(max-width:700px){.kb-foco-btn{display:none}}
 @media(min-width:701px){
-.kb-board{grid-template-columns:repeat(var(--kbn,3),minmax(250px,1fr)) 46px!important}
+.kb-board{grid-template-columns:repeat(var(--kbn,3),minmax(206px,1fr)) 34px!important}
 .kb-col-novo{min-height:120px;align-self:stretch}
 .kb-col-novo span:last-child{writing-mode:vertical-rl}
 .app.foco{grid-template-columns:1fr}
@@ -5094,7 +5102,7 @@ function personalPubRender(){
 }
 
 // ══ v59: Início (dashboard), barra superior, Notas, abas da Configuração, Aparência ══
-var MOVH_VER = 'v73.6 · 26/12';
+var MOVH_VER = 'v73.7 · 27/12';
 function verAplicar(){ const e = document.querySelector('.sb-ver'); if (e) e.textContent = MOVH_VER; }
 
 // ── Visual (Rubro-Negro translúcido | Clean | Clássico) e tema ──
@@ -5664,9 +5672,9 @@ function kbColsHTML(sem){
       <div class="kb-col-head">
         <span style="font-size:13px;flex-shrink:0">📅</span>
         <input class="kb-col-nome" value="${escAttr(d.nome)}" oninput="setDF('${d.id}','nome',this.value)" onblur="renderSB()" placeholder="Nome do dia"/>
-        <select class="kb-dow" onchange="setDF('${d.id}','diaSemana',this.value)" title="Dia real da semana em que este treino aparece para o aluno">${['','Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'].map(x=>`<option value="${x}"${(d.diaSemana||'')===x?' selected':''}>${x?x.slice(0,3):'dia?'}</option>`).join('')}</select>
+        ${kbDowsHTML(sem,d,sid)}
         <button class="kb-edit-btn" onclick="dupDia('${sid}','${d.id}')" title="Duplicar este dia">⧉</button>
-      <div class="kb-col-foot" id="kb-foot-${d.id}" title="Tempo previsto = execução das séries (3 s por repetição ou o tempo da isometria) + descanso + 15 s de preparo por exercício. Conjugado: um descanso por rodada.">${totalEx} ex · ⏱ ~${minutos} min</div>
+      <div class="kb-col-foot" id="kb-foot-${d.id}" title="Tempo previsto = execução das séries (3 s por repetição ou o tempo da isometria) + descanso + 15 s de preparo por exercício. Conjugado: um descanso por rodada.">${totalEx} ex · ${minutos}′</div>
       </div>
       <div class="kb-col-body">${body}</div>
     </div>`;
@@ -5910,9 +5918,48 @@ function kbProgHTML(sid,cmp){
     const nome=(ft.label||x.nome||'Fase');
     return '<button type="button" class="kbpg-s'+((cmp?i===_cmp.b:x.id===sid)?' ed':'')+(at?' at':'')+'" style="flex:'+dur+' 1 0;--c:'+cor+'" onclick="'+(cmp?'cmpPickFase('+i+')':'nav(\'kb-'+x.id+'\')')+'" title="'+escAttr(nome)+' · '+dur+' sem.'+(f?' · '+kbFmtD(f.a)+' → '+kbFmtD(f.b):'')+' — clique para abrir no Quadro"><span class="kbpg-f" style="width:'+pct+'%"></span><span class="kbpg-t">'+(ft.emoji||'')+' '+escAttr(nome)+' <small>'+dur+'s</small></span></button>';
   }).join('');
+  const add=cmp?'':kbFaseMenuHTML(sid);
   const hojeTxt=temD?(atual?('Semana '+Math.min(tot,semGlob)+'/'+tot):(hoje<fs[0].a?'Ainda não começou':'Concluído')):'Sem datas';
-  return '<div class="kbpg"><div class="kbpg-bar">'+seg+'</div>'+(cmp?'<span class="kbpg-i" style="cursor:default">'+hojeTxt+'</span>':'<button type="button" class="kbpg-i" onclick="pbCalAbrir(\''+sid+'\')" title="Abrir o calendário do treino">📅 '+hojeTxt+'</button>')+'</div>';
+  return '<div class="kbpg"><div class="kbpg-bar">'+seg+'</div>'+add+(cmp?'<span class="kbpg-i" style="cursor:default">'+hojeTxt+'</span>':'<button type="button" class="kbpg-i" onclick="pbCalAbrir(\''+sid+'\')" title="Abrir o calendário do treino">📅 '+hojeTxt+'</button>')+'</div>';
 }
+function kbDowsHTML(sem,d,sid){
+  const N=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
+  return '<div class="kb-dows" title="Dia em que este treino aparece para o aluno">'+N.map(n=>{
+    const on=(d.diaSemana||'')===n,u=!on&&sem.dias.some(o=>o.id!==d.id&&o.diaSemana===n);
+    return '<button type="button" class="'+(on?'on':u?'usado':'')+'" title="'+n+(u?' (já usado em outro treino)':'')+'" onclick="kbSetDow(\''+sid+'\',\''+d.id+'\',\''+n+'\')">'+(n==='Domingo'?'D':n==='Sábado'?'S':n[0])+'</button>';
+  }).join('')+'</div>';
+}
+function kbSetDow(sid,did,n){const d=fDia(did);if(!d)return;setDF(did,'diaSemana',d.diaSemana===n?'':n);_pbDirty=true;renderKanbanSemana(sid);pbRefreshDest();}
+// ＋ Fase: copia a última fase e aplica a mesma regra de progressão da "Próxima fase" (sem troca de variante, que exige registros do aluno)
+function kbFaseMenuHTML(sid){
+  const it=(k,t,d)=>'<button type="button" onclick="kbFaseNova(\''+k+'\')">'+t+'<small>'+d+'</small></button>';
+  return '<details class="kbpg-add kbpg-menu"><summary class="kbpg-i">＋ Fase</summary><div>'+
+    it('auto','⚡ Automática','segue a escada a partir da última fase')+
+    it('construcao','Construção · 8 sem','principais +1 série e mais pesados')+
+    it('consolidacao','Consolidação · 4 sem','mantém exercícios, sobe carga e testa')+
+    it('deload','Deload · 1 sem','séries ×0,6')+
+    it('base','Base · 8 sem','cópia para variar exercícios')+
+    (semanas.length>1?'<button type="button" onclick="kbFaseTirar()">🗑 Remover a última fase</button>':'')+'</div></details>';
+}
+function kbFaseNova(tipo){
+  const ult=semanas[semanas.length-1];if(!ult)return;
+  if(tipo==='auto')tipo=ult.fase==='construcao'?'consolidacao':'construcao';
+  const x=JSON.parse(JSON.stringify(ult)),sid='s'+Date.now().toString(36);
+  x.id=sid;delete x.dataInicio;delete x.travado;(x.dias||[]).forEach((d,i)=>{d.id=sid+'d'+(i+1);});
+  let nota='';
+  if(tipo==='base'){x.fase='base';x.nome='Base';x.duracaoSemanas=8;nota='Cópia criada: troque os exercícios que quiser variar.';}
+  else{const r=pfProgredir(x,{fase:tipo==='consolidacao'?'construcao':'base'},{deload:tipo==='deload'?['manual']:[],semTroca:true});nota=r.length?r[0].x:'';}
+  kbFaseUndoPush();const t0=kbFaseInicio0();semanas.push(x);if(t0)kbFaseCascata(t0);mbProtoFim=null;_pbDirty=true;
+  renderAll();nav('kb-'+sid);pbRefreshDest();notify(nota+' Grave com 💾.');
+}
+function kbFaseTirar(){
+  if(semanas.length<2||!confirm('Remover a última fase do treino?'))return;
+  kbFaseUndoPush();semanas.pop();mbProtoFim=null;_pbDirty=true;renderAll();nav('kb-'+semanas[semanas.length-1].id);pbRefreshDest();
+}
+document.addEventListener('keydown',function(e){
+  if(!(e.ctrlKey||e.metaKey)||String(e.key).toLowerCase()!=='s'||!document.querySelector('.page.active[id^="page-kb-"]'))return;
+  e.preventDefault();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();pbSalvar();
+});
 function kbPulsarGrupo(k){
   document.querySelectorAll('.kb-pulse,.kb-pulse2').forEach(x=>x.classList.remove('kb-pulse','kb-pulse2'));
   const pg=document.querySelector('.page.active');if(!pg)return;const sem=semanas.find(x=>pg.id==='page-kb-'+x.id);if(!sem)return;
@@ -6372,7 +6419,7 @@ function kbAtualizarFooter(did){
   const foot=document.getElementById('kb-foot-'+did);
   if(!foot)return;
   const{totalEx,minutos}=kbEstimarDia(d);
-  foot.textContent=`${totalEx} ex · ⏱ ~${minutos} min`;
+  foot.textContent=`${totalEx} ex · ⏱ ~${minutos}′`;
   kbAnaliseRefresh();
 }
 function kbCard(did,bi,i,ex){
@@ -14166,6 +14213,7 @@ function pfProgredir(sem, vig, ctx){
     else { const r = pfRange(e.series, 2, 3); if (r && r.a0 < 12 && r.b0 < 15) { e.series = r.n + '×' + r.a + '-' + Math.min(15, r.b); nA++; } }
   }); }));
   out.push({ t:'ok', x:'Progressão: ' + nM + ' principal(is) com +1 série (até 4) e faixa mais pesada (−2 reps) · ' + nA + ' acessório(s) com +2/+3 reps (até 15). Fase ' + (ctx.ciclo2 ? 'Construção do Ciclo 2' : 'Construção') + ' · 8 sem.' });
+  if (ctx.semTroca) return out;
   if (ctx.dor) { out.push({ t:'av', x:'Dor ativa nos últimos ' + PF_COND.dorDias + ' dias: NENHUMA troca de variante aplicada (regra: desce/mantém com dor).' }); return out; }
   if (ctx.ader != null && ctx.ader < PF_COND.aderMantem) { out.push({ t:'av', x:'Aderência ' + ctx.ader + '% (<' + PF_COND.aderMantem + '%): sem troca de variante nesta fase.' }); return out; }
   const sobe = ctx.sobe || [], WL = ['joelho','quadril','isquio','gluteo','emp_h','emp_v','puxar_v','puxar_h'], usados = {}, todos = [];
