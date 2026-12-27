@@ -1269,6 +1269,8 @@ body.rn .hm-hero{background:linear-gradient(135deg,color-mix(in srgb,var(--P) 26
 .hm-tr{display:flex;align-items:center;gap:8px;border-top:1px solid var(--bd2);padding:6px 0}.hm-tr[hidden]{display:none}
 .hm-tn{flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;color:var(--tx);font:inherit;cursor:pointer}.hm-tn b{display:block;font-size:12.5px}.hm-tn small{display:block;font-size:10.5px;color:var(--t3);margin-bottom:3px}
 .hm-tr>.btn{font-size:11px;padding:4px 10px;white-space:nowrap}
+html body .hm-tr{flex-wrap:wrap}html body .hm-dm{flex:0 0 100%;min-width:0}html body .hm-dm .hm-it{font-size:11px;margin:2px 0 0}
+.hm-ac{display:flex;align-items:center;gap:6px;padding:4px 2px;font-size:12px;border-top:1px solid var(--bd2)}.hm-ac>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hm-ac .btn{font-size:10.5px;padding:3px 8px}.hm-ac input{width:125px;font-size:11px;padding:2px 4px}
 #mobnav{display:none}
 @media(max-width:700px){
 #mobnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--card);border-top:1px solid var(--bd);padding:4px 0 calc(4px + env(safe-area-inset-bottom))}
@@ -1283,7 +1285,7 @@ body.rn .hm-hero{background:linear-gradient(135deg,color-mix(in srgb,var(--P) 26
 .hcol{display:flex;flex-direction:column;gap:12px;min-width:0}.hg-tr{min-width:0}
 .hm-2c{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
 @media(max-width:1599px){#home-grid.hm-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:auto 1fr}#home-grid>.hcol:nth-child(2){grid-column:1;grid-row:1/span 2}#home-grid>.hcol:nth-child(1){grid-column:2;grid-row:1}#home-grid>.hcol:nth-child(3){grid-column:2;grid-row:2}}
-.hm-trl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;align-content:start;max-height:312px;overflow-y:auto;padding-right:4px}
+.hm-trl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;align-content:start;max-height:312px;overflow-y:auto;padding-right:4px}html body .hm-trl{max-height:460px}
 .hm-tr{border:0!important;border-top:1px solid var(--bd2)!important;border-radius:0;padding:6px 2px;background:none;min-width:0}
 .hm-tr:hover{background:color-mix(in srgb,var(--P) 7%,transparent)}
 .hm-tn{display:block;min-width:0}.hm-tn b{display:inline;margin-right:8px;font-size:12.5px;white-space:nowrap}
@@ -5102,7 +5104,7 @@ function personalPubRender(){
 }
 
 // ══ v59: Início (dashboard), barra superior, Notas, abas da Configuração, Aparência ══
-var MOVH_VER = 'v73.8 · 27/12';
+var MOVH_VER = 'v73.9 · 27/12';
 function verAplicar(){ const e = document.querySelector('.sb-ver'); if (e) e.textContent = MOVH_VER; }
 
 // ── Visual (Rubro-Negro translúcido | Clean | Clássico) e tema ──
@@ -5290,7 +5292,8 @@ function homeFiltro(f){
   c.querySelectorAll('.hm-tr').forEach(r=>{r.hidden=!(f==='t'||r.dataset[f]==='1');});
 }
 // Cartão Treinos: ciclo de cada aluno (semana X de Y) com a ação certa em 1 toque.
-function homeTreinosHTML(at){
+function homeTreinosHTML(at,dm,solto,pg,rodape){
+  dm=dm||{};
   const venc={};homeVencerLista(at).forEach(x=>{venc[x.a.id]=x;});
   const fila={};mbFilaItens().forEach(x=>{fila[x.a.id]=x;});
   const br=d=>escAttr(String(d).split('-').reverse().join('/'));
@@ -5306,7 +5309,7 @@ function homeTreinosHTML(at){
       else if(f&&f.loop)info+=' · em loop';
       if(v&&!r&&v.nome){tit=v.nome+(v.prox?' → '+v.prox:'');}
     }
-    return {a,info,tit,pct,cor,m,bt,cls,ord,r,u:!!(v||r||!a.protocoloAtivo)};
+    return {a,info,tit,pct,cor,m,bt,cls,ord,r,u:!!(v||r||!a.protocoloAtivo||dm[a.id])};
   }).sort((x,y)=>(y.u-x.u)||(x.ord-y.ord));
   if(!L.length)return '';
   const nU=L.filter(x=>x.u).length,nR=L.filter(x=>x.r).length;
@@ -5315,9 +5318,18 @@ function homeTreinosHTML(at){
   const linhas=L.map(x=>{
     const n=(x.a.nome||'Aluno').split(' '),nm=n[0]+(n[1]?' '+n[1]:'');
     const oc=x.m==='aluno'?'homeIrAluno(this.dataset.id)':'homeAbrirFase(this.dataset.id,this.dataset.m)';
-    return '<div class="hm-tr'+((x.cor==='#d8202f'||x.m==='aluno')?' urg':'')+'" data-id="'+escAttr(x.a.id)+'" data-a="'+(x.u?1:0)+'" data-r="'+(x.r?1:0)+'"'+((f==='t'||(f==='a'&&x.u)||(f==='r'&&x.r))?'':' hidden')+'><button type="button" class="hm-tn" data-id="'+escAttr(x.a.id)+'" title="'+escAttr(x.info+(x.tit?' · '+x.tit:''))+'" onclick="homeIrAluno(this.dataset.id)"><b>'+escAttr(nm)+'</b><small>'+x.info+'</small>'+(x.pct?'<span class="hm-bar"><i style="width:'+x.pct+'%;background:'+x.cor+'"></i></span>':'')+'</button><button type="button" class="btn '+x.cls+'" data-id="'+escAttr(x.a.id)+'" data-m="'+x.m+'" onclick="'+oc+'">'+x.bt+'</button></div>';
+    return '<div class="hm-tr'+((x.cor==='#d8202f'||x.m==='aluno')?' urg':'')+'" data-id="'+escAttr(x.a.id)+'" data-a="'+(x.u?1:0)+'" data-r="'+(x.r?1:0)+'"'+((f==='t'||(f==='a'&&x.u)||(f==='r'&&x.r))?'':' hidden')+'><button type="button" class="hm-tn" data-id="'+escAttr(x.a.id)+'" title="'+escAttr(x.info+(x.tit?' · '+x.tit:''))+'" onclick="homeIrAluno(this.dataset.id)"><b>'+escAttr(nm)+'</b><small>'+x.info+'</small>'+(x.pct?'<span class="hm-bar"><i style="width:'+x.pct+'%;background:'+x.cor+'"></i></span>':'')+'</button><button type="button" class="btn '+x.cls+'" data-id="'+escAttr(x.a.id)+'" data-m="'+x.m+'" onclick="'+oc+'">'+x.bt+'</button>'+(dm[x.a.id]?'<div class="hm-dm">'+dm[x.a.id]+'</div>':'')+'</div>';
   }).join('');
-  return '<section class="card hm-c" id="hm-treinos"><h3>🏋️ Treinos <span class="sp"></span><small style="color:var(--t3);font-weight:500">por urgência</small></h3><div class="hm-f">'+chip('a','Atualizar',nU)+chip('r','Rascunhos',nR)+chip('t','Todos',L.length)+'</div><div class="hm-trl">'+linhas+'</div></section>';
+  return '<section class="card hm-c" id="hm-treinos"><h3>🏋️ Treinos <span class="sp"></span><small style="color:var(--t3);font-weight:500">'+(pg&&pg.total?pg.feitas+' de '+pg.total+' tarefas feitas':'por urgência')+'</small></h3>'+(pg&&pg.total?'<div class="hm-bar" style="margin-bottom:6px"><i style="width:'+Math.round(100*pg.feitas/pg.total)+'%;background:#1fb583"></i></div>':'')+(solto||'')+'<div class="hm-f">'+chip('a','Atualizar',nU)+chip('r','Rascunhos',nR)+chip('t','Todos',L.length)+'</div><div class="hm-trl">'+linhas+'</div>'+(rodape||'')+'</section>';
+}
+var homeSemDataAberto=false;
+async function homeAcesso(id,data){
+  if(!data){const d=new Date();d.setDate(d.getDate()+30);data=mbIsoLocal(d);}
+  if(!/^20\d\d-\d\d-\d\d$/.test(data))return;
+  const {error}=await mbClient.from('alunos').update({acesso_fim:data}).eq('id',id);
+  if(error){notify('Erro: '+error.message);return;}
+  const a=(mbPainelAlunos||[]).find(x=>x.id===id);if(a)a.acesso_fim=data;
+  homeRender();try{homeCacheSalvar();}catch(e){}notify('Acesso de '+((a&&a.nome)||'aluno').split(' ')[0]+' até '+data.split('-').reverse().join('/'));
 }
 var HM_DEM = ['💠','🔁','🆕','⚠️'];
 function homeRender(){
@@ -5350,11 +5362,12 @@ function homeRender(){
   const corpoT = demT.slice(0, 6).map(it).join('') + (demT.length > 6 ? '<details class="hm-sem"><summary>ver mais ' + (demT.length - 6) + '</summary>' + demT.slice(6).map(it).join('') + '</details>' : '') + restoT.slice(0, 6).map(it).join('') + (restoT.length > 6 ? '<details class="hm-sem"><summary>ver mais ' + (restoT.length - 6) + '</summary>' + restoT.slice(6).map(it).join('') + '</details>' : '');
   const pg_ = homeProgresso(demT.concat(restoT, pix).map(x => x.i + (x.aid || x.t)).concat(acesso.map(x => x.i + (x.aid || x.t)), pacAl.map(x => 'pc' + x.a.id)));
   const barra = pg_.total ? '<div class="hm-bar" style="margin-bottom:6px"><i style="width:' + Math.round(100 * pg_.feitas / pg_.total) + '%;background:#1fb583"></i></div>' : '';
-  const corpoD = pix.map(it).join('') + pacIt.join('') + acesso.slice(0, 6).map(it).join('') + (semData ? '<button type="button" class="hm-it n0" onclick="nav(\'alunos\')"><span>📅</span><span>' + semData + ' aluno' + (semData > 1 ? 's' : '') + ' sem data de acesso · o aviso diário só vale com ela</span></button>' : '');
+  const corpoD = pix.map(it).join('') + pacIt.join('') + acesso.slice(0, 6).map(it).join('') + (semData ? '<details class="hm-sem" id="hm-semdata"' + (homeSemDataAberto ? ' open' : '') + ' ontoggle="homeSemDataAberto=this.open"><summary>📅 <b>' + semData + ' aluno' + (semData > 1 ? 's' : '') + ' sem data de acesso</b> · definir aqui</summary>' + at.filter(a => !a.acesso_fim).map(a => '<div class="hm-ac"><span>' + escAttr(a.nome || 'Aluno') + '</span><button type="button" class="btn bs" data-id="' + escAttr(a.id) + '" onclick="homeAcesso(this.dataset.id)">+30 dias</button><input type="date" data-id="' + escAttr(a.id) + '" onchange="homeAcesso(this.dataset.id,this.value)" title="Ou escolha a data final"/></div>').join('') + '</details>' : '');
   const semH = semSinal.length ? '<details class="hm-sem"><summary>😴 <b>' + semSinal.length + ' aluno' + (semSinal.length > 1 ? 's' : '') + ' sem sinal há 5d+</b> · ' + semSinal.slice(0, 4).map(x => escAttr(x.t.split(' · ')[0])).join(', ') + (semSinal.length > 4 ? '…' : '') + '</summary>' + semSinal.map(it).join('') + '</details>' : '';
   const semApp = at.filter(a => a.auth_id && !a.app_instalado_em && !/teste|lguilh3rme/i.test(a.nome || ''));
   const semAppH = semApp.length ? '<details class="hm-sem"><summary>📲 <b>' + semApp.length + ' aluno' + (semApp.length > 1 ? 's' : '') + ' sem o app instalado</b> · ' + semApp.slice(0, 4).map(a => escAttr((a.nome || '').split(' ')[0])).join(', ') + (semApp.length > 4 ? '…' : '') + '</summary>' + semApp.map(a => '<button type="button" class="hm-it n0" data-id="' + escAttr(a.id || '') + '" onclick="homeIrAluno(this.dataset.id)"><span>📲</span><span>' + escAttr(a.nome || 'Aluno') + ' · pedir para instalar o app</span></button>').join('') + '</details>' : '';
-  const cTar = '<section class="card hm-c"><h3>✅ Tarefas de hoje <span class="sp"></span><small style="color:var(--t3);font-weight:500">' + (pg_.total ? pg_.feitas + ' de ' + pg_.total + ' feitas' : '0') + '</small></h3>' + barra + grp('🏋️ Treinos', nT, corpoT, 'Nada pendente. 🎉') + semH + semAppH + '</section>';
+  const dm = {}, temLinha = {}; let solto = ''; at.forEach(a => temLinha[a.id] = 1);
+  demT.concat(restoT).forEach(x => { if (x.i === '🕐') return; if (temLinha[x.aid]) dm[x.aid] = (dm[x.aid] || '') + it(x); else solto += it(x); });
   const cCob = '<section class="card hm-c">' + grp('💰 Pagamentos e vencimentos', nD, corpoD, 'Tudo em dia. 🎉') + '</section>';
   const dia = (off, rot) => {
     const d = new Date(); d.setDate(d.getDate() + off); const k = coletivasDateKey(d);
@@ -5375,7 +5388,7 @@ function homeRender(){
   const cAcF = gr.length ? cAc : slim('🔔 Alunos recentes', 'sem atividade'), cAgF = (cAg.split('Nada programado.').length === 3) ? slim('🗓️ Agenda', 'nada hoje nem amanhã') : cAg;
   const cPac = pacs.length ? '<section class="card hm-c"><h3>🏋️ Pacotes do personal <span class="sp"></span><small style="color:var(--t3);font-weight:500">' + pacs.length + '</small></h3>' + pacs.map(x => '<button type="button" class="hm-it' + ((x.st.rest <= 1 || x.st.dias <= 7) ? ' n2' : '') + '" data-id="' + escAttr(x.a.id) + '" onclick="homeIrAulas(this.dataset.id)"><span>🏋️</span><span><b>' + escAttr((x.a.nome || 'Aluno').split(' ')[0]) + '</b> · ' + x.st.dadas + '/' + x.st.total + ' aulas · vence ' + pcBR(x.st.fim) + '</span><span class="t">' + x.st.rest + ' rest. <span class="btn ' + (pcEstado(x.a.id, pcIso(new Date())) === 'ok' ? 'bs' : 'bp') + '" style="font-size:10.5px;padding:3px 8px" data-id="' + escAttr(x.a.id) + '" onclick="event.stopPropagation();homePcHoje(this.dataset.id)" title="Marca (ou desmarca) a aula de hoje; em dupla vale para os dois">' + (pcEstado(x.a.id, pcIso(new Date())) === 'ok' ? '✓ hoje' : '✅ Hoje') + '</span></span></button>').join('') + '</section>' : '';
   const hg = (c, h) => '<div class="hg hg-' + c + '">' + h + '</div>', hc = h => '<div class="hcol">' + h + '</div>';
-  G.innerHTML = hc(hg('hero', homeHeroHTML()) + hg('ac', cAcF) + hg('no', cNo)) + hc(hg('tr', homeTreinosHTML(at)) + hg('tar', cTar) + hg('cob', cCob)) + hc(hg('ag', cAgF) + hg('pac', cPac));
+  G.innerHTML = hc(hg('hero', homeHeroHTML()) + hg('ac', cAcF) + hg('no', cNo)) + hc(hg('tr', homeTreinosHTML(at, dm, solto, pg_, semH + semAppH)) + hg('cob', cCob)) + hc(hg('ag', cAgF) + hg('pac', cPac));
 }
 
 // ── Notas (por contexto: geral, aluno, dia, exercício) + atalho para o Google Keep ──

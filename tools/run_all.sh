@@ -55,7 +55,7 @@ chk volume_musculos 9 0 python3 $T/volume_musculos.py $R/index.html
 chk app_header 2 0 python3 $T/app_header.py $X/app/app.html
 chk app_personal 3 0 python3 $T/app_personal.py $X/app/app.html
 chk anamnese_v2 11 0 python3 $T/anamnese_v2.py $X/app/app.html
-chk inicio_tarefas 9 0 python3 $T/inicio_tarefas.py $R/index.html
+chk inicio_tarefas 11 0 python3 $T/inicio_tarefas.py $R/index.html
 chk aulas_personal 8 0 python3 $T/aulas_personal.py $R/index.html
 chk personal_chips 8 0 python3 $T/personal_chips.py $R/index.html
 chk jornada 6 0 python3 $T/jornada.py $R/index.html
