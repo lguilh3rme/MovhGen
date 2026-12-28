@@ -1352,6 +1352,15 @@ body.tv-on{overflow:hidden}
 .nt-dot{width:16px;height:16px;border-radius:50%;cursor:pointer;border:2px solid transparent;background:var(--nc)}.nt-dot.on{border-color:var(--tx)}
 .nt-ck{margin:6px 0 0;font-size:12.5px}.nt-ck label{display:flex;gap:6px;align-items:center;padding:2px 0}.nt-ck .d{text-decoration:line-through;opacity:.55}
 .nt-b b{font-weight:700;margin-left:2px}
+/* v74: identidade única com o app, Início mais calmo, toque no celular */
+html[data-theme=dark] body.rn{--bg:#0E1524!important;--card:#162033!important;--cl:#1C2840!important;--bd:#263350!important;--bd2:#1F2A44!important;--tx:#EEF2FA!important;--t2:#B4C0D6!important;--t3:#94A2BD!important;--ip:#111A2C!important;--sb:#0B111E!important;background:#0E1524!important}
+html[data-theme=dark] body.rn .card,html[data-theme=dark] body.rn .hm-k{background:#162033!important;border-color:#263350!important}
+html[data-theme=dark] body.rn .tb{background:#0B111E!important}
+html body .hm-it .btn.bp{background:transparent!important;border:1px solid var(--P)!important;color:var(--Pd)!important;box-shadow:none!important}
+html body #home-grid .hm-it.n2,html body #home-grid .hm-it.n3,html body #home-grid .hm-it.n2 span,html body #home-grid .hm-it.n3 span{color:var(--tx)}
+html body .hm-it .btn,html body .hm-it .t .btn{min-height:26px}
+@media(max-width:700px){html body #page-home .hm-k,html body #page-home .hm-it,html body #page-home .hm-tr>.btn,html body #page-home .hm-f button,html body .hm-it .btn,html body .hm-ac .btn,html body .hm-ac input{min-height:40px!important}
+html body .tb button{min-width:40px;min-height:40px}html body #page-home .hm-k .s{font-size:11px!important}}
 </style>
 <script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 </head>
@@ -5104,7 +5113,7 @@ function personalPubRender(){
 }
 
 // ══ v59: Início (dashboard), barra superior, Notas, abas da Configuração, Aparência ══
-var MOVH_VER = 'v73.9 · 27/12';
+var MOVH_VER = 'v74.0 · 28/12';
 function verAplicar(){ const e = document.querySelector('.sb-ver'); if (e) e.textContent = MOVH_VER; }
 
 // ── Visual (Rubro-Negro translúcido | Clean | Clássico) e tema ──
@@ -15469,7 +15478,7 @@ function exportarComLogin(){
 <meta name="theme-color" content="#111110"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MOVH"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
 :root{--P:#7C74DC;--Pl:#EEEDFE;--Pd:#3A3290;--G:#1A9E72;--Gl:#E0F5EE;--Gd:#085040;--bg:#F2F1EE;--card:#FFF;--tx:#1A1A18;--t2:#666;--t3:#6B6A66;--bd:#DDDBD4;--r:10px;--rs:6px;--font-d:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;--font-b:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 [data-theme=dark]{--bg:#111110;--card:#1C1C1A;--tx:#F0EDE8;--t2:#A0A09A;--t3:#8E8E8A;--bd:#2A2A27;--Pl:#1E1C3A;--Pd:#B0AAF8;--Gl:#0F2A22}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -16381,6 +16390,23 @@ body.xo-open #movh-descanso-widget{display:none!important}
 .xi .xo-btn.xi-go.ok{background:var(--G);color:#06210f}
 .xi .xo-info{text-align:left;margin:0;font-size:11.5px}
 .xo-fac .xo-playbtn i{width:52px;height:52px;border-radius:50%;background:rgba(214,40,57,.95);color:#fff;font-style:normal;font-size:18px;display:grid;place-items:center}
+/* v74: identidade única (azul escuro), toque >=40px e texto >=11px */
+:root[data-theme=dark],:root[data-theme=dark] body{--bg:#0E1524!important;--card:#162033!important;--cl:#1C2840!important;--bd:#263350!important;--bd2:#1F2A44!important;--tx:#EEF2FA!important;--t2:#B4C0D6!important;--t3:#94A2BD!important;--ip:#111A2C!important;--font-b:'Poppins','Inter',sans-serif;--font-d:'Poppins','Plus Jakarta Sans',sans-serif}
+:root[data-theme=dark] body{background:#0E1524!important}
+:root[data-theme=dark] body .bloco,:root[data-theme=dark] body .ec{background:#162033!important;border-color:#263350!important;box-shadow:none!important}
+body #treinoScreen .relogio-top,body #treinoScreen .badges .badge.b2,body #treinoScreen .dica-series{display:none!important}
+body .dm{width:40px!important;height:40px!important}
+body #treinoScreen .regbtn{min-height:40px}
+body #treinoScreen .acoes-topo{flex-wrap:wrap!important;overflow:visible!important;row-gap:6px}
+body #treinoScreen .nt-b{min-height:40px;max-width:100%}body #treinoScreen .nt-bt{min-height:40px}body #treinoScreen .nt-bx{min-width:40px;min-height:40px}
+body #treinoScreen .semana-strip-dia{min-height:48px;font-size:12px}
+body #treinoScreen .semana-strip-dia .ssd-data{font-size:11px!important;opacity:.85}
+body #treinoScreen .semana-strip-mais{flex-basis:36px}
+body #treinoScreen .semana-strip-dia.sel,body #treinoScreen .semana-strip-dia.hoje.sel{background:var(--P)!important;border-color:var(--P)!important;color:#fff!important}
+body #treinoScreen .semana-strip-dia.sel *{color:#fff!important}body #treinoScreen .semana-strip-dia.sel .ssd-dot{background:#fff!important}
+body #treinoScreen .badge{font-size:12px}
+body #treinoScreen .bloco.agora{border:1px solid var(--P)!important;box-shadow:none!important}
+body #treinoScreen .bag{background:transparent!important;color:var(--t2)!important}
 </style>
 </head>
 <body>
