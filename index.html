@@ -1314,6 +1314,15 @@ body.tv-on{overflow:hidden}
 .tv-card b{font-size:11vh;line-height:1.05;color:#ff5a66}.tv-card span{font-size:3.8vh;font-weight:600}.tv-card small{font-size:2.2vh;color:#9a9ca8}.tv-card.now{background:#3a0d14;border-color:#d8202f;box-shadow:0 0 0 .4vh #d8202f}
 .tv-c{display:grid;grid-template-columns:1.7fr 1fr;gap:3vw;height:100%}.tv-cur{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.tv-cur small{font-size:3vh;color:#ff5a66;font-weight:600}.tv-cur b{font-size:21vh;line-height:1;color:#ff5a66;margin:3vh 0 1vh}.tv-cur span{font-size:9vh;font-weight:700;line-height:1.1}
 .tv-side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh}.tv-nx{width:100%;display:flex;flex-direction:column;gap:1vh}.tv-nx div{display:flex;gap:1.2vw;background:#13151d;border-radius:1.4vh;padding:1.3vh 1.4vw;font-size:3.2vh}.tv-nx b{color:#ffa35a;min-width:3.2em}
+@media (min-width:761px) and (orientation:landscape){html body .tv-ctl{font-size:2.5vh}html body .tv-ctl button{font-size:2.5vh;font-weight:800;min-height:6.4vh;min-width:6.4vh;padding:.8vh 2vh;border-radius:1.4vh}}
+.cr-bg{position:fixed;inset:0;z-index:5;background:rgba(4,5,9,.82);display:flex;align-items:center;justify-content:center;padding:2vh 2vw}
+.cr-p{background:#10131b;border:1px solid #2c2f3a;border-radius:18px;width:min(900px,100%);max-height:96vh;overflow:auto;padding:clamp(12px,2.4vh,28px);display:flex;flex-direction:column;gap:clamp(10px,1.8vh,20px);font-size:clamp(15px,2.4vh,24px);color:#f3f3f6}
+.cr-row{display:flex;flex-wrap:wrap;gap:.5em;align-items:center}.cr-row>span{flex:0 0 5.6em;font-size:.8em;color:#9aa0b4;font-weight:700}
+.cr-p button{font:inherit;font-weight:800;color:#f3f3f6;background:#1b1f2b;border:2px solid #2c2f3a;border-radius:.6em;min-height:2.4em;padding:.2em .8em;cursor:pointer}
+.cr-p button.on{background:#d8202f;border-color:#d8202f;color:#fff}.cr-p button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.cr-m{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:.5em}.cr-m button{min-height:3.2em}
+.cr-st{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:.6em}.cr-st>div{background:#171a24;border-radius:.7em;padding:.4em;text-align:center}.cr-st small{display:block;font-size:.75em;color:#9aa0b4;font-weight:700}
+.cr-st p{display:flex;align-items:center;justify-content:space-between;gap:.3em;margin:.2em 0 0}.cr-st p b{font-size:1.6em;font-variant-numeric:tabular-nums}.cr-st button{width:2.4em;padding:0;font-size:1.1em}
 .tv-ctl{display:flex;gap:.8vh;flex-wrap:wrap;align-items:center;transition:opacity .3s;font-size:1.7vh}
 .tv-ctl button,.tv-ctl select,.tv-ctl input{font:inherit;color:#f3f3f6;background:#171a24;border:1px solid #2c2f3a;border-radius:1vh;padding:.7vh 1.2vh}.tv-ctl button{cursor:pointer}.tv-ctl button.on{background:#d8202f;border-color:#d8202f}.tv-ctl input{width:4.2em}.tv-ctl select{width:auto}.tv-ctl label{display:flex;gap:.6vh;align-items:center;color:#9a9ca8}.tv-ctl .sp{flex:1}.tv-pl{color:#ff5a66;text-decoration:none;font-size:.6em;margin-left:.4em;border:1px solid #3a3d4a;border-radius:99px;padding:0 .5em}.cl-cron{flex-wrap:wrap;gap:6px 10px;align-items:center}.cl-cron select{width:auto!important;flex:0 0 auto}.cl-cron label{display:flex;gap:4px;align-items:center;font-size:11px}.cl-cron input[type=number]{width:4.4em}.cl-ib.on{color:var(--P)}
 @media(prefers-reduced-motion:no-preference){.tv-card.now,.tv-ex.now{transition:background .25s}}
@@ -4135,7 +4144,7 @@ function tvFsChange(){if(TV.fs&&!document.fullscreenElement)tvFechar();}
 function tvFechar(){clearInterval(TV.tick);TV.rod=false;const o=document.getElementById('tv');if(o)o.classList.remove('on');document.body.classList.remove('tv-on');document.removeEventListener('keydown',tvKey);document.removeEventListener('fullscreenchange',tvFsChange);TV.fs=false;try{if(document.fullscreenElement)document.exitFullscreen();}catch(e){}}
 function tvIdle(){const o=document.getElementById('tv');if(!o)return;o.classList.remove('idle');clearTimeout(TV.idle);TV.idle=setTimeout(()=>{if(o.classList.contains('on')&&TV.rod)o.classList.add('idle');},3500);}
 function tvKey(e){
-  if(e.target&&/INPUT|SELECT/.test(e.target.tagName)&&e.key!=='Escape')return;
+  if(TV.cfg){if(e.key==='Escape'){e.preventDefault();tvCfgAbrir();}return;}
   if(e.key===' '){e.preventDefault();tvPlay();}else if(e.key==='Enter'||e.key==='ArrowRight'){e.preventDefault();tvProx();}else if(e.key==='ArrowLeft'){tvAnt();}
   else if(e.key==='1'||e.key==='2'||e.key==='3'){TV.lay='abc'[+e.key-1];tvCfg(1);tvRender();}else if(e.key==='Escape'){tvFechar();}
   tvIdle();
@@ -4199,6 +4208,25 @@ function tvPlay1(e){const u=TV.vid&&(e.url||(typeof getUrl==='function'?getUrl(e
 function tvExRows(b,now,u){return b.exercicios.map((e,i)=>'<div class="tv-ex'+(now===i?' now':'')+'"><b>'+escAttr(tvRepsTxt(e))+'</b><span>'+escAttr(e.nome||'')+tvPlay1(e)+'</span></div>').join('');}
 function tvFz(d){TV.fz=Math.max(.6,Math.min(1.5,+(TV.fz+d).toFixed(2)));tvCfg(1);tvRender();}
 function tvCronBloco(){const c=TV.bl[TV.bi].cron;if(!c)return;TV.modo=c.m==='cont'?'reps':'tempo';['w','t','d','r'].forEach(k=>{if(c[k]!=null)TV[k]=c[k];});}
+// painel do cronômetro: botões grandes (TV, toque e teclado) no lugar de listas e campos
+function tvPainel(){
+  var V=TV, mmss=function(v){return v<60?v+'s':Math.floor(v/60)+':'+String(v%60).padStart(2,'0');};
+  var bt=function(k,txt,on,fn){return '<button type="button" data-k="'+k+'" class="'+(on?'on':'')+'" onclick="'+fn+'">'+txt+'</button>';};
+  var st=function(k,nome,passo,min,fmt){return '<div><small>'+nome+'</small><p>'+bt(k+'-','−',0,'tvAj(&quot;'+k+'&quot;,'+Math.max(min,V[k]-passo)+')')+'<b>'+fmt(V[k])+'</b>'+bt(k+'+','+',0,'tvAj(&quot;'+k+'&quot;,'+(V[k]+passo)+')')+'</p></div>';};
+  var modos=[['tempo','Intervalado'],['reps','Rounds (toque)']], num=function(v){return v;}, h='<div class="cr-m" style="--n:'+modos.length+'">'+modos.map(function(m){return bt('m'+m[0],m[1],V.modo===m[0],'tvModo(&quot;'+m[0]+'&quot;)');}).join('')+'</div>';
+  if(V.modo==='tempo'){
+    h+='<div class="cr-row"><span>Prontos</span>'+[[20,10],[30,15],[40,20],[45,15],[60,20]].map(function(p){return bt('p'+p[0],p[0]+'/'+p[1],V.w===p[0]&&V.t===p[1],'tvPronto('+p[0]+','+p[1]+')');}).join('')+'</div>';
+    h+='<div class="cr-st">'+st('w','Trabalho',5,5,mmss)+st('t','Troca',5,0,mmss)+st('d','Descanso entre rounds',15,0,mmss)+st('r','Rounds',1,1,num)+'</div>';
+  }else{
+    h+='<div class="cr-st">'+(V.modo==='reps'?st('r','Rounds',1,1,num):'')+''+'</div>';
+  }
+  h+='<div class="cr-row"><span>Preparo</span>'+[0,5,10].map(function(v){return bt('pre'+v,v?v+'s':'Sem',V.pre===v,'tvAj(&quot;pre&quot;,'+v+')');}).join('')+'</div>';
+  return '<div class="cr-bg" onclick="if(event.target===this)tvCfgAbrir()"><div class="cr-p">'+h+'<div class="cr-row">'+bt('ok','✔ Pronto',1,'tvCfgAbrir()')+'</div></div></div>';
+}
+function tvCfgAbrir(){TV.cfg=!TV.cfg;tvRender();}
+function tvModo(m){TV.modo=m;tvCfg(1);tvReset();tvRender();}
+function tvAj(k,v){TV[k]=v;tvCfg(1);tvReset();tvRender();}
+function tvPronto(w,t){TV.w=w;TV.t=t;tvCfg(1);tvReset();tvRender();}
 function tvRender(){
   const o=document.getElementById('tv');if(!o)return;
   const s=TV.steps[TV.k],bl=TV.bl,b=bl[TV.bi],now=s.t==='fim'?-1:s.i;
@@ -4219,11 +4247,12 @@ function tvRender(){
     else{const i=Math.max(0,now),e=b.exercicios[i],nx=b.exercicios.slice(i+1,i+4);
       body='<div class="tv-c"><div class="tv-cur"><small>'+(s.t==='trans'?'Troca · ':'')+'Movimento '+(i+1)+' de '+b.exercicios.length+'</small><b>'+escAttr(tvRepsTxt(e))+'</b><span>'+escAttr(e.nome||'')+'</span></div><div class="tv-side">'+tvRingHtml('34vh')+(nx.length?'<div class="tv-nx">'+nx.map(x=>'<div><b>'+escAttr(tvRepsTxt(x))+'</b>'+escAttr(x.nome||'')+'</div>').join('')+'</div>':'')+'</div></div>';}
   }
-  const inp=(k,l,mx)=>'<label>'+l+'<input type="number" min="0" max="'+mx+'" value="'+TV[k]+'" onchange="TV.'+k+'=Math.max(0,+this.value||0);tvCfg(1);tvReset();tvRender()"></label>';
+  const f=document.activeElement&&document.activeElement.getAttribute('data-k');
   const lay=(k,l)=>'<button type="button" class="'+(TV.lay===k?'on':'')+'" onclick="TV.lay=\''+k+'\';tvCfg(1);tvRender()">'+l+'</button>';
   o.innerHTML='<div class="tv-top"><div class="tv-ti"><h1>'+escAttr(tit)+'</h1><small>'+lab+'</small><div class="tv-chips">'+chips+'</div></div>'+rnd+(TV.lay==='c'&&body.indexOf('tv-cur')>0?'':tvRingHtml('17vh'))+'</div><div class="tv-body">'+body+'</div>'+
-    '<div class="tv-ctl">'+lay('a','Lista')+lay('b','Estações')+lay('c','Foco')+'<button type="button" onclick="tvFz(-.1)" title="Letra menor">A−</button><button type="button" onclick="tvFz(.1)" title="Letra maior">A+</button><button type="button" class="'+(TV.vid?'on':'')+'" onclick="TV.vid=!TV.vid;tvCfg(1);tvRender()" title="Mostrar o botão de vídeo no fim de cada exercício">▶ Vídeos</button><button type="button" class="'+(TV.cfg?'on':'')+'" onclick="TV.cfg=!TV.cfg;tvRender()" title="Ajustar o cronômetro">⏱ Cronômetro</button>'+(TV.cfg?'<select onchange="TV.modo=this.value;tvCfg(1);tvReset();tvRender()"><option value="tempo"'+(TV.modo==='tempo'?' selected':'')+'>Por tempo</option><option value="reps"'+(TV.modo==='reps'?' selected':'')+'>Contínuo (toque no round)</option></select>'+(TV.modo==='tempo'?inp('w','Trabalho s',600)+inp('t','Troca s',120):'')+inp('d','Descanso s',600)+inp('r','Rounds',20):'')+
-    '<span class="sp"></span><button type="button" onclick="tvAnt()" title="Anterior (←)">⏮</button><button type="button" class="'+(TV.rod?'':'on')+'" onclick="tvPlay()" title="Espaço">'+(TV.rod?'⏸ Pausar':'▶ Iniciar')+'</button><button type="button" onclick="tvProx()" title="Próximo (Enter)">'+(TV.modo==='reps'&&s.t==='trab'?'✔ Round feito':'⏭')+'</button><button type="button" onclick="tvReset();tvRender()">↺</button><button type="button" onclick="TV.som=!TV.som;tvCfg(1);tvRender()">'+(TV.som?'🔊':'🔇')+'</button><button type="button" onclick="tvFechar()">✕ Sair</button></div>';
+    '<div class="tv-ctl">'+lay('a','Lista')+lay('b','Estações')+lay('c','Foco')+'<button type="button" onclick="tvFz(-.1)" title="Letra menor">A−</button><button type="button" onclick="tvFz(.1)" title="Letra maior">A+</button><button type="button" class="'+(TV.vid?'on':'')+'" onclick="TV.vid=!TV.vid;tvCfg(1);tvRender()" title="Mostrar o botão de vídeo no fim de cada exercício">▶ Vídeos</button><button type="button" class="'+(TV.cfg?'on':'')+'" onclick="tvCfgAbrir()" title="Ajustar o cronômetro">⏱ Cronômetro</button>'+
+    '<span class="sp"></span><button type="button" onclick="tvAnt()" title="Anterior (←)">⏮</button><button type="button" class="'+(TV.rod?'':'on')+'" onclick="tvPlay()" title="Espaço">'+(TV.rod?'⏸ Pausar':'▶ Iniciar')+'</button><button type="button" onclick="tvProx()" title="Próximo (Enter)">'+(TV.modo==='reps'&&s.t==='trab'?'✔ Round feito':'⏭')+'</button><button type="button" onclick="tvReset();tvRender()">↺</button><button type="button" onclick="TV.som=!TV.som;tvCfg(1);tvRender()">'+(TV.som?'🔊':'🔇')+'</button><button type="button" onclick="tvFechar()">✕ Sair</button></div>'+(TV.cfg?tvPainel():'');
+  const fk=o.querySelector('[data-k="'+f+'"]');if(fk)fk.focus();
   tvDraw();
 }
 function tvSel(i,all){TV.bi=i;TV.all=!!all&&TV.lay==='a';tvCronBloco();tvReset();tvRender();}
@@ -5104,7 +5133,7 @@ function personalPubRender(){
 }
 
 // ══ v59: Início (dashboard), barra superior, Notas, abas da Configuração, Aparência ══
-var MOVH_VER = 'v73.9 · 27/12';
+var MOVH_VER = 'v74.1 · 29/12';
 function verAplicar(){ const e = document.querySelector('.sb-ver'); if (e) e.textContent = MOVH_VER; }
 
 // ── Visual (Rubro-Negro translúcido | Clean | Clássico) e tema ──
@@ -16205,6 +16234,15 @@ body.preview-mode .toprow{position:static!important;padding:0;margin:0 0 6px}
 .atv-b{border:1px solid #20232e;border-top:.6vh solid var(--c);border-radius:1.4vh;background:#10131b;padding:1vh 1.2vw}.atv-bn{color:var(--c);font-weight:800;font-size:.8em;margin-bottom:.4vh}
 .atv-ex{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:.6em;padding:.15em .3em;border-radius:.6vh;font-size:1em;line-height:1.2;font-weight:700}.atv-ex b{color:#ff5a66;white-space:nowrap}.atv-ex.now{background:#3a0f16;outline:2px solid #e63946}
 .atv-pl{border:1px solid #3a3d4a;background:none;color:#ff5a66;border-radius:99px;font-size:.6em;padding:0 .6em;cursor:pointer}
+@media (min-width:761px) and (orientation:landscape){html body .atv-ctl{font-size:2.5vh}html body .atv-ctl button{font-size:2.5vh;font-weight:800;min-height:6.4vh;min-width:6.4vh;padding:.8vh 2vh;border-radius:1.4vh}html body .atv-cb button{font-size:3vh;min-height:7vh;min-width:9vh;border-radius:1.4vh}}
+.cr-bg{position:fixed;inset:0;z-index:5;background:rgba(4,5,9,.82);display:flex;align-items:center;justify-content:center;padding:2vh 2vw}
+.cr-p{background:#10131b;border:1px solid #2c2f3a;border-radius:18px;width:min(900px,100%);max-height:96vh;overflow:auto;padding:clamp(12px,2.4vh,28px);display:flex;flex-direction:column;gap:clamp(10px,1.8vh,20px);font-size:clamp(15px,2.4vh,24px);color:#f3f3f6}
+.cr-row{display:flex;flex-wrap:wrap;gap:.5em;align-items:center}.cr-row>span{flex:0 0 5.6em;font-size:.8em;color:#9aa0b4;font-weight:700}
+.cr-p button{font:inherit;font-weight:800;color:#f3f3f6;background:#1b1f2b;border:2px solid #2c2f3a;border-radius:.6em;min-height:2.4em;padding:.2em .8em;cursor:pointer}
+.cr-p button.on{background:#d8202f;border-color:#d8202f;color:#fff}.cr-p button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.cr-m{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:.5em}.cr-m button{min-height:3.2em}
+.cr-st{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:.6em}.cr-st>div{background:#171a24;border-radius:.7em;padding:.4em;text-align:center}.cr-st small{display:block;font-size:.75em;color:#9aa0b4;font-weight:700}
+.cr-st p{display:flex;align-items:center;justify-content:space-between;gap:.3em;margin:.2em 0 0}.cr-st p b{font-size:1.6em;font-variant-numeric:tabular-nums}.cr-st button{width:2.4em;padding:0;font-size:1.1em}
 .atv-ctl{display:flex;flex-wrap:wrap;gap:.8vh;align-items:center;font-size:max(1.7vh,12px)}.atv-ctl .sp{flex:1}.atv-ctl button{cursor:pointer}.atv-ctl button,.atv-ctl select,.atv-ctl input{font:inherit;color:#f3f3f6;background:#171a24;border:1px solid #2c2f3a;border-radius:1vh;padding:.7vh 1.2vh;width:auto}.atv-ctl input{width:4.5em}.atv-ctl button.on{background:#c8102e;border-color:#c8102e}.atv-ctl label{display:flex;gap:.5vh;align-items:center;color:#9aa0b0}
 @media (max-width:760px),(orientation:portrait){
 #aTv.on{font-size:calc(var(--fz,1)*4.3vw);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:8px}
@@ -20552,6 +20590,25 @@ function aTvPaint(){
   if (bx) { bx.style.setProperty('--cc', aTvCor(s, el)); bx.style.setProperty('--p', s.d ? Math.min(1, el / s.d).toFixed(3) : (s.t === 'fim' ? 1 : 0)); }
 }
 function aTvTick(){ var s = ATV.steps[ATV.k], el = (ATV.acc + (ATV.rod ? Date.now() - ATV.ini : 0)) / 1000; if (s.d && el >= s.d) { aTvProx(); return; } aTvPaint(); }
+// painel do cronômetro: botões grandes (TV, toque e teclado) no lugar de listas e campos
+function aTvPainel(){
+  var V=ATV, mmss=function(v){return v<60?v+'s':Math.floor(v/60)+':'+String(v%60).padStart(2,'0');};
+  var bt=function(k,txt,on,fn){return '<button type="button" data-k="'+k+'" class="'+(on?'on':'')+'" onclick="'+fn+'">'+txt+'</button>';};
+  var st=function(k,nome,passo,min,fmt){return '<div><small>'+nome+'</small><p>'+bt(k+'-','−',0,'aTvAj(&quot;'+k+'&quot;,'+Math.max(min,V[k]-passo)+')')+'<b>'+fmt(V[k])+'</b>'+bt(k+'+','+',0,'aTvAj(&quot;'+k+'&quot;,'+(V[k]+passo)+')')+'</p></div>';};
+  var modos=[['tempo','Intervalado'],['up','Contínuo'],['reps','Rounds']], num=function(v){return v;}, h='<div class="cr-m" style="--n:'+modos.length+'">'+modos.map(function(m){return bt('m'+m[0],m[1],V.modo===m[0],'aTvModo(&quot;'+m[0]+'&quot;)');}).join('')+'</div>';
+  if(V.modo==='tempo'){
+    h+='<div class="cr-row"><span>Prontos</span>'+[[20,10],[30,15],[40,20],[45,15],[60,20]].map(function(p){return bt('p'+p[0],p[0]+'/'+p[1],V.w===p[0]&&V.t===p[1],'aTvPronto('+p[0]+','+p[1]+')');}).join('')+'</div>';
+    h+='<div class="cr-st">'+st('w','Trabalho',5,5,mmss)+st('t','Troca',5,0,mmss)+st('d','Descanso entre rounds',15,0,mmss)+st('r','Rounds',1,1,num)+'</div>';
+  }else{
+    h+='<div class="cr-st">'+(V.modo==='reps'?st('r','Rounds',1,1,num):'')+st('cap','Limite de tempo',60,0,function(v){return v?mmss(v):'sem';})+'</div>';
+  }
+  h+='<div class="cr-row"><span>Preparo</span>'+[0,5,10].map(function(v){return bt('pre'+v,v?v+'s':'Sem',V.pre===v,'aTvAj(&quot;pre&quot;,'+v+')');}).join('')+'</div><div class="cr-row"><span>Visual</span>'+['barra','anel','fundo'].map(function(e){return bt('e'+e,e,V.est===e,'ATV.est=&quot;'+e+'&quot;;aTvRender()');}).join('')+'</div>';
+  return '<div class="cr-bg" onclick="if(event.target===this)aTvCfg()"><div class="cr-p">'+h+'<div class="cr-row">'+bt('ok','✔ Pronto',1,'aTvCfg()')+'</div></div></div>';
+}
+function aTvCfg(){ATV.cfg=!ATV.cfg;aTvRender();}
+function aTvModo(m){ATV.modo=m;aTvReset();aTvRender();}
+function aTvAj(k,v){ATV[k]=v;aTvReset();aTvRender();}
+function aTvPronto(w,t){ATV.w=w;ATV.t=t;aTvReset();aTvRender();}
 function aTvRender(){
   var o = document.getElementById('aTv'); if (!o) return;
   var s = ATV.steps[ATV.k], b = ATV.bl[ATV.bi], now = (s.t === 'work' || s.t === 'trans' || s.t === 'pre') ? s.i : -1, el = (ATV.acc + (ATV.rod ? Date.now() - ATV.ini : 0)) / 1000;
@@ -20568,15 +20625,13 @@ function aTvRender(){
     }).join('');
     return '<div class="atv-b" style="--c:' + cor + ';--rw:' + Math.max(1.6, (bb.exercicios || []).reduce(function(m, e){ return Math.max(m, String(aTvTxtRaw(e, bb.conjugado)).length); }, 0) * .62).toFixed(1) + 'em" onclick="aTvSel(' + bi + ',1)"><div class="atv-bn' + (bi === ATV.bi ? ' sel' : '') + '">' + aEsc(bb.nome || (bb.tipo === 'condicionamento' ? 'Condicionamento' : 'Bloco')) + (bi === ATV.bi ? ' ⏱' : '') + '</div>' + (bb.detalhes ? '<div class="atv-dt">' + aEsc(bb.detalhes) + '</div>' : '') + rows + '</div>';
   }).join('');
-  var inp = function(k, l){ return '<label>' + l + '<input type="number" min="0" value="' + ATV[k] + '" onchange="aTvSet(\\'' + k + '\\',this.value)"></label>'; };
-  var sel = function(k, ops){ return '<label>' + ops[0] + '<select onchange="aTvSet(\\'' + k + '\\',this.value)">' + ops[1].map(function(v){ return '<option value="' + v + '"' + (ATV[k] === v ? ' selected' : '') + '>' + (v ? v + 's' : 'não') + '</option>'; }).join('') + '</select></label>'; };
-  var est = ['barra', 'anel', 'fundo'].map(function(e){ return '<button type="button" class="' + (ATV.est === e ? 'on' : '') + '" onclick="ATV.est=\\'' + e + '\\';aTvRender()">' + e + '</button>'; }).join('');
-  var cfg = ATV.cfg ? '<select onchange="ATV.modo=this.value;aTvReset();aTvRender()"><option value="tempo"' + (ATV.modo === 'tempo' ? ' selected' : '') + '>Intervalos</option><option value="up"' + (ATV.modo === 'up' ? ' selected' : '') + '>Contagem contínua</option><option value="reps"' + (ATV.modo === 'reps' ? ' selected' : '') + '>Rounds (toque)</option></select>' + sel('pre', ['Preparo', [0, 5, 10]]) + (ATV.modo === 'tempo' ? inp('w', 'Trabalho s') + inp('t', 'Troca s') + inp('d', 'Descanso s') + inp('r', 'Rounds') : (ATV.modo === 'reps' ? inp('r', 'Rounds') : '') + inp('cap', 'Cap s')) + '<span class="atv-est">' + est + '</span>' : '';
+  var f=document.activeElement&&document.activeElement.getAttribute('data-k');
   var gs = o.querySelector('.atv-grid'), gt = gs ? gs.scrollTop : 0;
   o.style.cssText = '--fz:' + ATV.fz;
   o.innerHTML = '<div class="atv-top"><div class="atv-ti"><h1>Aula coletiva</h1><small>' + aTvDia() + '</small><div class="atv-chips"><button type="button" class="' + (ATV.all ? 'on' : '') + '" onclick="aTvSel(ATV.bi,1)">Aula toda</button>' + ATV.bl.map(function(x, i){ return '<button type="button" class="' + (!ATV.all && i === ATV.bi ? 'on' : '') + '" onclick="aTvSel(' + i + ')">' + aEsc(x.nome || 'Bloco') + '</button>'; }).join('') + '</div></div><div class="atv-cr atv-e-' + ATV.est + '" id="aTvBox"><div class="atv-ph">' + lab + (s.r && ATV.modo !== 'up' ? ' · ' + s.r + '/' + ATV.r : '') + '</div><div class="atv-ring"><div class="atv-clk" id="aTvClk">' + aTvFmt(aTvShow(s, el)) + '</div></div><div class="atv-bar"><i></i></div><div class="atv-cb"><button type="button" class="go ' + (ATV.rod ? '' : 'on') + '" onclick="aTvPlay()">' + (ATV.rod ? '⏸ Pausar' : '▶ Iniciar') + '</button><button type="button" onclick="aTvProx()" aria-label="Próximo">⏭</button><button type="button" onclick="aTvReset();aTvRender()" aria-label="Reiniciar">↺</button></div></div></div><div class="atv-grid" style="--n:' + ncol + (uu ? ';--u:' + uu.toFixed(2) + 'vh' : '') + '">' + cards + '</div>' +
-    '<div class="atv-ctl"><button type="button" onclick="aTvFz(-.1)">A−</button><button type="button" onclick="aTvFz(.1)">A+</button><button type="button" class="' + (ATV.vid ? 'on' : '') + '" onclick="ATV.vid=!ATV.vid;aTvRender()">▶ Vídeos</button><button type="button" class="' + (ATV.cfg ? 'on' : '') + '" onclick="ATV.cfg=!ATV.cfg;aTvRender()">⏱ Cronômetro</button>' + cfg +
-    '<span class="sp"></span><button type="button" onclick="aTvFechar()">✕ Sair</button></div>';
+    '<div class="atv-ctl"><button type="button" onclick="aTvFz(-.1)">A−</button><button type="button" onclick="aTvFz(.1)">A+</button><button type="button" class="' + (ATV.vid ? 'on' : '') + '" onclick="ATV.vid=!ATV.vid;aTvRender()">▶ Vídeos</button><button type="button" class="' + (ATV.cfg ? 'on' : '') + '" onclick="aTvCfg()">⏱ Cronômetro</button>' +
+    '<span class="sp"></span><button type="button" onclick="aTvFechar()">✕ Sair</button></div>' + (ATV.cfg ? aTvPainel() : '');
+  var fk = o.querySelector('[data-k="' + f + '"]'); if (fk) fk.focus();
   aTvPaint();
   var g2 = o.querySelector('.atv-grid'); if (g2) { g2.scrollTop = gt; var nw = g2.querySelector('.atv-ex.now'); if (nw && nw.getBoundingClientRect().bottom > g2.getBoundingClientRect().bottom - 4 || nw && nw.getBoundingClientRect().top < g2.getBoundingClientRect().top) nw.scrollIntoView({ block: 'center' }); }
 }
