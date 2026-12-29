@@ -4025,6 +4025,25 @@ function aTvPaint(){
   if (bx) { bx.style.setProperty('--cc', aTvCor(s, el)); bx.style.setProperty('--p', s.d ? Math.min(1, el / s.d).toFixed(3) : (s.t === 'fim' ? 1 : 0)); }
 }
 function aTvTick(){ var s = ATV.steps[ATV.k], el = (ATV.acc + (ATV.rod ? Date.now() - ATV.ini : 0)) / 1000; if (s.d && el >= s.d) { aTvProx(); return; } aTvPaint(); }
+// painel do cronômetro: botões grandes (TV, toque e teclado) no lugar de listas e campos
+function aTvPainel(){
+  var V=ATV, mmss=function(v){return v<60?v+'s':Math.floor(v/60)+':'+String(v%60).padStart(2,'0');};
+  var bt=function(k,txt,on,fn){return '<button type="button" data-k="'+k+'" class="'+(on?'on':'')+'" onclick="'+fn+'">'+txt+'</button>';};
+  var st=function(k,nome,passo,min,fmt){return '<div><small>'+nome+'</small><p>'+bt(k+'-','−',0,'aTvAj(&quot;'+k+'&quot;,'+Math.max(min,V[k]-passo)+')')+'<b>'+fmt(V[k])+'</b>'+bt(k+'+','+',0,'aTvAj(&quot;'+k+'&quot;,'+(V[k]+passo)+')')+'</p></div>';};
+  var modos=[['tempo','Intervalado'],['up','Contínuo'],['reps','Rounds']], num=function(v){return v;}, h='<div class="cr-m" style="--n:'+modos.length+'">'+modos.map(function(m){return bt('m'+m[0],m[1],V.modo===m[0],'aTvModo(&quot;'+m[0]+'&quot;)');}).join('')+'</div>';
+  if(V.modo==='tempo'){
+    h+='<div class="cr-row"><span>Prontos</span>'+[[20,10],[30,15],[40,20],[45,15],[60,20]].map(function(p){return bt('p'+p[0],p[0]+'/'+p[1],V.w===p[0]&&V.t===p[1],'aTvPronto('+p[0]+','+p[1]+')');}).join('')+'</div>';
+    h+='<div class="cr-st">'+st('w','Trabalho',5,5,mmss)+st('t','Troca',5,0,mmss)+st('d','Descanso entre rounds',15,0,mmss)+st('r','Rounds',1,1,num)+'</div>';
+  }else{
+    h+='<div class="cr-st">'+(V.modo==='reps'?st('r','Rounds',1,1,num):'')+st('cap','Limite de tempo',60,0,function(v){return v?mmss(v):'sem';})+'</div>';
+  }
+  h+='<div class="cr-row"><span>Preparo</span>'+[0,5,10].map(function(v){return bt('pre'+v,v?v+'s':'Sem',V.pre===v,'aTvAj(&quot;pre&quot;,'+v+')');}).join('')+'</div><div class="cr-row"><span>Visual</span>'+['barra','anel','fundo'].map(function(e){return bt('e'+e,e,V.est===e,'ATV.est=&quot;'+e+'&quot;;aTvRender()');}).join('')+'</div>';
+  return '<div class="cr-bg" onclick="if(event.target===this)aTvCfg()"><div class="cr-p">'+h+'<div class="cr-row">'+bt('ok','✔ Pronto',1,'aTvCfg()')+'</div></div></div>';
+}
+function aTvCfg(){ATV.cfg=!ATV.cfg;aTvRender();}
+function aTvModo(m){ATV.modo=m;aTvReset();aTvRender();}
+function aTvAj(k,v){ATV[k]=v;aTvReset();aTvRender();}
+function aTvPronto(w,t){ATV.w=w;ATV.t=t;aTvReset();aTvRender();}
 function aTvRender(){
   var o = document.getElementById('aTv'); if (!o) return;
   var s = ATV.steps[ATV.k], b = ATV.bl[ATV.bi], now = (s.t === 'work' || s.t === 'trans' || s.t === 'pre') ? s.i : -1, el = (ATV.acc + (ATV.rod ? Date.now() - ATV.ini : 0)) / 1000;
@@ -4041,15 +4060,13 @@ function aTvRender(){
     }).join('');
     return '<div class="atv-b" style="--c:' + cor + ';--rw:' + Math.max(1.6, (bb.exercicios || []).reduce(function(m, e){ return Math.max(m, String(aTvTxtRaw(e, bb.conjugado)).length); }, 0) * .62).toFixed(1) + 'em" onclick="aTvSel(' + bi + ',1)"><div class="atv-bn' + (bi === ATV.bi ? ' sel' : '') + '">' + aEsc(bb.nome || (bb.tipo === 'condicionamento' ? 'Condicionamento' : 'Bloco')) + (bi === ATV.bi ? ' ⏱' : '') + '</div>' + (bb.detalhes ? '<div class="atv-dt">' + aEsc(bb.detalhes) + '</div>' : '') + rows + '</div>';
   }).join('');
-  var inp = function(k, l){ return '<label>' + l + '<input type="number" min="0" value="' + ATV[k] + '" onchange="aTvSet(\'' + k + '\',this.value)"></label>'; };
-  var sel = function(k, ops){ return '<label>' + ops[0] + '<select onchange="aTvSet(\'' + k + '\',this.value)">' + ops[1].map(function(v){ return '<option value="' + v + '"' + (ATV[k] === v ? ' selected' : '') + '>' + (v ? v + 's' : 'não') + '</option>'; }).join('') + '</select></label>'; };
-  var est = ['barra', 'anel', 'fundo'].map(function(e){ return '<button type="button" class="' + (ATV.est === e ? 'on' : '') + '" onclick="ATV.est=\'' + e + '\';aTvRender()">' + e + '</button>'; }).join('');
-  var cfg = ATV.cfg ? '<select onchange="ATV.modo=this.value;aTvReset();aTvRender()"><option value="tempo"' + (ATV.modo === 'tempo' ? ' selected' : '') + '>Intervalos</option><option value="up"' + (ATV.modo === 'up' ? ' selected' : '') + '>Contagem contínua</option><option value="reps"' + (ATV.modo === 'reps' ? ' selected' : '') + '>Rounds (toque)</option></select>' + sel('pre', ['Preparo', [0, 5, 10]]) + (ATV.modo === 'tempo' ? inp('w', 'Trabalho s') + inp('t', 'Troca s') + inp('d', 'Descanso s') + inp('r', 'Rounds') : (ATV.modo === 'reps' ? inp('r', 'Rounds') : '') + inp('cap', 'Cap s')) + '<span class="atv-est">' + est + '</span>' : '';
+  var f=document.activeElement&&document.activeElement.getAttribute('data-k');
   var gs = o.querySelector('.atv-grid'), gt = gs ? gs.scrollTop : 0;
   o.style.cssText = '--fz:' + ATV.fz;
   o.innerHTML = '<div class="atv-top"><div class="atv-ti"><h1>Aula coletiva</h1><small>' + aTvDia() + '</small><div class="atv-chips"><button type="button" class="' + (ATV.all ? 'on' : '') + '" onclick="aTvSel(ATV.bi,1)">Aula toda</button>' + ATV.bl.map(function(x, i){ return '<button type="button" class="' + (!ATV.all && i === ATV.bi ? 'on' : '') + '" onclick="aTvSel(' + i + ')">' + aEsc(x.nome || 'Bloco') + '</button>'; }).join('') + '</div></div><div class="atv-cr atv-e-' + ATV.est + '" id="aTvBox"><div class="atv-ph">' + lab + (s.r && ATV.modo !== 'up' ? ' · ' + s.r + '/' + ATV.r : '') + '</div><div class="atv-ring"><div class="atv-clk" id="aTvClk">' + aTvFmt(aTvShow(s, el)) + '</div></div><div class="atv-bar"><i></i></div><div class="atv-cb"><button type="button" class="go ' + (ATV.rod ? '' : 'on') + '" onclick="aTvPlay()">' + (ATV.rod ? '⏸ Pausar' : '▶ Iniciar') + '</button><button type="button" onclick="aTvProx()" aria-label="Próximo">⏭</button><button type="button" onclick="aTvReset();aTvRender()" aria-label="Reiniciar">↺</button></div></div></div><div class="atv-grid" style="--n:' + ncol + (uu ? ';--u:' + uu.toFixed(2) + 'vh' : '') + '">' + cards + '</div>' +
-    '<div class="atv-ctl"><button type="button" onclick="aTvFz(-.1)">A−</button><button type="button" onclick="aTvFz(.1)">A+</button><button type="button" class="' + (ATV.vid ? 'on' : '') + '" onclick="ATV.vid=!ATV.vid;aTvRender()">▶ Vídeos</button><button type="button" class="' + (ATV.cfg ? 'on' : '') + '" onclick="ATV.cfg=!ATV.cfg;aTvRender()">⏱ Cronômetro</button>' + cfg +
-    '<span class="sp"></span><button type="button" onclick="aTvFechar()">✕ Sair</button></div>';
+    '<div class="atv-ctl"><button type="button" onclick="aTvFz(-.1)">A−</button><button type="button" onclick="aTvFz(.1)">A+</button><button type="button" class="' + (ATV.vid ? 'on' : '') + '" onclick="ATV.vid=!ATV.vid;aTvRender()">▶ Vídeos</button><button type="button" class="' + (ATV.cfg ? 'on' : '') + '" onclick="aTvCfg()">⏱ Cronômetro</button>' +
+    '<span class="sp"></span><button type="button" onclick="aTvFechar()">✕ Sair</button></div>' + (ATV.cfg ? aTvPainel() : '');
+  var fk = o.querySelector('[data-k="' + f + '"]'); if (fk) fk.focus();
   aTvPaint();
   var g2 = o.querySelector('.atv-grid'); if (g2) { g2.scrollTop = gt; var nw = g2.querySelector('.atv-ex.now'); if (nw && nw.getBoundingClientRect().bottom > g2.getBoundingClientRect().bottom - 4 || nw && nw.getBoundingClientRect().top < g2.getBoundingClientRect().top) nw.scrollIntoView({ block: 'center' }); }
 }
