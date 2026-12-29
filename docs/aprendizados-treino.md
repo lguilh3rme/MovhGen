@@ -42,6 +42,7 @@ Objetivo: aprender padrões, avaliar e chegar ao protocolo base de 8 sem. RIR 3 
 - **Fechamento**: devolutiva (semáforo antes/depois) e escolha do split base (full body A/B ou upper/lower) pelos achados.
 
 ## Diário (acrescentar no topo)
+- 29/12: REGRA DO DONO para 6 estações: pensar em duplas de estações feitas emendadas (1-2, 3-4, 5-6; leitura a confirmar) com o mesmo implemento, material ou espaço, ou que se complementem; transição de 10 s; 1' de descanso ao fim da volta, contado só depois que a última terminar.
 - 03/12 23h: dono lembrou das progressões técnicas (além de carga): adicionada a escada de habilidade em docs/sistema-movh.md §2b (clean, snatch, kettlebell, agachamento/thruster, pliometria/corda, ginástica, carregar) com critério de passagem (3 séries limpas em 2 aulas) e backlog 'nível técnico por aluno'. Sem fonte publicada: prática nossa.
 - 03/12 22h50: dono gostou da relação alavanca × escada e quer consolidar o sistema nas coletivas, na consultoria (protocolos) e no personal, cada um com suas particularidades, com precisão e eficiência: criado docs/sistema-movh.md (motor comum + tabela por módulo + estado no Gerador + backlog).
 - 03/12 22h30: dono achou 4 semanas pouco: progressão das coletivas ampliada para 3 escalas (semana ondulatória, bloco de 4, ciclo de 12 semanas = 3 blocos Base/Construção/Consolidação com teste na S12) e temporada de 24-48 semanas (rodízio de ênfase e 1 habilidade nova por ciclo), com âncoras 60% + rotativos 40%, alívio reativo; fontes e limites em docs/coletivas-estrutura.md §4 e §7 e base-teorica §4.

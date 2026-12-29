@@ -16,3 +16,9 @@ Regra: ~60% âncoras (progridem), ~40% rotativos; formato nunca repete em dias s
 - Ter 05/01. A1: AMRAP 10' (hang clean 6, front squat 6, push press 6, corda 40) + estações (step-up + remada unilateral; ponte com anilha + flexão; avanço lateral + dead bug). A2: 3 bisets 3-1-1 (RDL + press; front squat + remada unilateral; split squat + prancha lateral) + localizada 2:2.
 - Qui 07/01. A1: EMOM 16' x4 (swing russo 15; goblet 10; recuo com press DB 5/lado; sprawl 6). A2: 3 bisets (goblet com pausa + remada unilateral; RDL unilateral + supino no chão; step-up + farmer carry) + localizada; core moderado.
 - Sáb 09/01. A1: 4 rounds for time, cap 12' (thruster DB 8, remada curvada DB 10, reverse lunge 10, escalador 20). A2: 3 bisets (sumo anilha + flexão; ponte DB + remada unilateral; avanço lateral + elevação lateral) + localizada.
+
+## Ajuste do dono (29/12): estações em duplas emendadas (vale sobre o rascunho acima)
+10 s de troca; 1' após a última terminar; sugestão 40 s por estação, 3 voltas.
+- Ter 05/01: barra (hang clean, front squat) · halter (step-up, remada unilateral) · corda/chão (corda, flexão).
+- Qui 07/01: KB (swing russo, goblet) · halter (recuo, press) · chão (sprawl, prancha alta).
+- Sáb 09/01: halter (thruster, remada curvada) · anilha (agachamento sumo, ponte) · chão (escalador, canivete).
