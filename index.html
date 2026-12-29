@@ -278,6 +278,7 @@ html body .kb-card-n{font-size:13px!important;font-weight:600}
 html body .kb-card-b{font-size:12.5px!important;color:var(--t2)!important;font-weight:600}
 html body .kb-grupo-nome{font-size:11.5px!important}
 html body .kb-card{padding:4px 8px!important;cursor:grab}
+html body .kbpg{flex-wrap:wrap!important;row-gap:4px}html body .kbcy{flex:1 0 100%;display:flex;gap:4px;flex-wrap:wrap;padding-left:2px}html body .kbcy button{font-family:inherit!important;font-size:10px!important;font-weight:700!important;line-height:1.2!important;min-height:0!important;height:auto!important;color:var(--t3);background:transparent;border:1px solid var(--bd)!important;border-radius:6px!important;padding:2px 8px!important;cursor:pointer}html body .kbcy button.on{background:var(--P)!important;border-color:var(--P)!important;color:#fff!important}
 html body .kb-card.kb-mc{cursor:default;gap:4px;align-items:center}
 html body #day-pages .kb-card .kb-mc-n,html body #day-pages .kb-card .kb-mc-r{background:transparent!important;border:0!important;box-shadow:none!important;padding:1px 0!important;height:auto!important;min-height:0!important;font-size:13px!important;font-weight:600!important;font-family:inherit;color:var(--tx)!important;outline:0;border-radius:0!important}
 html body .kb-card .kb-mc-n{flex:1 1 auto;min-width:0;width:auto}
@@ -5962,7 +5963,7 @@ function kbProgHTML(sid,cmp){
   }).join('');
   const add=cmp?'':kbFaseMenuHTML(sid);
   const hojeTxt=temD?(atual?('Semana '+Math.min(tot,semGlob)+'/'+tot):(hoje<fs[0].a?'Ainda não começou':'Concluído')):'Sem datas';
-  return '<div class="kbpg"><div class="kbpg-bar">'+seg+'</div>'+add+(cmp?'<span class="kbpg-i" style="cursor:default">'+hojeTxt+'</span>':'<button type="button" class="kbpg-i" onclick="pbCalAbrir(\''+sid+'\')" title="Abrir o calendário do treino">📅 '+hojeTxt+'</button>')+'</div>';
+  return '<div class="kbpg"><div class="kbpg-bar">'+seg+'</div>'+add+(cmp?'<span class="kbpg-i" style="cursor:default">'+hojeTxt+'</span>':'<button type="button" class="kbpg-i" onclick="pbCalAbrir(\''+sid+'\')" title="Abrir o calendário do treino">📅 '+hojeTxt+'</button>')+'</div>'+(cmp?'':kbCicHTML());
 }
 function kbDowsHTML(sem,d,sid){
   const N=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
@@ -14849,6 +14850,45 @@ async function mbExcluirTeste(testeId){
   mbCarregarTestes(mbTestesAlunoAtual);
 }
 
+// ── Histórico de ciclos: cada protocolo do aluno é um ciclo; tocar abre no Quadro ──
+let _kbCic = { aluno: null, lista: [] };
+function kbCicHTML() {
+  const al = typeof mbAlunoSelecionadoId !== 'undefined' && mbAlunoSelecionadoId;
+  if (!al || !mbProtoCarregadoId) return '';
+  if (_kbCic.aluno !== al || !_kbCic.lista.some(p => String(p.id) === String(mbProtoCarregadoId))) { kbCicBuscar(al); return ''; }
+  let n = 0;
+  const iAt = _kbCic.lista.findIndex(p => p.ativo !== false);
+  return '<div class="kbcy">' + _kbCic.lista.map((p, i) => {
+    n = parseInt(p.conteudo && p.conteudo.ciclo, 10) || n + 1;
+    const tag = p.ativo !== false ? ' · atual' : (i > iAt ? ' · rascunho' : '');
+    return '<button type="button" class="' + (String(p.id) === String(mbProtoCarregadoId) ? 'on' : '') + '" onclick="kbCicAbrir(\'' + p.id + '\')" ondblclick="kbCicNumero(\'' + p.id + '\')" title="Toque: abrir · 2 toques: corrigir o número">Ciclo ' + n + tag + '</button>';
+  }).join('') + '</div>';
+}
+async function kbCicBuscar(al) {
+  if (_kbCic.busca === al + '|' + mbProtoCarregadoId) return;
+  _kbCic.busca = al + '|' + mbProtoCarregadoId;
+  try {
+    const { data, error } = await mbClient.from('protocolos').select('*').eq('aluno_id', al).order('created_at', { ascending: true });
+    if (error || !data || !data.some(p => String(p.id) === String(mbProtoCarregadoId))) return;
+    _kbCic.aluno = al; _kbCic.lista = data; renderAll();
+  } catch (_) {}
+}
+function kbCicAbrir(id) {
+  const p = _kbCic.lista.find(x => String(x.id) === String(id));
+  if (!p || String(id) === String(mbProtoCarregadoId)) return;
+  if (typeof _pbDirty !== 'undefined' && _pbDirty && !confirm('Há alterações não salvas. Trocar de ciclo vai descartá-las. Continuar?')) return;
+  mbAplicarProtoNoEditor(p);
+  if (semanas[0]) nav('kb-' + semanas[0].id);
+}
+async function kbCicNumero(id) {
+  const p = _kbCic.lista.find(x => String(x.id) === String(id));
+  const n = p && parseInt(prompt('Número deste ciclo:'), 10);
+  if (!n || n < 1) return;
+  const c = Object.assign({}, p.conteudo || {}, { ciclo: n });
+  const { error } = await mbClient.from('protocolos').update({ conteudo: c }).eq('id', p.id);
+  if (error) { notify('Erro ao salvar o número: ' + error.message); return; }
+  p.conteudo = c; renderAll();
+}
 function mbAplicarProtoNoEditor(proto) {
   const c = JSON.parse(JSON.stringify(proto.conteudo || {})); // cópia: editar e descartar não altera o cache
   _kbUndo = []; _kbfU = [];
