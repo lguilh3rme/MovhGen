@@ -5,6 +5,7 @@ Histórico detalhado de cada versão fica no git (`git log`); aqui só o ESTADO 
 
 ## 0. EM ANDAMENTO (atualizar ANTES de cada tarefa; apagar ao concluir)
 
+- 29/12 consultoria (um caso, sem nome): [ ] 3º ciclo (conjugados, progressão de cardio; perna = escada/elíptico/bike, superior = esteira) · [ ] histórico de ciclos abaixo de Base/Consolidação no Gerador (mostrar print antes) · [ ] definir preço/proposta.
 - 29/12 RETOMAR AQUI (foco do dono: TREINOS): coletivas com mais variabilidade, proposta em `docs/rodadas/2026-12-29-coletivas-bloco2.md` (nada gravado no banco). Falta: [ ] dono dizer como foi a aula de 29/12 · [ ] ajustar S5 · [ ] alinhar macro 12 sem nos 3 módulos (comparado com carrossel Gorila, vistos 2 slides: 3 fases, RPE 6-7/7-8/7-9, potência 1x, 2x Z2; ideia: base 8 = Base+Construção, sem 9-12 = Consolidação; incoerência: Z4 na metade da base x só após 1 fase fácil).
 - 29/12 (parado): app fe7c221acd4a (painel do Modo TV) NÃO publicado, aguarda "pode publicar". `publicar_data.py` caso futuro desatualizado e run_all marca PASS mesmo com erro; `release.sh` imprime PUBLICADO mesmo se o push falha.
 - 29/12 (branch `wip/tv-crono`, v74.1): Modo TV (Gerador e /coletivas): painel do cronômetro com botões grandes no lugar de listas/campos. [ ] dono aprovar print · [ ] mesclar Gerador · [ ] publicar app (~15 créditos). v74.0 visual (wip/ui-unificada) ADIADA pelo dono.

@@ -22,3 +22,8 @@ Regra: ~60% âncoras (progridem), ~40% rotativos; formato nunca repete em dias s
 - Ter 05/01: barra (hang clean, front squat) · halter (step-up, remada unilateral) · corda/chão (corda, flexão).
 - Qui 07/01: KB (swing russo, goblet) · halter (recuo, press) · chão (sprawl, prancha alta).
 - Sáb 09/01: halter (thruster, remada curvada) · anilha (agachamento sumo, ponte) · chão (escalador, canivete).
+
+## Versão mais recente das duplas (29/12; dono: "melhor")
+- Ter: barra hang clean → front squat · anilha recuo → elevação frontal · chão flexão → escalador.
+- Qui: KB swing → goblet · halter RDL → remada curvada · chão escalador → sprawl.
+- Sáb: halter thruster → remada curvada · halter ponte → supino no chão · livre avanço lateral → agachamento com salto.
