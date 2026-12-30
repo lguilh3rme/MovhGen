@@ -278,6 +278,8 @@ html body .kb-card-n{font-size:13px!important;font-weight:600}
 html body .kb-card-b{font-size:12.5px!important;color:var(--t2)!important;font-weight:600}
 html body .kb-grupo-nome{font-size:11.5px!important}
 html body .kb-card{padding:4px 8px!important;cursor:grab}
+html body .kbpg{flex-wrap:wrap!important;row-gap:4px}html body .kbcy{flex:1 0 100%;display:flex;gap:4px;flex-wrap:wrap;padding-left:2px}html body .kbcy button{font-family:inherit!important;font-size:10px!important;font-weight:700!important;line-height:1.2!important;min-height:0!important;height:auto!important;color:var(--t3);background:transparent;border:1px solid var(--bd)!important;border-radius:6px!important;padding:2px 8px!important;cursor:pointer}html body .kbcy button.on{background:var(--P)!important;border-color:var(--P)!important;color:#fff!important}
+html body .kb-grupo.fech>:not(.kb-grupo-hd){display:none!important}html body .kb-rec{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--t3);cursor:pointer;padding:0 2px!important;min-height:0!important;font-size:11px}
 html body .kb-card.kb-mc{cursor:default;gap:4px;align-items:center}
 html body #day-pages .kb-card .kb-mc-n,html body #day-pages .kb-card .kb-mc-r{background:transparent!important;border:0!important;box-shadow:none!important;padding:1px 0!important;height:auto!important;min-height:0!important;font-size:13px!important;font-weight:600!important;font-family:inherit;color:var(--tx)!important;outline:0;border-radius:0!important}
 html body .kb-card .kb-mc-n{flex:1 1 auto;min-width:0;width:auto}
@@ -3067,7 +3069,7 @@ function pbarHTML(sid,did,mode){
   const sems=semanas.length>1?semanas.map(x=>`<button class="pb-chip${x.id===sid?' on':''}" data-sid="${x.id}" onclick="pbGoSem(this.dataset.sid)">${escAttr((x.nome||'').replace(/^Semana\s*/i,'')||'·')}</button>`).join('')+'<span class="pb-sep"></span>':'';
   const dias=mode==='dia'?s.dias.map(d=>`<button class="pb-chip${(mode==='dia'&&d.id===did)?' on':''}" data-did="${d.id}" onclick="nav(this.dataset.did)">${escAttr(d.nome||'Dia')}</button>`).join(''):'';
   const _di=pbDestInfo();
-  return `<div class="pbar" data-sid="${sid}" data-did="${did}" data-mode="${mode}">${sems}${dias}${mode==='dia'?`<button class="pb-chip" data-sid="${sid}" onclick="addDia(this.dataset.sid)" title="Adicionar dia">＋</button><button class="pb-chip" data-sid="${sid}" onclick="bsAbrir(this.dataset.sid)" title="Sessões prontas: copiar um dia de outro treino">📚</button>`:''}<span class="pb-sp"></span><button class="pb-btn${document.body.classList.contains('sel-mode')?' on':''}" onclick="selModeToggle()" title="Selecionar exercícios ou blocos para alterar em massa">☑ Em massa</button><button class="pb-btn" data-sid="${sid}" onclick="pbCalAbrir(this.dataset.sid)" title="Início, fim previsto e fases do treino do aluno (editável)">📅 Calendário</button>${mode==='kb'?'':`<button class="pb-btn" data-sid="${sid}" onclick="nav('kb-'+this.dataset.sid)">🗂️ Quadro</button>`}<details class="pb-more"><summary class="pb-btn" title="Mais opções">⋯</summary><div class="pb-pop"><button class="pb-btn" onclick="cmpAbrir()" title="Compara duas fases: o que entrou, saiu ou mudou (inclui o treino ativo do aluno)">🔍 Comparar fases</button><button class="pb-btn${mode==='kbg'?' on':''}" onclick="nav('kb-geral')" title="Todas as fases empilhadas de cima pra baixo, para comparar e ajustar">🧮 Quadro geral</button><button class="pb-btn${document.body.classList.contains('dock-open')?' on':''}" onclick="toggleDock()">📱 Como aluno</button><button class="pb-btn" onclick="nav('config')" title="Editor clássico (Configuração)">⚙️ Editor clássico</button></div></details>${(typeof mbProtoCarregadoId!=='undefined'&&mbProtoCarregadoId)?(_mbProtoAtivo?'<span class="pb-badge pb-ativo">🟢 No app'+(mbProtoDataInicio?' · '+mbPeriodoTxt(mbProtoDataInicio,{fimPrevisto:mbProtoFim,semanas:semanas}):'')+'</span>':mbBadgeProto(_mbProtoEstado, mbProtoDataInicio)+'<button class="pb-btn pf-prox" onclick="mbPublicarCarregado()" title="O aluno passa a ver este treino no app (o atual vai para o histórico)">🚀 Publicar para o aluno</button>'):''}${(typeof mbProtoCarregadoId!=='undefined'&&mbProtoCarregadoId&&_mbProtoAtivo&&typeof mbAlunoSelecionadoId!=='undefined'&&mbAlunoSelecionadoId)?'<button class="pb-btn pf-prox" onclick="pbProximaFase()" title="Gera um rascunho INATIVO da próxima fase a partir do treino ativo salvo">✨ Próxima fase</button>':''}<button class="pb-btn dest${_di.k==='novo'?' vazio':''}" onclick="pbSalvarComo()" title="Onde este treino será salvo — toque para trocar">${_di.k==='novo'?'👤 Escolher destino':escAttr(_di.txt)} ▾</button><button class="pb-btn sv${_pbDirty?' dirty':''}" onclick="pbSalvar()" title="Grava no destino indicado ao lado">${_di.acao}${_pbDirty?' ●':''}</button></div>`;
+  return `<div class="pbar" data-sid="${sid}" data-did="${did}" data-mode="${mode}">${sems}${dias}${mode==='dia'?`<button class="pb-chip" data-sid="${sid}" onclick="addDia(this.dataset.sid)" title="Adicionar dia">＋</button><button class="pb-chip" data-sid="${sid}" onclick="bsAbrir(this.dataset.sid)" title="Sessões prontas: copiar um dia de outro treino">📚</button>`:''}<span class="pb-sp"></span><button class="pb-btn${document.body.classList.contains('sel-mode')?' on':''}" onclick="selModeToggle()" title="Selecionar exercícios ou blocos para alterar em massa">☑ Em massa</button><button class="pb-btn" data-sid="${sid}" onclick="pbCalAbrir(this.dataset.sid)" title="Início, fim previsto e fases do treino do aluno (editável)">📅 Calendário</button>${mode==='kb'?'':`<button class="pb-btn" data-sid="${sid}" onclick="nav('kb-'+this.dataset.sid)">🗂️ Quadro</button>`}<details class="pb-more"><summary class="pb-btn" title="Mais opções">⋯</summary><div class="pb-pop"><button class="pb-btn" onclick="cmpAbrir()" title="Compara duas fases: o que entrou, saiu ou mudou (inclui o treino ativo do aluno)">🔍 Comparar fases</button><button class="pb-btn${mode==='kbg'?' on':''}" onclick="nav('kb-geral')" title="Todas as fases empilhadas de cima pra baixo, para comparar e ajustar">🧮 Quadro geral</button><button class="pb-btn${document.body.classList.contains('dock-open')?' on':''}" onclick="toggleDock()">📱 Como aluno</button><button class="pb-btn" onclick="nav('config')" title="Editor clássico (Configuração)">⚙️ Editor clássico</button></div></details>${(typeof mbProtoCarregadoId!=='undefined'&&mbProtoCarregadoId)?(_mbProtoAtivo?'<span class="pb-badge pb-ativo">🟢 No app'+(mbProtoDataInicio?' · '+mbPeriodoTxt(mbProtoDataInicio,{fimPrevisto:mbProtoFim,semanas:semanas}):'')+'</span>':mbBadgeProto(_mbProtoEstado, mbProtoDataInicio)+'<button class="pb-btn pf-prox" onclick="mbPublicarCarregado()" title="O aluno passa a ver este treino no app (o atual vai para o histórico)">🚀 Publicar para o aluno</button>'):''}${(typeof mbProtoCarregadoId!=='undefined'&&mbProtoCarregadoId&&_mbProtoAtivo&&typeof mbAlunoSelecionadoId!=='undefined'&&mbAlunoSelecionadoId)?'<button class="pb-btn pf-prox" onclick="pbProximaFase()" title="Gera um rascunho INATIVO da próxima fase a partir do treino ativo salvo">✨ Próximo ciclo</button>':''}<button class="pb-btn dest${_di.k==='novo'?' vazio':''}" onclick="pbSalvarComo()" title="Onde este treino será salvo — toque para trocar">${_di.k==='novo'?'👤 Escolher destino':escAttr(_di.txt)} ▾</button><button class="pb-btn sv${_pbDirty?' dirty':''}" onclick="pbSalvar()" title="Grava no destino indicado ao lado">${_di.acao}${_pbDirty?' ●':''}</button></div>`;
 }
 // ── Comparar fases (Quadro ⋯): diff de exercícios entre duas fases (do treino aberto e/ou do treino ATIVO do aluno) ──
 var _cmp = { fontes: [], a: 0, b: 1, todos: false, sid: '', rows: [] };
@@ -5743,9 +5745,10 @@ function kbColsHTML(sem){
     (d.blocos||[]).forEach((b,bi)=>{
       const isCon=b.id==='con'||(b.tipo&&!b.exercicios);
       const exs=b.exercicios||[];
-      body+=`<div class="kb-grupo" ondragover="kbDragOver(event)" ondrop="kbDropNoGrupo(event,'${d.id}',${bi})">
+      body+=`<div class="kb-grupo${_kbRec.has(d.id+':'+bi)?' fech':''}" ondragover="kbDragOver(event)" ondrop="kbDropNoGrupo(event,'${d.id}',${bi})">
         <div class="kb-grupo-hd" draggable="true" ondragstart="kbDragStartBloco(event,'${d.id}',${bi})">
           <input type="checkbox" class="sel-cb" ${(exs.length&&exs.every(e=>_bkSel.has(e)))?'checked':''} title="Selecionar o bloco inteiro" onclick="event.stopPropagation()" onchange="bkBloco('${d.id}',${bi},this.checked)"/>
+          <button type="button" class="kb-rec" title="Recolher / abrir o bloco" onclick="event.stopPropagation();kbRecolher(this,'${d.id}:${bi}')">${_kbRec.has(d.id+':'+bi)?'▸':'▾'}</button>
           <div class="bdot" style="border-left-color:${b.cor||'var(--P)'}"></div>
           <input class="kb-grupo-nome" value="${escAttr(b.nome||'Bloco')}" oninput="setBl('${d.id}',${bi},'nome',this.value)" onclick="event.stopPropagation()"/>
           ${d.blocos.length>2?`<button class="kb-rm-bloco" onclick="event.stopPropagation();kbRmBloco('${d.id}',${bi})" title="Remover bloco">×</button>`:''}
@@ -6013,7 +6016,7 @@ function kbProgHTML(sid,cmp){
   }).join('');
   const add=cmp?'':kbFaseMenuHTML(sid);
   const hojeTxt=temD?(atual?('Semana '+Math.min(tot,semGlob)+'/'+tot):(hoje<fs[0].a?'Ainda não começou':'Concluído')):'Sem datas';
-  return '<div class="kbpg"><div class="kbpg-bar">'+seg+'</div>'+add+(cmp?'<span class="kbpg-i" style="cursor:default">'+hojeTxt+'</span>':'<button type="button" class="kbpg-i" onclick="pbCalAbrir(\''+sid+'\')" title="Abrir o calendário do treino">📅 '+hojeTxt+'</button>')+'</div>';
+  return '<div class="kbpg"><div class="kbpg-bar">'+seg+'</div>'+add+(cmp?'<span class="kbpg-i" style="cursor:default">'+hojeTxt+'</span>':'<button type="button" class="kbpg-i" onclick="pbCalAbrir(\''+sid+'\')" title="Abrir o calendário do treino">📅 '+hojeTxt+'</button>')+'</div>'+(cmp?'':kbCicHTML());
 }
 function kbDowsHTML(sem,d,sid){
   const N=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
@@ -6499,6 +6502,7 @@ function kbCondFields(did,bi,b){
         <option value="Z5"${b.zonaFC==='Z5'?' selected':''}>Z5 Máximo</option>
       </select>
     </div>
+    ${b.tipo==='Híbrido'?`<select class="kb-cond-sel" onchange="kbHibAplicar('${did}',${bi},this.value)"><option value="">Híbrido pronto —</option>${kbHibModelos().map((m,i)=>`<option value="${i}">${m[0]}</option>`).join('')}</select>`:''}
     ${condCamposHTML(did,bi,b,"kbRefresh('"+did+"')")}
     <input class="kb-cond-inp" value="${escAttr(b.titulo||'')}" placeholder="Título (ex: Corrida Zona 2 · Hyrox adaptado)" oninput="setBl('${did}',${bi},'titulo',this.value)"/>
     ${b.tipo==='Aeróbico'?'':`<input class="kb-cond-inp" value="${escAttr(b.formato||'')}" placeholder="Formato (ex: 3 rounds for time · EMOM 12' · 5 estações × 3 rounds)" oninput="setBl('${did}',${bi},'formato',this.value)"/>`}
@@ -12524,7 +12528,7 @@ function mbFilaRender() {
       '<span style="font-size:11px;color:var(--t3);flex:1;min-width:140px">semana ' + x.sem + ' de ' + x.tot + ' · ' + txt + (st.det ? ' · ' + st.det : '') + '</span>' +
       B('bs', "mbAbrirProtoNoQuadro('" + pid + "','" + a.id + "')", 'Abre o treino que o aluno está fazendo agora no Quadro', '✏️ Fase atual') +
       (rasc ? B('bp', "mbAbrirProtoNoQuadro('" + rasc.id + "','" + a.id + "')", 'Abre o rascunho da próxima fase no Quadro (início ' + (rasc.data_inicio || '—') + ')' + (rv ? '. A data de início já passou: ajuste ou publique.' : ''), '📝 Rascunho' + (rasc.data_inicio ? ' · ' + rasc.data_inicio.slice(8, 10) + '/' + rasc.data_inicio.slice(5, 7) : '') + (rv ? ' ⚠' : ''))
-        : B('bp', "mbSugerirProximaFase('" + pid + "','" + a.id + "')", 'Gera o rascunho da próxima fase para você revisar', '✨ Próxima fase')) +
+        : B('bp', "mbSugerirProximaFase('" + pid + "','" + a.id + "')", 'Gera o rascunho da próxima fase para você revisar', '✨ Próximo ciclo')) +
       (x.d <= 7 ? B('bs', "mbFilaLoop('" + pid + "','" + a.id + "')", 'Deixar em loop: quando acabar, recomeça da semana 1', '🔁') : '') +
       ((st.semReg || st.baixa) ? B('bs', "mbCobrarRegistro('" + a.id + "')", 'Abre o WhatsApp pedindo para registrar as cargas', '💬') : '') +
       (x.d <= 0 ? B('bs', "mbCobrar('" + a.id + "')", 'Abre a oferta de renovação/reativação por Pix e WhatsApp, com os valores da aba Planos', '💰 Oferecer') : '') +
@@ -14002,7 +14006,7 @@ async function mbGerenciarProtocolos(alunoId) {
       <div style="display:flex;gap:6px;flex-wrap:wrap">
         <button class="btn bs" style="font-size:9px;padding:3px 8px;${c.loop ? 'background:#E0F5EE;color:#085040;border-color:#9ad8c2' : ''}" onclick="mbToggleLoop('${ativo.id}','${alunoId}',${c.loop ? 'false' : 'true'})" title="Loop: quando o treino acabar, recomeça da semana 1 em vez de travar na última semana">🔁 ${c.loop ? 'Loop ligado' : 'Loop'}</button>
         <button class="btn bs" style="font-size:9px;padding:3px 8px" onclick="mbAbrirProtoNoQuadro('${ativo.id}','${alunoId}')" title="Abre este treino no Quadro">✏️ Editar</button>
-        <button class="btn bs" style="font-size:9px;padding:3px 8px" onclick="mbSugerirProximaFase('${ativo.id}','${alunoId}')" title="Gera um rascunho inativo da próxima fase (fase única base 8 sem), editável antes de salvar">✨ Próxima fase</button>
+        <button class="btn bs" style="font-size:9px;padding:3px 8px" onclick="mbSugerirProximaFase('${ativo.id}','${alunoId}')" title="Gera um rascunho inativo da próxima fase (fase única base 8 sem), editável antes de salvar">✨ Próximo ciclo</button>
         <button class="btn bs" style="font-size:9px;padding:3px 8px" onclick="mbCopiarLinkTreino('protocolo','${ativo.id}')" title="Copiar link para enviar a um futuro aluno (abre sem login)">🔗 Link</button>
         <button class="btn bs" style="font-size:9px;padding:3px 6px" onclick="mbRevogarLinkTreino('protocolo','${ativo.id}')" title="Revogar link">🚫</button>
       </div>
@@ -14496,7 +14500,7 @@ function pfRender(){
     </div>`; }).join('');
   ov.innerHTML = `<div style="max-width:1200px;margin:0 auto;background:var(--bg,#fff);color:var(--tx,#222);border-radius:14px;padding:16px">
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px">
-      <div style="flex:1;min-width:200px"><div style="font-size:16px;font-weight:800">✨ Próxima fase · ${escAttr(P.alunoNome)}</div>
+      <div style="flex:1;min-width:200px"><div style="font-size:16px;font-weight:800">✨ Próximo ciclo · ${escAttr(P.alunoNome)}</div>
       <div style="font-size:11px;color:var(--t3,#888)">Rascunho gerado da fase vigente + histórico + regras do MOVH · tudo editável · só grava ao salvar</div></div>
       <label style="font-size:11px">Início <input type="date" value="${P.data}" onchange="_pf.data=this.value" style="font-size:12px"></label>
       <button class="btn bs" onclick="pfSalvar('quadro')" title="Grava como rascunho INATIVO (não entra em vigor) e abre no Quadro para editar">🗂️ Editar no Quadro</button>
@@ -14900,6 +14904,77 @@ async function mbExcluirTeste(testeId){
   mbCarregarTestes(mbTestesAlunoAtual);
 }
 
+// ── Histórico de ciclos: cada protocolo do aluno é um ciclo; tocar abre no Quadro ──
+let _kbCic = { aluno: null, lista: [] };
+function kbCicHTML() {
+  const al = typeof mbAlunoSelecionadoId !== 'undefined' && mbAlunoSelecionadoId;
+  if (!al || !mbProtoCarregadoId) return '';
+  if (_kbCic.aluno !== al || !_kbCic.lista.some(p => String(p.id) === String(mbProtoCarregadoId))) { kbCicBuscar(al); return ''; }
+  let n = 0;
+  const iAt = _kbCic.lista.findIndex(p => p.ativo !== false);
+  return '<div class="kbcy">' + _kbCic.lista.map((p, i) => {
+    n = parseInt(p.conteudo && p.conteudo.ciclo, 10) || n + 1;
+    const tag = p.ativo !== false ? ' · atual' : (i > iAt ? ' · rascunho' : '');
+    return '<button type="button" class="' + (String(p.id) === String(mbProtoCarregadoId) ? 'on' : '') + '" onclick="kbCicAbrir(\'' + p.id + '\')" ondblclick="kbCicNumero(\'' + p.id + '\')" title="Toque: abrir · 2 toques: corrigir o número">Ciclo ' + n + tag + '</button>' + (tag === ' · rascunho' ? '<button type="button" title="Apagar este rascunho" onclick="kbCicApagar(\'' + p.id + '\')">×</button>' : '');
+  }).join('') + '</div>';
+}
+async function kbCicBuscar(al) {
+  if (_kbCic.busca === al + '|' + mbProtoCarregadoId) return;
+  _kbCic.busca = al + '|' + mbProtoCarregadoId;
+  try {
+    const { data, error } = await mbClient.from('protocolos').select('*').eq('aluno_id', al).order('created_at', { ascending: true });
+    if (error || !data || !data.some(p => String(p.id) === String(mbProtoCarregadoId))) return;
+    _kbCic.aluno = al; _kbCic.lista = data; renderAll();
+  } catch (_) {}
+}
+function kbCicAbrir(id) {
+  const p = _kbCic.lista.find(x => String(x.id) === String(id));
+  if (!p || String(id) === String(mbProtoCarregadoId)) return;
+  if (typeof _pbDirty !== 'undefined' && _pbDirty && !confirm('Há alterações não salvas. Trocar de ciclo vai descartá-las. Continuar?')) return;
+  mbAplicarProtoNoEditor(p);
+  if (semanas[0]) nav('kb-' + semanas[0].id);
+}
+async function kbCicApagar(id) {
+  if (!confirm('Apagar este ciclo em rascunho? Não dá para desfazer.')) return;
+  const { error } = await mbClient.from('protocolos').delete().eq('id', id).eq('ativo', false);
+  if (error) { notify('Erro ao apagar: ' + error.message); return; }
+  const aberto = String(id) === String(mbProtoCarregadoId);
+  _kbCic.lista = _kbCic.lista.filter(p => String(p.id) !== String(id));
+  const at = _kbCic.lista.find(p => p.ativo !== false) || _kbCic.lista[_kbCic.lista.length - 1];
+  if (aberto && at) { mbAplicarProtoNoEditor(at); if (semanas[0]) nav('kb-' + semanas[0].id); }
+  else if (aberto) { mbProtoCarregadoId = null; }
+  renderAll(); notify('Rascunho apagado.');
+}
+// Híbridos prontos no bloco de condicionamento (depois é só editar)
+function kbHibModelos() {
+  const curto = { formato: '3 rounds', duracao: '15 min', titulo: 'Híbrido curto · Z2', desc: 'Ritmo de conversa.', metconExs: [{ nome: 'Esteira', reps: '400m' }, { nome: 'Remo', reps: '300m' }, { nome: 'Avanço Farmer (par de DB)', reps: '40m' }, { nome: 'KB Swing', reps: '20' }] };
+  return [['Curto', curto]].concat(bsModelos().map(m => [m.dia.nome.split(' · ')[1], m.dia.blocos.find(b => b.id === 'con')]));
+}
+function kbHibAplicar(did, bi, i) {
+  const b = fBloco(did, bi), m = i === '' ? null : kbHibModelos()[i];
+  if (!b || !m) return;
+  if ((b.metconExs || []).length && !confirm('Trocar os exercícios deste bloco pelo modelo?')) { kbRefresh(did); return; }
+  ['formato', 'duracao', 'titulo', 'desc'].forEach(k => { b[k] = m[1][k]; });
+  b.metconExs = JSON.parse(JSON.stringify(m[1].metconExs));
+  _pbDirty = true; kbRefresh(did);
+}
+// Recolher blocos do Quadro (lembrado neste aparelho)
+let _kbRec; try { _kbRec = new Set(JSON.parse(localStorage.getItem('movh_kb_rec') || '[]')); } catch (_) { _kbRec = new Set(); }
+function kbRecolher(btn, k) {
+  const f = btn.closest('.kb-grupo').classList.toggle('fech');
+  btn.textContent = f ? '▸' : '▾';
+  if (f) _kbRec.add(k); else _kbRec.delete(k);
+  try { localStorage.setItem('movh_kb_rec', JSON.stringify([..._kbRec])); } catch (_) {}
+}
+async function kbCicNumero(id) {
+  const p = _kbCic.lista.find(x => String(x.id) === String(id));
+  const n = p && parseInt(prompt('Número deste ciclo:'), 10);
+  if (!n || n < 1) return;
+  const c = Object.assign({}, p.conteudo || {}, { ciclo: n });
+  const { error } = await mbClient.from('protocolos').update({ conteudo: c }).eq('id', p.id);
+  if (error) { notify('Erro ao salvar o número: ' + error.message); return; }
+  p.conteudo = c; renderAll();
+}
 function mbAplicarProtoNoEditor(proto) {
   const c = JSON.parse(JSON.stringify(proto.conteudo || {})); // cópia: editar e descartar não altera o cache
   _kbUndo = []; _kbfU = [];
