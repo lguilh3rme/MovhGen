@@ -32,4 +32,4 @@ Regra: ~60% âncoras (progridem), ~40% rotativos; formato nunca repete em dias s
 - Conjugado só com o mesmo implemento/estação ou que se complemente. Coice na polia + abdução no dia E (volume de glúteo).
 - Cardio: A escada, C bike, D esteira, E elíptico; 12,13,14,12,13,14,15,13 min em Z2.
 - Híbrido curto no dia B no lugar da esteira: 3 rounds, esteira 400 m, remo 300 m, farmer 40 m, KB swing 20 (ritmo de conversa).
-- Faixa de ciclos: branch `wip/ciclos`, aguarda "pode subir".
+- Faixa de ciclos: no ar (v74.2).
