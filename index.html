@@ -283,6 +283,7 @@ html body .kb-grupo.fech>:not(.kb-grupo-hd){display:none!important}html body .kb
 html body .tb:has(.pb-more[open]),html body .tb .tb-ctx:has(.pb-more[open]),html body .tb .pbar:has(.pb-more[open]){overflow:visible!important}html body .tb:has(.pb-more[open]){position:relative;z-index:400}
 html body .kbpg>*{min-height:0!important;padding-top:2px!important;padding-bottom:2px!important;font-size:10.5px!important}html body .kbpg{margin-bottom:4px!important}html body .kbpg .kbpg-i:not(.kbpg-add){max-width:220px}html body .kbcy:empty{display:none}html body .kbpg .kbpg-bar{flex:0 1 440px!important}html body .kbpg .kbpg-s{min-height:0!important;padding-top:1px!important;padding-bottom:1px!important}
 html body .tb .tb-ctx:has(.pbar .pb-more)>b,html body .tb .tb-ctx:has(.pbar .pb-more)>span:not(.tb-ctx-b){display:none!important}html body .tb .tb-ctx:has(.pbar .pb-more) .pbar{justify-content:flex-start!important}
+html body .pbar .pb-quebra{flex:0 0 100%;height:0}html body .pbar .kbcy{flex:1 1 0!important;margin:0!important;align-items:center;min-width:0}html body .pbar .kbcy:empty{display:block!important}html body .pbar .kbcy button:disabled{opacity:.55;cursor:default;border-style:dashed!important}
 html body .kb-card.kb-mc{cursor:default;gap:4px;align-items:center}
 html body #day-pages .kb-card .kb-mc-n,html body #day-pages .kb-card .kb-mc-r{background:transparent!important;border:0!important;box-shadow:none!important;padding:1px 0!important;height:auto!important;min-height:0!important;font-size:13px!important;font-weight:600!important;font-family:inherit;color:var(--tx)!important;outline:0;border-radius:0!important}
 html body .kb-card .kb-mc-n{flex:1 1 auto;min-width:0;width:auto}
@@ -3078,7 +3079,7 @@ function pbarHTML(sid,did,mode){
   const sems=semanas.length>1?semanas.map(x=>`<button class="pb-chip${x.id===sid?' on':''}" data-sid="${x.id}" onclick="pbGoSem(this.dataset.sid)">${escAttr((x.nome||'').replace(/^Semana\s*/i,'')||'·')}</button>`).join('')+'<span class="pb-sep"></span>':'';
   const dias=mode==='dia'?s.dias.map(d=>`<button class="pb-chip${(mode==='dia'&&d.id===did)?' on':''}" data-did="${d.id}" onclick="nav(this.dataset.did)">${escAttr(d.nome||'Dia')}</button>`).join(''):'';
   const _di=pbDestInfo();
-  return `<div class="pbar" data-sid="${sid}" data-did="${did}" data-mode="${mode}">${sems}${dias}${mode==='dia'?`<button class="pb-chip" data-sid="${sid}" onclick="addDia(this.dataset.sid)" title="Adicionar dia">＋</button><button class="pb-chip" data-sid="${sid}" onclick="bsAbrir(this.dataset.sid)" title="Sessões prontas: copiar um dia de outro treino">📚</button>`:''}<span class="pb-sp"></span><button class="pb-btn${document.body.classList.contains('sel-mode')?' on':''}" onclick="selModeToggle()" title="Selecionar exercícios ou blocos para alterar em massa">☑ Em massa</button><button class="pb-btn" data-sid="${sid}" onclick="pbCalAbrir(this.dataset.sid)" title="Início, fim previsto e fases do treino do aluno (editável)">📅 Calendário</button>${mode==='kb'?'':`<button class="pb-btn" data-sid="${sid}" onclick="nav('kb-'+this.dataset.sid)">🗂️ Quadro</button>`}<details class="pb-more"><summary class="pb-btn" title="Mais opções">⋯</summary><div class="pb-pop"><button class="pb-btn" onclick="cmpAbrir()" title="Compara duas fases: o que entrou, saiu ou mudou (inclui o treino ativo do aluno)">🔍 Comparar fases</button><button class="pb-btn${mode==='kbg'?' on':''}" onclick="nav('kb-geral')" title="Todas as fases empilhadas de cima pra baixo, para comparar e ajustar">🧮 Quadro geral</button><button class="pb-btn${document.body.classList.contains('dock-open')?' on':''}" onclick="toggleDock()">📱 Como aluno</button><button class="pb-btn" onclick="nav('config')" title="Editor clássico (Configuração)">⚙️ Editor clássico</button></div></details>${(typeof mbProtoCarregadoId!=='undefined'&&mbProtoCarregadoId)?(_mbProtoAtivo?'<span class="pb-badge pb-ativo">🟢 No app'+(mbProtoDataInicio?' · '+mbPeriodoTxt(mbProtoDataInicio,{fimPrevisto:mbProtoFim,semanas:semanas}):'')+'</span>':mbBadgeProto(_mbProtoEstado, mbProtoDataInicio)+'<button class="pb-btn pf-prox" onclick="mbPublicarCarregado()" title="O aluno passa a ver este treino no app (o atual vai para o histórico)">🚀 Publicar para o aluno</button>'):''}${(typeof mbProtoCarregadoId!=='undefined'&&mbProtoCarregadoId&&_mbProtoAtivo&&typeof mbAlunoSelecionadoId!=='undefined'&&mbAlunoSelecionadoId)?'<button class="pb-btn pf-prox" onclick="pbProximaFase()" title="Gera um rascunho INATIVO da próxima fase a partir do treino ativo salvo">✨ Próximo ciclo</button>':''}<button class="pb-btn dest${_di.k==='novo'?' vazio':''}" onclick="pbSalvarComo()" title="Onde este treino será salvo — toque para trocar">${_di.k==='novo'?'👤 Escolher destino':escAttr(_di.txt)} ▾</button><button class="pb-btn sv${_pbDirty?' dirty':''}" onclick="pbSalvar()" title="Grava no destino indicado ao lado">${_di.acao}${_pbDirty?' ●':''}</button></div>`;
+  return `<div class="pbar" data-sid="${sid}" data-did="${did}" data-mode="${mode}">${sems}${dias}${mode==='dia'?`<button class="pb-chip" data-sid="${sid}" onclick="addDia(this.dataset.sid)" title="Adicionar dia">＋</button><button class="pb-chip" data-sid="${sid}" onclick="bsAbrir(this.dataset.sid)" title="Sessões prontas: copiar um dia de outro treino">📚</button>`:''}<span class="pb-sp"></span><button class="pb-btn${document.body.classList.contains('sel-mode')?' on':''}" onclick="selModeToggle()" title="Selecionar exercícios ou blocos para alterar em massa">☑ Em massa</button><button class="pb-btn" data-sid="${sid}" onclick="pbCalAbrir(this.dataset.sid)" title="Início, fim previsto e fases do treino do aluno (editável)">📅 Calendário</button>${mode==='kb'?'':`<button class="pb-btn" data-sid="${sid}" onclick="nav('kb-'+this.dataset.sid)">🗂️ Quadro</button>`}<details class="pb-more"><summary class="pb-btn" title="Mais opções">⋯</summary><div class="pb-pop"><button class="pb-btn" onclick="cmpAbrir()" title="Compara duas fases: o que entrou, saiu ou mudou (inclui o treino ativo do aluno)">🔍 Comparar fases</button><button class="pb-btn${mode==='kbg'?' on':''}" onclick="nav('kb-geral')" title="Todas as fases empilhadas de cima pra baixo, para comparar e ajustar">🧮 Quadro geral</button><button class="pb-btn${document.body.classList.contains('dock-open')?' on':''}" onclick="toggleDock()">📱 Como aluno</button><button class="pb-btn" onclick="nav('config')" title="Editor clássico (Configuração)">⚙️ Editor clássico</button></div></details>${(typeof mbProtoCarregadoId!=='undefined'&&mbProtoCarregadoId)?(_mbProtoAtivo?'<span class="pb-badge pb-ativo">🟢 No app'+(mbProtoDataInicio?' · '+mbPeriodoTxt(mbProtoDataInicio,{fimPrevisto:mbProtoFim,semanas:semanas}):'')+'</span>':mbBadgeProto(_mbProtoEstado, mbProtoDataInicio)+'<button class="pb-btn pf-prox" onclick="mbPublicarCarregado()" title="O aluno passa a ver este treino no app (o atual vai para o histórico)">🚀 Publicar para o aluno</button>'):''}${(typeof mbProtoCarregadoId!=='undefined'&&mbProtoCarregadoId&&_mbProtoAtivo&&typeof mbAlunoSelecionadoId!=='undefined'&&mbAlunoSelecionadoId)?'<button class="pb-btn pf-prox" onclick="pbProximaFase()" title="Gera um rascunho INATIVO da próxima fase a partir do treino ativo salvo">✨ Próximo ciclo</button>':''}<button class="pb-btn dest${_di.k==='novo'?' vazio':''}" onclick="pbSalvarComo()" title="Onde este treino será salvo — toque para trocar">${_di.k==='novo'?'👤 Escolher destino':escAttr(_di.txt)} ▾</button>${kbCicHTML()}<button class="pb-btn sv${_pbDirty?' dirty':''}" onclick="pbSalvar()" title="Grava no destino indicado ao lado">${_di.acao}${_pbDirty?' ●':''}</button></div>`;
 }
 // ── Comparar fases (Quadro ⋯): diff de exercícios entre duas fases (do treino aberto e/ou do treino ATIVO do aluno) ──
 var _cmp = { fontes: [], a: 0, b: 1, todos: false, sid: '', rows: [] };
@@ -5190,7 +5191,7 @@ function personalPubRender(){
 }
 
 // ══ v59: Início (dashboard), barra superior, Notas, abas da Configuração, Aparência ══
-var MOVH_VER = 'v75.2 · 29/12';
+var MOVH_VER = 'v75.3 · 29/12';
 function verAplicar(){ const e = document.querySelector('.sb-ver'); if (e) e.textContent = MOVH_VER; }
 
 // ── Visual (Rubro-Negro translúcido | Clean | Clássico) e tema ──
@@ -6025,7 +6026,7 @@ function kbProgHTML(sid,cmp){
   }).join('');
   const add=cmp?'':kbFaseMenuHTML(sid);
   const hojeTxt=temD?(atual?('Semana '+Math.min(tot,semGlob)+'/'+tot):(hoje<fs[0].a?'Ainda não começou':'Concluído')):'Sem datas';
-  return '<div class="kbpg"><div class="kbpg-bar">'+seg+'</div>'+add+(cmp?'<span class="kbpg-i" style="cursor:default">'+hojeTxt+'</span>':'<button type="button" class="kbpg-i" onclick="pbCalAbrir(\''+sid+'\')" title="Abrir o calendário do treino">📅 '+hojeTxt+'</button>')+'</div>'+(cmp?'':kbCicHTML());
+  return '<div class="kbpg"><div class="kbpg-bar">'+seg+'</div>'+add+(cmp?'<span class="kbpg-i" style="cursor:default">'+hojeTxt+'</span>':'<button type="button" class="kbpg-i" onclick="pbCalAbrir(\''+sid+'\')" title="Abrir o calendário do treino">📅 '+hojeTxt+'</button>')+'</div>';
 }
 function kbDowsHTML(sem,d,sid){
   const N=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
@@ -14918,13 +14919,25 @@ async function mbExcluirTeste(testeId){
 
 // ── Histórico de ciclos: cada protocolo do aluno é um ciclo; tocar abre no Quadro ──
 let _kbCic = { aluno: null, lista: [] };
-function kbCicHTML() { setTimeout(kbCicPintar, 0); return '<div class="kbcy"></div>'; }
+function kbCicHTML() {
+  if (typeof mbProtoCarregadoId === 'undefined' || !mbProtoCarregadoId) return '';
+  setTimeout(kbCicPintar, 0);
+  const pronto = _kbCic.lista.some(p => String(p.id) === String(mbProtoCarregadoId));
+  return '<i class="pb-quebra"></i><div class="kbcy">' + (pronto ? kbCicChips() : '') + '</div>';
+}
+function kbCicBase() {
+  const L = _kbCic.lista, iAt = L.findIndex(p => p.ativo !== false);
+  const num = p => p && (parseInt(p.conteudo && p.conteudo.ciclo, 10) || parseInt((/ciclo\s*(\d+)/i.exec(p.nome || '') || [])[1], 10));
+  return { iAt, base: num(L[iAt]) || num(L[iAt + 1]) || Math.max(iAt, 0) + 1 };
+}
 function kbCicChips() {
-  let n = 0;
-  const hoje = new Date().toISOString().slice(0, 10), iAt = _kbCic.lista.findIndex(p => p.ativo !== false);
-  return _kbCic.lista.map((p, i) => {
+  const hoje = new Date().toISOString().slice(0, 10), { iAt, base } = kbCicBase(), ref = Math.max(iAt, 0);
+  let doc = '';
+  for (let k = 1; k < base - ref; k++) doc += '<button type="button" disabled title="Registrado fora do app">Ciclo ' + k + ' · em doc</button>';
+  return doc + _kbCic.lista.map((p, i) => {
     const c = p.conteudo || {};
-    n = parseInt(c.ciclo, 10) || n + 1;
+    const n = parseInt(c.ciclo, 10) || base + (i - ref);
+    if (n < 1) return '';
     const em = p.ativar_em || c.ativar_em;
     let tag = '';
     if (p.ativo !== false) {
@@ -14947,7 +14960,7 @@ async function kbCicPintar() {
     _kbCic.busca = true;
     let erro = '';
     try {
-      const { data, error } = await mbClient.from('protocolos').select('*').eq('aluno_id', al).order('created_at', { ascending: true });
+      const { data, error } = await mbClient.from('protocolos').select('*').eq('aluno_id', al).order('data_inicio', { ascending: true, nullsFirst: false });
       if (error) erro = error.message;
       else { _kbCic.aluno = al; _kbCic.lista = data || []; }
     } catch (e) { erro = e.message || String(e); }
@@ -14983,6 +14996,8 @@ function kbModeloInferiores() {
       if (con) d.blocos[d.blocos.indexOf(con)] = novo; else d.blocos.push(novo);
     });
   });
+  const nm = document.getElementById('cfg-nome');
+  if (nm && /ciclo\s*\d+/i.test(nm.value)) { const x = kbCicBase(), i = _kbCic.lista.findIndex(p => String(p.id) === String(mbProtoCarregadoId)); nm.value = nm.value.replace(/ciclo\s*\d+/i, 'Ciclo ' + (x.base + i - Math.max(x.iAt, 0))); atualizarPreviewConfig(); }
   _pbDirty = true; renderAll(); nav('kb-' + semanas[0].id); notify('Modelo aplicado. Revise e grave com 💾 Atualizar aluno.');
 }
 function kbCicAbrir(id) {
