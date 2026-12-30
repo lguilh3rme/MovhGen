@@ -1206,6 +1206,7 @@ body.rn .tb::after{content:'';position:absolute;left:0;right:0;bottom:-1px;heigh
 @media(max-width:600px){.cfg-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.cfg-tabs::-webkit-scrollbar{display:none}.cfg-tab{padding:9px 12px;font-size:12px;white-space:nowrap;flex:0 0 auto}}
 /* menu: Treino compacto */
 #treino-grp{display:none}#treino-grp.open{display:block}
+.sb>*{flex-shrink:0}
 .ni .car{margin-left:auto;opacity:.55;transition:transform .15s;font-size:11px}.ni.open .car{transform:rotate(180deg)}
 /* Início */
 .hm-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:6px;margin-bottom:10px}
@@ -16500,6 +16501,15 @@ body #treinoScreen .bag{background:transparent!important;color:var(--t2)!importa
 html body .cl-grid .bloco.cl-card{margin:0;border-top:4px solid var(--cc)!important;border-radius:14px}
 html body .cl-card>.bh{padding:10px 12px!important}html body .cl-card .bh .bt{font-weight:800}html body .cl-card .bh .bm{display:inline!important;font-size:11px;color:var(--t2)}
 html body .cl-card .cl-ex-r{grid-template-columns:3.3em minmax(0,1fr);font-size:15.5px;gap:12px}html body .cl-card .cl-ex-c{text-align:left;font-size:17px;font-variant-numeric:tabular-nums}
+.sessao-progresso{flex-direction:column!important;align-items:stretch!important;gap:5px!important;margin:0 0 10px!important}
+.sessao-progresso .sp-texto{align-items:baseline;margin:0!important}
+@media(max-width:760px){
+html body .bloco .bh{min-height:40px!important}
+html body .bloco-done-btn{position:relative;overflow:visible}html body .bloco-done-btn::before{content:'';position:absolute;inset:-9px}
+html body button.vbtn,html body .ec-chip-clicavel,html body .ec-chip-progresso,html body .ec-chip.cargabox{position:relative;overflow:visible}
+html body button.vbtn::after,html body .ec-chip-clicavel::after,html body .ec-chip-progresso::after,html body .ec-chip.cargabox::after{content:'';position:absolute;left:-4px;right:-4px;top:50%;height:40px;transform:translateY(-50%)}
+html body .vksbtn{min-height:40px}
+}
 .sessao-progresso .sp-bar-track{position:relative;height:10px!important}
 .sessao-progresso .sp-bar-track::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/var(--n,1) - 2px),var(--bg) calc(100%/var(--n,1) - 2px) calc(100%/var(--n,1)))}
 .sessao-progresso .sp-texto .sp-pct{order:2;margin-left:auto;font-style:normal;font-weight:800;font-size:15px;color:var(--tx);font-variant-numeric:tabular-nums}
