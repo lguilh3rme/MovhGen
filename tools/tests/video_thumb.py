@@ -55,6 +55,8 @@ with sync_playwright() as p:
     chk('Gerador grava sem apagar logo e Pix',r[0].get('video_thumb') is True and 'logo_login' in r[0] and 'pix' in r[0],r)
     chk('interruptor marca a escolha',r[2]=='true',r)
     if pasta: pg.locator('#page-export .exp-box').first.screenshot(path=pasta+'/gerador.png')
+    pv=pg.evaluate("()=>{localStorage.setItem('movh_vthumb','1');const a=alunoPreviewHTML(semanas[0].dias[0].id);localStorage.setItem('movh_vthumb','0');const b=alunoPreviewHTML(semanas[0].dias[0].id);return [a.includes('window._movhPrevThumb=true;'),b.includes('window._movhPrevThumb=false;')]}")
+    chk('prévia "Ver como aluno" segue o interruptor',pv==[True,True],pv)
     chk('Gerador sem erro de JS',not errs,errs)
     b.close()
 print(f'OK={ok} FAIL={fail}'); sys.exit(1 if fail else 0)

@@ -2460,7 +2460,7 @@ async function aSolicitarMudancaTreino(){
 // Miniatura no botão de vídeo: o professor liga/desliga no Gerador (landing_config.config.video_thumb), sem novo deploy.
 // Desligada (padrão) nada muda na tela. Se a imagem não carregar, fica o botão normal.
 var aThumbLido = false, aThumbFila = false;
-function aThumbOn(){ try { return localStorage.getItem('movh-vthumb') === '1'; } catch(x) { return false; } }
+function aThumbOn(){ if (typeof window._movhPrevThumb === 'boolean') return window._movhPrevThumb; try { return localStorage.getItem('movh-vthumb') === '1'; } catch(x) { return false; } }
 function aThumbTirar(b){ var i = b.querySelector('.vimg'); if (i) i.remove(); b.classList.remove('vt-on'); }
 function aThumbFalhou(i){ var b = i.parentNode; if (b) { b.dataset.semthumb = '1'; aThumbTirar(b); } }
 function aThumbChecar(i){ if (i.naturalWidth <= 120) aThumbFalhou(i); }
@@ -2478,6 +2478,7 @@ function aThumbAplicar(){
   });
 }
 async function aThumbRemoto(){
+  if (typeof window._movhPrevThumb === 'boolean') return;
   var prof = null;
   try { prof = (aAlunoRow && aAlunoRow.professor_id) || (aProtocolo && aProtocolo.professor_id) || null; } catch(x) {}
   if (aThumbLido || !prof) return;

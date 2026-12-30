@@ -3371,13 +3371,13 @@ function alunoPreviewHTML(did){
   const payload={nome:'Prévia',professor_id:'p',exercicios:ex,conteudo:{nome:'Prévia',lang:'pt',diasReais:true,semanas:cp}};
   const stub="window.supabase={createClient:function(){const q={select(){return q},eq(){return q},limit(){return q},maybeSingle(){return Promise.resolve({data:null,error:null})},order(){return q},in(){return q},insert(){return q},upsert(){return q},update(){return q},delete(){return q},then(r){r({data:[],error:null})}};return {rpc:()=>Promise.resolve({data:"+JSON.stringify(payload).replace(/</g,'\\u003c')+",error:null}),from:()=>q,auth:{getSession:()=>Promise.resolve({data:{session:null}}),signOut:()=>Promise.resolve(),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}}),refreshSession:()=>Promise.resolve({data:{}})}}}};";
   window._movhSoHTML=true;let html;try{html=exportarComLogin();}finally{window._movhSoHTML=false;}
-  html=html.replace(/<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js@2"><\/script>/,()=>'<script>'+stub+'<\/script>');
+  html=html.replace(/<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js@2"><\/script>/,()=>'<script>window._movhPrevThumb='+vtPrevia()+';'+stub+'<\/script>');
   return html.split('window.location.search').join("'?treino=x'");
 }
 let _dockSig='',_dockTimer=null;
 function dockRender(force){
   const did=dockDiaAtivo();if(!did)return;
-  const sig=did+'|'+document.documentElement.getAttribute('data-theme')+'|'+JSON.stringify(semanas);
+  const sig=did+'|'+document.documentElement.getAttribute('data-theme')+'|'+vtPrevia()+'|'+JSON.stringify(semanas);
   if(!force&&sig===_dockSig)return;_dockSig=sig;
   const fr=document.getElementById('dock-frame');if(!fr)return;
   const pgA=document.querySelector('#main-scroll .page.active');const noQuadro=!!(pgA&&pgA.id.indexOf('page-kb-')===0);
@@ -3386,7 +3386,7 @@ function dockRender(force){
 function toggleDock(){
   const on=document.body.classList.toggle('dock-open');
   clearInterval(_dockTimer);
-  if(on){dockRender(true);_dockTimer=setInterval(()=>dockRender(false),1500);}
+  if(on){vtCarregar();dockRender(true);_dockTimer=setInterval(()=>dockRender(false),1500);}
   refreshPBars();
 }
 
@@ -3511,7 +3511,9 @@ function renderLogoRodape(){
   if (lb) lb.textContent = par ? 'Em uso no rodapé: logo escolhida' : 'Em uso no rodapé: igual ao login';
 }
 // Vídeo nos exercícios do app: botão ou miniatura (landing_config.config.video_thumb)
+function vtPrevia(){ try { return localStorage.getItem('movh_vthumb') === '1'; } catch(e) { return false; } }
 function vtMarcar(on, msg){
+  if (on === true || on === false) { try { localStorage.setItem('movh_vthumb', on ? '1' : '0'); } catch(e) {} }
   const b = document.getElementById('vt-botao'), m = document.getElementById('vt-mini'), st = document.getElementById('vt-status');
   if (b && m) { const sabe = on === true || on === false; b.classList.toggle('bp', sabe && !on); m.classList.toggle('bp', on === true); b.setAttribute('aria-pressed', String(on === false)); m.setAttribute('aria-pressed', String(on === true)); }
   if (st) st.textContent = msg || '';
@@ -19335,7 +19337,7 @@ async function aSolicitarMudancaTreino(){
 // Miniatura no botão de vídeo: o professor liga/desliga no Gerador (landing_config.config.video_thumb), sem novo deploy.
 // Desligada (padrão) nada muda na tela. Se a imagem não carregar, fica o botão normal.
 var aThumbLido = false, aThumbFila = false;
-function aThumbOn(){ try { return localStorage.getItem('movh-vthumb') === '1'; } catch(x) { return false; } }
+function aThumbOn(){ if (typeof window._movhPrevThumb === 'boolean') return window._movhPrevThumb; try { return localStorage.getItem('movh-vthumb') === '1'; } catch(x) { return false; } }
 function aThumbTirar(b){ var i = b.querySelector('.vimg'); if (i) i.remove(); b.classList.remove('vt-on'); }
 function aThumbFalhou(i){ var b = i.parentNode; if (b) { b.dataset.semthumb = '1'; aThumbTirar(b); } }
 function aThumbChecar(i){ if (i.naturalWidth <= 120) aThumbFalhou(i); }
@@ -19353,6 +19355,7 @@ function aThumbAplicar(){
   });
 }
 async function aThumbRemoto(){
+  if (typeof window._movhPrevThumb === 'boolean') return;
   var prof = null;
   try { prof = (aAlunoRow && aAlunoRow.professor_id) || (aProtocolo && aProtocolo.professor_id) || null; } catch(x) {}
   if (aThumbLido || !prof) return;
