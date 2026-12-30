@@ -4,6 +4,7 @@ Leia ANTES de mexer em qualquer coisa. Dono: LGuilherme (personal trainer, Caria
 Histórico detalhado de cada versão fica no git (`git log`); aqui só o ESTADO e as LIÇÕES.
 
 ## 0. EM ANDAMENTO (atualizar ANTES de cada tarefa; apagar ao concluir)
+- 30/12 18h30: [x] interruptor botão/miniatura pronto na branch wip/video-miniatura (11f4cdb, v75.5, suíte OK + video_thumb 12 OK) · [ ] dono dizer 'pode publicar' → merge no main + release do app (~15 créditos); ligar/desligar depois não gasta. [x] rascunho PPL: corrida na rua seg/qui/sáb.
 - 30/12 18h (consultoria): [x] rascunhos inativos gravados (PPL+corrida início 11/01; o de 04/01 refeito: retomada 1 sem + 7 + 4) · [ ] dono revisar no Quadro e publicar · [ ] miniatura de vídeo no app: só mock (docs/prints/miniatura-video-3012.png), aguarda OK; publicar = ~15 créditos, fallback p/ botão se a imagem falhar · [ ] preço.
 - 29/12 noite: v75.0 NO AR (PR #187; app build 51eeb46a655a, movh main@559e27b). Substitui o 'parado' do fe7c221acd4a. Falta o dono testar na TV/celular. Lição: coluna flex sem `flex-shrink:0` (menu) e linha com filho `flex:none` sem largura (barra do app).
 
