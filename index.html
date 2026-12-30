@@ -2047,6 +2047,15 @@ html body .tb button{min-width:40px;min-height:40px}html body #page-home .hm-k .
 </div>
 <div class="page" id="page-export">
   <div class="pg-head"><div><div class="pg-title">Publicar app do aluno</div><div class="pg-sub">Gera o index.html do app (um só para todos os alunos) para subir no Netlify/GitHub.</div></div></div>
+  <div class="exp-box" style="margin-bottom:12px">
+    <div style="font-weight:700;margin-bottom:4px">Vídeo nos exercícios</div>
+    <div style="font-size:12px;color:var(--t2);margin-bottom:10px;line-height:1.5">Vale para todos os alunos na próxima abertura do app, sem novo deploy.</div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button type="button" class="btn" id="vt-botao" aria-pressed="false" onclick="vtSalvar(false)">▶ Botão (como era)</button>
+      <button type="button" class="btn" id="vt-mini" aria-pressed="false" onclick="vtSalvar(true)">🖼 Miniatura</button>
+    </div>
+    <div id="vt-status" role="status" style="font-size:12px;color:var(--t2);margin-top:8px"></div>
+  </div>
   <div class="exp-box">
     <div style="font-size:32px;margin-bottom:10px">📦</div>
     <div style="font-size:12px;color:var(--t2);margin-bottom:1rem;line-height:1.6">Cada aluno entra com login e vê o próprio protocolo, com carga, RPE e histórico. Os links de treino (<code>?treino=</code>) continuam funcionando sem reexportar.</div>
@@ -3067,6 +3076,7 @@ function nav(id){
   if(id==='alunos')mbCarregarPainelAlunos();
   if(id==='planos')plInit();
   if(id==='branding'||id==='export')renderLogoBranding();
+  if(id==='branding'||id==='export')vtCarregar();
   if(id==='home')homeCarregar();
   if(id==='aparencia')aparenciaRender();
   if(id==='coletivas')mbCarregarAulasColetivas();
@@ -3361,13 +3371,13 @@ function alunoPreviewHTML(did){
   const payload={nome:'Prévia',professor_id:'p',exercicios:ex,conteudo:{nome:'Prévia',lang:'pt',diasReais:true,semanas:cp}};
   const stub="window.supabase={createClient:function(){const q={select(){return q},eq(){return q},limit(){return q},maybeSingle(){return Promise.resolve({data:null,error:null})},order(){return q},in(){return q},insert(){return q},upsert(){return q},update(){return q},delete(){return q},then(r){r({data:[],error:null})}};return {rpc:()=>Promise.resolve({data:"+JSON.stringify(payload).replace(/</g,'\\u003c')+",error:null}),from:()=>q,auth:{getSession:()=>Promise.resolve({data:{session:null}}),signOut:()=>Promise.resolve(),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}}),refreshSession:()=>Promise.resolve({data:{}})}}}};";
   window._movhSoHTML=true;let html;try{html=exportarComLogin();}finally{window._movhSoHTML=false;}
-  html=html.replace(/<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js@2"><\/script>/,()=>'<script>'+stub+'<\/script>');
+  html=html.replace(/<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js@2"><\/script>/,()=>'<script>window._movhPrevThumb='+vtPrevia()+';'+stub+'<\/script>');
   return html.split('window.location.search').join("'?treino=x'");
 }
 let _dockSig='',_dockTimer=null;
 function dockRender(force){
   const did=dockDiaAtivo();if(!did)return;
-  const sig=did+'|'+document.documentElement.getAttribute('data-theme')+'|'+JSON.stringify(semanas);
+  const sig=did+'|'+document.documentElement.getAttribute('data-theme')+'|'+vtPrevia()+'|'+JSON.stringify(semanas);
   if(!force&&sig===_dockSig)return;_dockSig=sig;
   const fr=document.getElementById('dock-frame');if(!fr)return;
   const pgA=document.querySelector('#main-scroll .page.active');const noQuadro=!!(pgA&&pgA.id.indexOf('page-kb-')===0);
@@ -3376,7 +3386,7 @@ function dockRender(force){
 function toggleDock(){
   const on=document.body.classList.toggle('dock-open');
   clearInterval(_dockTimer);
-  if(on){dockRender(true);_dockTimer=setInterval(()=>dockRender(false),1500);}
+  if(on){vtCarregar();dockRender(true);_dockTimer=setInterval(()=>dockRender(false),1500);}
   refreshPBars();
 }
 
@@ -3499,6 +3509,34 @@ function renderLogoRodape(){
   const prev = document.getElementById('logo-rodape-prev'), lb = document.getElementById('logo-rodape-label');
   if (prev) prev.src = par ? par.c : logoAtivaSrc();
   if (lb) lb.textContent = par ? 'Em uso no rodapé: logo escolhida' : 'Em uso no rodapé: igual ao login';
+}
+// Vídeo nos exercícios do app: botão ou miniatura (landing_config.config.video_thumb)
+function vtPrevia(){ try { return localStorage.getItem('movh_vthumb') === '1'; } catch(e) { return false; } }
+function vtMarcar(on, msg){
+  if (on === true || on === false) { try { localStorage.setItem('movh_vthumb', on ? '1' : '0'); } catch(e) {} }
+  const b = document.getElementById('vt-botao'), m = document.getElementById('vt-mini'), st = document.getElementById('vt-status');
+  if (b && m) { const sabe = on === true || on === false; b.classList.toggle('bp', sabe && !on); m.classList.toggle('bp', on === true); b.setAttribute('aria-pressed', String(on === false)); m.setAttribute('aria-pressed', String(on === true)); }
+  if (st) st.textContent = msg || '';
+}
+async function vtCarregar(){
+  if (!mbProfessor || !mbProfessor.id) { vtMarcar(null, 'Entre na sua conta (Configuração) para escolher.'); return; }
+  try {
+    const r = await mbClient.from('landing_config').select('config').eq('professor_id', mbProfessor.id).maybeSingle();
+    if (r.error) throw r.error;
+    const on = !!(r.data && r.data.config && r.data.config.video_thumb);
+    vtMarcar(on, on ? 'Em uso: miniatura.' : 'Em uso: botão.');
+  } catch (e) { vtMarcar(null, '❌ Não consegui ler a escolha: ' + (e.message || e)); }
+}
+async function vtSalvar(on){
+  if (!mbProfessor || !mbProfessor.id) { vtCarregar(); return; }
+  try {
+    const r0 = await mbClient.from('landing_config').select('config').eq('professor_id', mbProfessor.id).maybeSingle();
+    if (r0.error) throw r0.error;
+    const row = { professor_id: mbProfessor.id, config: Object.assign({}, (r0.data && r0.data.config) || {}, { video_thumb: !!on }), updated_at: new Date().toISOString() };
+    const r = await mbClient.from('landing_config').upsert(row, { onConflict: 'professor_id' });
+    if (r.error) throw r.error;
+    vtMarcar(!!on, '✅ Salvo. Os alunos veem ' + (on ? 'a miniatura' : 'o botão') + ' na próxima abertura do app.');
+  } catch (e) { await vtCarregar(); notify('❌ Não salvou: ' + (e.message || e)); }
 }
 async function logoPublicar(){
   if (!mbProfessor || !mbProfessor.id) { notify('Logo salva aqui. Para valer no app online, entre na sua conta (Configuração) e salve de novo.'); return false; }
@@ -5192,7 +5230,7 @@ function personalPubRender(){
 }
 
 // ══ v59: Início (dashboard), barra superior, Notas, abas da Configuração, Aparência ══
-var MOVH_VER = 'v75.4 · 29/12';
+var MOVH_VER = 'v75.5 · 30/12';
 function verAplicar(){ const e = document.querySelector('.sb-ver'); if (e) e.textContent = MOVH_VER; }
 
 // ── Visual (Rubro-Negro translúcido | Clean | Clássico) e tema ──
@@ -16224,6 +16262,15 @@ button:active,.ec-chip[role=button]:active,.vbtn:active{transform:scale(.96)}
 .vbtn{width:auto!important;height:32px!important;padding:0 13px 0 10px!important;border-radius:99px!important;background:var(--Pl)!important;color:var(--Pd)!important;border:none!important;font-size:12px!important;font-weight:700;display:inline-flex;align-items:center;gap:5px;font-family:inherit}
 .vbtn::before{content:"";width:0;height:0;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
 .vbtn span{display:inline}
+.vbtn .vimg{display:none}
+.ec .vbtn.vt-on{position:absolute!important;left:0!important;right:auto!important;top:0!important;bottom:0!important;margin:auto 0!important;width:56px!important;height:56px!important;padding:0!important;border-radius:10px!important;overflow:hidden}
+.ec .vbtn.vt-on::before,.ec .vbtn.vt-on span{display:none!important}
+.ec .vbtn.vt-on .vimg{display:block;width:100%;height:100%;object-fit:cover}
+.ec .vbtn.vt-on[data-sh="1"] .vimg{transform:scale(1.78)}
+.ec .vbtn.vt-on .vplay{display:flex!important;position:absolute;right:3px;bottom:3px;width:18px;height:18px;border-radius:50%;background:rgba(0,0,0,.72);color:#fff;font-size:8px;font-style:normal;align-items:center;justify-content:center}
+.ec-hd:has(.vbtn.vt-on){position:relative!important;padding-left:66px!important;min-height:56px}
+.ec-hd:has(.vbtn.vt-on) .ec-info,.ec-hd:has(.vbtn.vt-on) .ec-name-row{position:static!important}
+.ec-hd:has(.vbtn.vt-on) .ec-name-row{padding-right:0!important}
 .semana-strip-dia{border-radius:16px!important}
 .pt{font-size:26px!important;letter-spacing:-.03em!important}
 .btn{border-radius:12px!important}
@@ -19286,6 +19333,47 @@ async function aSolicitarMudancaTreino(){
     div.innerHTML = '<div class="sc-sub">' + (aLang==='en'?'Request sent! Your coach has been notified.':'Solicitação enviada! Seu professor foi notificado.') + '</div>';
   }
 }
+
+// Miniatura no botão de vídeo: o professor liga/desliga no Gerador (landing_config.config.video_thumb), sem novo deploy.
+// Desligada (padrão) nada muda na tela. Se a imagem não carregar, fica o botão normal.
+var aThumbLido = false, aThumbFila = false;
+function aThumbOn(){ if (typeof window._movhPrevThumb === 'boolean') return window._movhPrevThumb; try { return localStorage.getItem('movh-vthumb') === '1'; } catch(x) { return false; } }
+function aThumbTirar(b){ var i = b.querySelector('.vimg'); if (i) i.remove(); b.classList.remove('vt-on'); }
+function aThumbFalhou(i){ var b = i.parentNode; if (b) { b.dataset.semthumb = '1'; aThumbTirar(b); } }
+function aThumbChecar(i){ if (i.naturalWidth <= 120) aThumbFalhou(i); }
+function aThumbAplicar(){
+  var on = aThumbOn();
+  document.querySelectorAll('.vbtn.vthumb').forEach(function(b){
+    if (!on) { if (b.classList.contains('vt-on')) aThumbTirar(b); return; }
+    if (b.classList.contains('vt-on') || b.dataset.semthumb || b.closest('.bloco-ativ')) return;
+    var m = String(b.dataset.emb || '').match(/embed\\/([\\w-]+)/); if (!m) return;
+    var i = document.createElement('img');
+    i.className = 'vimg'; i.alt = ''; i.loading = 'lazy';
+    i.onload = function(){ aThumbChecar(i); }; i.onerror = function(){ aThumbFalhou(i); };
+    i.src = 'https://i.ytimg.com/vi/' + m[1] + '/mqdefault.jpg';
+    b.insertBefore(i, b.firstChild); b.classList.add('vt-on');
+  });
+}
+async function aThumbRemoto(){
+  if (typeof window._movhPrevThumb === 'boolean') return;
+  var prof = null;
+  try { prof = (aAlunoRow && aAlunoRow.professor_id) || (aProtocolo && aProtocolo.professor_id) || null; } catch(x) {}
+  if (aThumbLido || !prof) return;
+  aThumbLido = true;
+  try {
+    var r = await aClient.from('landing_config').select('config').eq('professor_id', prof).maybeSingle();
+    if (r.error) throw r.error;
+    var on = !!(r.data && r.data.config && r.data.config.video_thumb);
+    try { localStorage.setItem('movh-vthumb', on ? '1' : '0'); } catch(x) {}
+    aThumbAplicar();
+  } catch(x) { aThumbLido = false; }
+}
+window.addEventListener('load', function(){
+  new MutationObserver(function(){
+    if (aThumbFila) return; aThumbFila = true;
+    requestAnimationFrame(function(){ aThumbFila = false; if (!document.querySelector('.vbtn.vthumb')) return; aThumbRemoto(); if (aThumbOn()) aThumbAplicar(); });
+  }).observe(document.body, { childList: true, subtree: true });
+});
 
 function aToggleVideo(btn, slotId, src){ aAbrirVideoModal(src, btn && btn.dataset.sh == 1); }
 function aAbrirVideoModal(src, sh){
@@ -22652,11 +22740,13 @@ async function plSincronizarLanding(){
     // logado pra funcionar — não faz sentido checar de novo por rede aqui).
     const profId = mbProfessor && mbProfessor.id ? mbProfessor.id : null;
     if (!profId) throw new Error('Professor não autenticado no Gerador. Faça login antes de sincronizar.');
+    const ant = await mbClient.from('landing_config').select('config').eq('professor_id', profId).maybeSingle();
+    if (ant.error) throw ant.error;
     const { error } = await mbClient.from('landing_config').upsert({
       professor_id: profId,
       planos: planosData,
       protocolos: protosData,
-      config: configData,
+      config: Object.assign({}, (ant.data && ant.data.config) || {}, configData),
       editor_state: { planos: plPlanos, protos: plProtos, land: plLand },
       updated_at: new Date().toISOString()
     }, { onConflict: 'professor_id' });
