@@ -280,6 +280,8 @@ html body .kb-grupo-nome{font-size:11.5px!important}
 html body .kb-card{padding:4px 8px!important;cursor:grab}
 html body .kbpg{flex-wrap:wrap!important;row-gap:4px}html body .kbcy{flex:1 0 100%;display:flex;gap:4px;flex-wrap:wrap;padding-left:2px}html body .kbcy button{font-family:inherit!important;font-size:10px!important;font-weight:700!important;line-height:1.2!important;min-height:0!important;height:auto!important;color:var(--t3);background:transparent;border:1px solid var(--bd)!important;border-radius:6px!important;padding:2px 8px!important;cursor:pointer}html body .kbcy button.on{background:var(--P)!important;border-color:var(--P)!important;color:#fff!important}
 html body .kb-grupo.fech>:not(.kb-grupo-hd){display:none!important}html body .kb-rec{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--t3);cursor:pointer;padding:0 2px!important;min-height:0!important;font-size:11px}
+html body .tb:has(.pb-more[open]),html body .tb .tb-ctx:has(.pb-more[open]),html body .tb .pbar:has(.pb-more[open]){overflow:visible!important}html body .tb:has(.pb-more[open]){position:relative;z-index:400}
+html body .kbpg>*{min-height:0!important;padding-top:2px!important;padding-bottom:2px!important;font-size:10.5px!important}html body .kbpg{margin-bottom:4px!important}html body .kbpg .kbpg-i:not(.kbpg-add){max-width:220px}html body .kbcy:empty{display:none}html body .kbpg .kbpg-bar{flex:0 1 440px!important}html body .kbpg .kbpg-s{min-height:0!important;padding-top:1px!important;padding-bottom:1px!important}
 html body .kb-card.kb-mc{cursor:default;gap:4px;align-items:center}
 html body #day-pages .kb-card .kb-mc-n,html body #day-pages .kb-card .kb-mc-r{background:transparent!important;border:0!important;box-shadow:none!important;padding:1px 0!important;height:auto!important;min-height:0!important;font-size:13px!important;font-weight:600!important;font-family:inherit;color:var(--tx)!important;outline:0;border-radius:0!important}
 html body .kb-card .kb-mc-n{flex:1 1 auto;min-width:0;width:auto}
@@ -1387,6 +1389,7 @@ html body .hm-tn .hm-sg{position:relative;height:6px!important;margin-top:4px}
 html body .hm-sg::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/var(--n) - 2px),var(--card) calc(100%/var(--n) - 2px) calc(100%/var(--n)))}
 html body .hm-dm .hm-it{margin:0!important;padding:0!important;border:0!important;min-height:0!important;font-size:10.5px!important;line-height:1.3;color:var(--t3);gap:6px}
 @media(min-width:701px){html body .hm-dm .hm-it .btn{padding:1px 8px!important;font-size:10px!important;min-height:0!important}}
+html body .tb .tb-ctx:has(.pb-more[open]){overflow:visible!important}html body .tb .tb-ctx .pb-more[open] .pb-pop{z-index:300}
 @media(max-width:700px){html body #page-home .hm-k,html body #page-home .hm-it,html body #page-home .hm-tr>.btn,html body #page-home .hm-f button,html body .hm-it .btn,html body .hm-ac .btn,html body .hm-ac input{min-height:40px!important}
 html body .tb button{min-width:40px;min-height:40px}html body #page-home .hm-k .s{font-size:11px!important}}
 </style>
@@ -14424,8 +14427,11 @@ async function mbSugerirProximaFase(protoId, alunoId){
     try {
       const _rp = an.data && an.data[0] ? an.data[0].respostas : null, _ob2 = String(_rp && (_rp.objetivo || _rp.objetivos || _rp.meta) || '').toLowerCase();
       const _k2 = /gl[uú]te/.test(_ob2) ? 'gluteo' : /emagre|perder peso|gordura/.test(_ob2) ? 'emagrecimento' : /defin/.test(_ob2) ? 'definicao' : /bra[cç]o|peito|costas|ombro|superior/.test(_ob2) ? 'superior' : null;
-      pfProgredir(sem, vig, { cargas: pfCargasPorEx(rg.data), deload: pfDeloadReativo(rp.data, pfCargasPorEx(rg.data)), dor: dorAtiva, ader: aderPct, ciclo2: ciclo2, sobe: _k2 ? HX_ENFASE[_k2].sobe : [], joelho: /joelho/i.test(JSON.stringify(_rp || '')) }).forEach(x => alertas.push(x));
-    } catch (_e2) { alertas.push({ t:'av', x:'Progressão automática falhou: ' + (_e2.message || _e2) }); }
+      pfProgredir(sem, vig, { cargas: pfCargasPorEx(rg.data), deload: [], dor: dorAtiva, ader: aderPct, ciclo2: ciclo2, sobe: _k2 ? HX_ENFASE[_k2].sobe : [], joelho: /joelho/i.test(JSON.stringify(_rp || '')) }).forEach(x => alertas.push(x));
+      const _dl = pfDeloadReativo(rp.data, pfCargasPorEx(rg.data));
+    if (_dl.length) alertas.push({ t:'av', x:'⚠ Antes de começar, faça 1 semana de deload: ' + _dl.join(' · ') + '.' });
+    if (ciclo2) { sem.fase = 'construcao'; sem.nome = 'Construção'; }
+  } catch (_e2) { alertas.push({ t:'av', x:'Progressão automática falhou: ' + (_e2.message || _e2) }); }
     // (/ciclo2) = programa completo: o próximo é o Ciclo 2 (sem voltar ao início)
     const condMud = pfCondAplicar(sem.dias, condDec.nivel, ciclo2 ? 9 : undefined);
     if (condMud.length) {
@@ -14536,7 +14542,7 @@ async function pfSalvar(ativar){
     // Ciclo 2: Construção (8 sem, o rascunho) + Consolidação de 4 sem (cópia, para ajustar) e testes de 3 km nas semanas 4, 8 e 12
     sem.duracaoSemanas = 8;
     const cl = JSON.parse(JSON.stringify(sem)); const sid = 's' + sc++;
-    cl.id = sid; cl.nome = 'Consolidação'; cl.duracaoSemanas = 4;
+    cl.id = sid; cl.fase = 'consolidacao'; cl.nome = 'Consolidação'; cl.duracaoSemanas = 4;
     (cl.dias || []).forEach(d => { d.id = sid + 'd' + dc++; });
     semsNovas.push(cl);
     [3, 7, 11].forEach(i => testesNovos.push({ semana: i, dia: 'Quarta', tipo: 'condicionamento' }));
@@ -14911,26 +14917,72 @@ async function mbExcluirTeste(testeId){
 
 // ── Histórico de ciclos: cada protocolo do aluno é um ciclo; tocar abre no Quadro ──
 let _kbCic = { aluno: null, lista: [] };
-function kbCicHTML() {
-  const al = typeof mbAlunoSelecionadoId !== 'undefined' && mbAlunoSelecionadoId;
-  if (!al || !mbProtoCarregadoId) return '';
-  if (_kbCic.aluno !== al || !_kbCic.lista.some(p => String(p.id) === String(mbProtoCarregadoId))) { kbCicBuscar(al); return ''; }
+function kbCicHTML() { setTimeout(kbCicPintar, 0); return '<div class="kbcy"></div>'; }
+function kbCicChips() {
   let n = 0;
-  const iAt = _kbCic.lista.findIndex(p => p.ativo !== false);
-  return '<div class="kbcy">' + _kbCic.lista.map((p, i) => {
-    n = parseInt(p.conteudo && p.conteudo.ciclo, 10) || n + 1;
-    const tag = p.ativo !== false ? ' · atual' : (i > iAt ? ' · rascunho' : '');
-    return '<button type="button" class="' + (String(p.id) === String(mbProtoCarregadoId) ? 'on' : '') + '" onclick="kbCicAbrir(\'' + p.id + '\')" ondblclick="kbCicNumero(\'' + p.id + '\')" title="Toque: abrir · 2 toques: corrigir o número">Ciclo ' + n + tag + '</button>' + (tag === ' · rascunho' ? '<button type="button" title="Apagar este rascunho" onclick="kbCicApagar(\'' + p.id + '\')">×</button>' : '');
-  }).join('') + '</div>';
+  const hoje = new Date().toISOString().slice(0, 10), iAt = _kbCic.lista.findIndex(p => p.ativo !== false);
+  return _kbCic.lista.map((p, i) => {
+    const c = p.conteudo || {};
+    n = parseInt(c.ciclo, 10) || n + 1;
+    const em = p.ativar_em || c.ativar_em;
+    let tag = '';
+    if (p.ativo !== false) {
+      const sem = (c.semanas || []).reduce((t, x) => t + (parseInt(x.duracaoSemanas, 10) || 4), 0);
+      const fim = p.data_inicio && new Date(new Date(p.data_inicio + 'T12:00:00').getTime() + (sem * 7 - 1) * 864e5).toISOString().slice(0, 10);
+      tag = fim && fim < hoje ? ' · finalizado' : ' · atual';
+    } else if (i > iAt) tag = em ? ' · próximo ' + em.slice(8, 10) + '/' + em.slice(5, 7) : ' · rascunho';
+    const on = String(p.id) === String(mbProtoCarregadoId), prox = p.ativo === false && i > iAt;
+    return '<button type="button" class="' + (on ? 'on' : '') + '" onclick="kbCicAbrir(\'' + p.id + '\')" ondblclick="kbCicNumero(\'' + p.id + '\')" title="Toque: abrir · 2 toques: corrigir o número">Ciclo ' + n + tag + '</button>' +
+      (prox ? '<button type="button" title="Apagar este rascunho" onclick="kbCicApagar(\'' + p.id + '\')">×</button>' : '') +
+      (prox && on ? '<button type="button" onclick="kbModeloInferiores()">⚡ Aplicar modelo inferiores</button>' : '');
+  }).join('');
 }
-async function kbCicBuscar(al) {
-  if (_kbCic.busca === al + '|' + mbProtoCarregadoId) return;
-  _kbCic.busca = al + '|' + mbProtoCarregadoId;
-  try {
-    const { data, error } = await mbClient.from('protocolos').select('*').eq('aluno_id', al).order('created_at', { ascending: true });
-    if (error || !data || !data.some(p => String(p.id) === String(mbProtoCarregadoId))) return;
-    _kbCic.aluno = al; _kbCic.lista = data; renderAll();
-  } catch (_) {}
+async function kbCicPintar() {
+  const al = typeof mbAlunoSelecionadoId !== 'undefined' && mbAlunoSelecionadoId;
+  const boxes = () => document.querySelectorAll('.kbcy');
+  if (!al || !mbProtoCarregadoId) return;
+  if (_kbCic.aluno !== al || !_kbCic.lista.some(p => String(p.id) === String(mbProtoCarregadoId))) {
+    if (_kbCic.busca) return;
+    _kbCic.busca = true;
+    let erro = '';
+    try {
+      const { data, error } = await mbClient.from('protocolos').select('*').eq('aluno_id', al).order('created_at', { ascending: true });
+      if (error) erro = error.message;
+      else { _kbCic.aluno = al; _kbCic.lista = data || []; }
+    } catch (e) { erro = e.message || String(e); }
+    _kbCic.busca = false;
+    if (erro) { boxes().forEach(x => { x.textContent = 'Histórico indisponível: ' + erro; }); return; }
+  }
+  const h = kbCicChips();
+  boxes().forEach(x => { x.innerHTML = h; });
+}
+// Modelo de 5 dias com foco em inferiores: troca principal e cardio do treino aberto (não grava sozinho)
+function kbModeloInferiores() {
+  if (!confirm('Trocar o bloco principal e o condicionamento deste rascunho pelo modelo? Ativação e core ficam.')) return;
+  const e = t => t.split(';').map(x => { const [nome, series, rest] = x.split('|'); return { nome, series, rest }; });
+  const D = [
+    [e("Deadlift Sumo|4×6-8|2';Hip Thrust Barra|3×8-10|2';Cadeira Abdutora|3×12-15|1'"), [['Step-up', 'RDL Unilateral DB', 'Mesmo halter e banco']], 'Escada'],
+    [e("Supino Reto DB|3×8-10|2'"), [['Crucifixo DB', 'Tríceps Testa DB', 'Mesmo banco e halter'], ['Desenvolvimento DB', 'Elevação Lateral', 'Mesmo halter']], 'Esteira'],
+    [e("Agachamento Hack|4×6-8|2';Cadeira Extensora|3×12-15|1';Adutora|3×12-15|1'"), [['Goblet Squat', 'Afundo Reverso DB', 'Mesmo halter']], 'Bike'],
+    [e("Puxada Supinada|3×8-10|2';Remada Baixa|3×8-10|2'"), [['Face Pull', 'Rosca na Polia', 'Mesma polia']], 'Esteira'],
+    [e("RDL Barra|4×8-10|2';Mesa Flexora|3×10-12|1'"), [['Coice na Polia', 'Abdução na Polia', 'Mesma polia'], ['Sumo Squat KB', 'Panturrilha no Step com KB', 'Mesmo kettlebell']], 'Elíptico']
+  ];
+  kbFaseUndoPush();
+  semanas.forEach((orig, k) => {
+    const sem = semanas[k] = JSON.parse(JSON.stringify(orig));
+    sem.fase = k ? 'consolidacao' : 'base'; sem.nome = k ? 'Consolidação' : 'Base'; sem.duracaoSemanas = k ? 4 : 8;
+    (sem.dias || []).slice(0, 5).forEach((d, i) => {
+      const [fixos, pares, cardio] = D[i], pri = (d.blocos || []).find(b => b.id === 'pri' || /principal/i.test(b.nome || ''));
+      if (pri) {
+        pri.exercicios = fixos.map(x => Object.assign({}, x)); pri.conjGroups = {}; pri.obs = REGRA_BASE;
+        pares.forEach((p, j) => { pri.conjGroups[j + 1] = { label: p[2], rest: "1'", restAfter: '', metodo: 'conjugado' }; pri.exercicios.push({ nome: p[0], series: '3×12-15', cj: j + 1 }, { nome: p[1], series: '3×12-15', cj: j + 1 }); });
+      }
+      const con = (d.blocos || []).find(b => b !== pri && (b.id === 'con' || /condicion|cardio/i.test(b.nome || '') || (b.tipo && !b.exercicios)));
+      const novo = { id: 'con', nome: 'Condicionamento', tipo: 'Aeróbico', zonaFC: 'Z2', titulo: cardio + ' Z2', duracao: '12 min', desc: 'Semanas 1 a 8: 12, 13, 14, 12, 13, 14, 15, 13 min.', metconExs: [] };
+      if (con) d.blocos[d.blocos.indexOf(con)] = novo; else d.blocos.push(novo);
+    });
+  });
+  _pbDirty = true; renderAll(); nav('kb-' + semanas[0].id); notify('Modelo aplicado. Revise e grave com 💾 Atualizar aluno.');
 }
 function kbCicAbrir(id) {
   const p = _kbCic.lista.find(x => String(x.id) === String(id));
