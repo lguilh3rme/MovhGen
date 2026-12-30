@@ -5230,7 +5230,7 @@ function personalPubRender(){
 }
 
 // ══ v59: Início (dashboard), barra superior, Notas, abas da Configuração, Aparência ══
-var MOVH_VER = 'v75.6 · 30/12';
+var MOVH_VER = 'v75.7 · 30/12';
 function verAplicar(){ const e = document.querySelector('.sb-ver'); if (e) e.textContent = MOVH_VER; }
 
 // ── Visual (Rubro-Negro translúcido | Clean | Clássico) e tema ──
@@ -16406,6 +16406,14 @@ body.preview-mode .toprow{position:static!important;padding:0;margin:0 0 6px}
 .bloco-ativ .ec-n{font-size:13px!important;font-weight:600}
 .bloco-ativ .a-cj-group{flex:1 1 100%}
 .bloco-ativ .a-cj-items{display:flex;flex-direction:column;align-items:flex-start;gap:5px!important}
+.bloco-ativ .ec .ec-info{display:flex!important;align-items:center;gap:6px}
+.bloco-ativ .ec .ec-chips{display:flex!important;order:-1;min-width:78px;margin:0!important;padding:0!important}
+.bloco-ativ .ec .ec-n::before{display:none!important}
+.bloco-ativ .ec .ec-chips [id$="-series-badge"]{width:100%;justify-content:center}
+.bloco-ativ .ec .ec-chips>*:not([id$="-series-badge"]){display:none!important}
+.bloco-ativ .ec .ec-chips [id$="-series-badge"]{display:inline-flex!important;align-items:center;gap:2px;min-height:0!important;padding:1px 8px!important}
+.bloco-ativ .ec [id$="-series-badge"] i,.bloco-ativ .ec [id$="-series-badge"] .sx-cnt{display:none!important}
+.bloco-ativ .ec [id$="-series-badge"] .sx-c,.bloco-ativ .ec [id$="-series-badge"] b,.bloco-ativ .ec [id$="-series-badge"] .sx-x{display:inline!important;font-size:12px!important;line-height:1.4!important;margin:0!important;padding:0!important}
 .a-cj-items .ec-hd{gap:6px!important}
 .a-cj-foot{display:none!important}
 /* ── v48 · opção A: séries×reps vermelho MOVH, verde único, carga com rótulo, avelã / preto azulado ── */
@@ -16696,6 +16704,38 @@ body #treinoScreen .relogio-top,body #treinoScreen .badges .badge.b2,body #trein
 body .dm{width:40px!important;height:40px!important}
 body #treinoScreen .regbtn{min-height:40px}
 body #treinoScreen .acoes-topo{flex-wrap:wrap!important;overflow:visible!important;row-gap:6px}
+.bloco-ativ .ec .ec-name-row .vbtn{order:2}
+body #treinoScreen .bloco-ativ .ec [id$="-series-badge"],body #treinoScreen .bloco-ativ .ec [id$="-series-badge"] *{font-size:11px!important;line-height:1.3!important}
+body #treinoScreen .bloco-ativ .ec .ec-chips{min-width:62px}
+#treinoScreen #tSessaoProgresso{flex-direction:column-reverse!important}
+body #treinoScreen #tDashboard .dash-actions{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:6px}
+body #treinoScreen #tDashboard .dash-actions .vksbtn{flex:1 1 40%;width:auto!important;margin:0!important;font-size:12px!important;padding:8px 6px!important}
+body #treinoScreen #tProtoDesc:not(.aberta){display:none!important}
+body #treinoScreen .xo-next .xn-d{display:flex;align-items:center;gap:6px;flex:none;color:var(--P);font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
+body #treinoScreen .xo-next .xn-d button{border:1px solid var(--bd);background:transparent;color:var(--t2);border-radius:9px;padding:5px 7px;font-size:11px;font-weight:700}
+body #treinoScreen .xo-next.desc .xn-t{flex:1}
+body #treinoScreen .toprow{display:flex!important;align-items:center;gap:6px}
+body #treinoScreen .toprow #tSaudacaoTitulo{flex:1;min-width:0}
+body #treinoScreen .toprow #tAcoesTopo,body #treinoScreen .toprow #tNotifs{display:flex;gap:6px;flex:none}
+body #treinoScreen .toprow #tRegistroBtn,body #treinoScreen .toprow #tInstBtn,body #treinoScreen .toprow #tNotifs .nt-bt{width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;padding:0!important;border-radius:50%!important;font-size:0!important;justify-content:center}
+body #treinoScreen .toprow #tRegistroBtn::before{content:"📝";font-size:15px}
+body #treinoScreen .toprow #tInstBtn::before{content:"📲";font-size:15px}
+body #treinoScreen .toprow #tNotifs .nt-b{position:relative;background:transparent!important;border:0!important;height:34px!important;padding:0!important}
+body #treinoScreen .toprow #tNotifs .nt-bt{border:1px solid var(--bd)!important;background:var(--card)!important;display:flex;align-items:center}
+body #treinoScreen .toprow #tNotifs .nt-bt span{display:none}
+body #treinoScreen .toprow #tNotifs .nt-bt span:first-child{display:inline;font-size:15px}
+body #treinoScreen .toprow #tNotifs .nt-bx{position:absolute;top:-6px;right:-6px;width:16px!important;height:16px!important;min-width:0!important;min-height:0!important;border-radius:50%;background:var(--card)!important;border:1px solid var(--bd)!important;font-size:10px!important;padding:0!important}
+body #treinoScreen .toprow .dm{width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;font-size:14px!important;padding:0!important}
+body #treinoScreen #tLinhaAlertas{background:var(--bg)!important;border:0!important;box-shadow:none!important;padding:2px 12px 6px!important;overflow-x:auto}
+body #treinoScreen #tLinhaAlertas .regbtn,body #treinoScreen #tLinhaAlertas #tNotifs>*{min-height:30px!important;padding:4px 10px!important;font-size:11px!important;white-space:nowrap}
+body #treinoScreen .ec-chips .ec-chip-r{flex-direction:column;line-height:1.15;align-items:center}
+body #treinoScreen .ec-chips .ec-chip-r::after{content:"descanso";order:-1;position:static!important;inset:auto!important;width:auto!important;height:auto!important;min-height:0!important;margin:0!important;transform:none!important;font-size:8px;font-weight:700;opacity:.7}
+body #treinoScreen #tNotifs .nt-b,body #treinoScreen #tNotifs .nt-bt,body #treinoScreen #tNotifs .nt-bx{height:30px!important;min-height:30px!important;padding-top:0!important;padding-bottom:0!important;font-size:11px!important}
+body.xo-bar .descanso-widget{background:var(--card)!important;color:var(--tx)!important;border:2px solid var(--P)}
+body #treinoScreen .xo-next{padding-top:6px!important;padding-bottom:6px!important;min-height:0!important}
+body #treinoScreen .xo-next .xn-t span,body #treinoScreen .xo-next .xn-l{display:none!important}
+body #treinoScreen .xo-next .xo-btn{padding:8px 18px!important;font-size:13px!important}
+body.xo-bar .descanso-widget{left:10px!important;right:10px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;min-height:52px;border-radius:18px}
 body #treinoScreen .nt-b{min-height:40px;max-width:100%}body #treinoScreen .nt-bt{min-height:40px}body #treinoScreen .nt-bx{min-width:40px;min-height:40px}
 body #treinoScreen .semana-strip-dia{min-height:48px;font-size:12px}
 body #treinoScreen .semana-strip-dia .ssd-data{font-size:11px!important;opacity:.85}
@@ -16802,7 +16842,7 @@ html body .vksbtn{min-height:40px}
   <div class="wrap">
     <div class="ph">
       <div class="badges">
-        <span class="badge" id="tBadgeNome">💪 Treino</span>
+        <span class="badge" id="tBadgeNome" role="button" style="cursor:pointer" title="Ver detalhes do treino" onclick="document.getElementById('tProtoDesc').classList.toggle('aberta')">💪 Treino</span>
         <span class="badge b2" id="tBadgeDias" style="display:none"></span>
       </div>
       <div id="tProtoNome" style="display:none"></div>
@@ -16908,6 +16948,7 @@ function aAtualizarProgressoSessao(){
   const total = cards.length;
   if(!total){ wrap.style.display='none'; return; }
   wrap.style.display='flex';
+  const titDia = cont.querySelector(':scope > .pt'); if (titDia) titDia.style.display='none';
   const feitos = cards.filter(c=>c.classList.contains('done')).length;
   let somaFr = 0;
   cards.forEach(function(c){
@@ -17261,6 +17302,8 @@ function aFitSaudacao(el){
 window.addEventListener('resize', function(){ aFitSaudacao(document.getElementById('tSaudacaoTitulo')); });
 setInterval(function(){ aInstallInit(); aFitSaudacao(document.getElementById('tSaudacaoTitulo')); }, 3000);
 function aAtualizarSaudacao(){
+  const linha = document.querySelector('#treinoScreen .toprow');
+  if (linha) ['tAcoesTopo','tNotifs'].forEach(function(id){ const e = document.getElementById(id); if (e && e.parentNode !== linha) linha.insertBefore(e, document.getElementById('tReloadBtn')); });
   if (A_MODO === 'personal' || A_MODO === 'coletivas') return;
   const h = new Date().getHours();
   const nomeCompleto = (aAlunoRow && aAlunoRow.nome) ? aAlunoRow.nome.trim() : '';
@@ -18798,12 +18841,27 @@ function aAtualizarWidgetDescanso(){
   const restanteS = Math.ceil(restanteMs/1000);
   const m = Math.floor(restanteS/60), s = restanteS%60;
   try { aAtualizarRelogio(); } catch(e){}
+  const box = document.getElementById('aXoNext');
+  if (box && box.style.display === 'flex') {
+    w.style.display = 'none';
+    let d = box.querySelector('.xn-d');
+    if (!d) {
+      d = document.createElement('div'); d.className = 'xn-d';
+      d.innerHTML = '<span></span><button onclick="aAjustarDescanso(15)">+15s</button><button onclick="aFecharWidgetDescanso()">✕</button>';
+      box.insertBefore(d, box.firstChild); box.classList.add('desc');
+    }
+    d.firstChild.textContent = '💤 ' + m + ':' + String(s).padStart(2,'0');
+    return;
+  }
+  w.style.display = 'flex';
   w.innerHTML = '<span class="dw-tempo">💤 ' + m + ':' + String(s).padStart(2,'0') + '</span>' +
     (aDescansoTimer.nome ? '<span class="dw-nome">' + aEsc(aDescansoTimer.nome) + '</span>' : '') +
     '<button onclick="aAjustarDescanso(15)">+15s</button>' +
     '<button onclick="aFecharWidgetDescanso()">✕</button>';
 }
 function aFecharWidgetDescanso(){
+  const faixa = document.getElementById('aXoNext');
+  if (faixa) { faixa.classList.remove('desc'); const d = faixa.querySelector('.xn-d'); if (d) d.remove(); }
   aWakeLockSoltar();
   clearInterval(aDescansoInterval);
   clearTimeout(aDescansoTimeout);

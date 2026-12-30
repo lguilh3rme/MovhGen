@@ -31,6 +31,7 @@ function aAtualizarProgressoSessao(){
   const total = cards.length;
   if(!total){ wrap.style.display='none'; return; }
   wrap.style.display='flex';
+  const titDia = cont.querySelector(':scope > .pt'); if (titDia) titDia.style.display='none';
   const feitos = cards.filter(c=>c.classList.contains('done')).length;
   let somaFr = 0;
   cards.forEach(function(c){
@@ -384,6 +385,8 @@ function aFitSaudacao(el){
 window.addEventListener('resize', function(){ aFitSaudacao(document.getElementById('tSaudacaoTitulo')); });
 setInterval(function(){ aInstallInit(); aFitSaudacao(document.getElementById('tSaudacaoTitulo')); }, 3000);
 function aAtualizarSaudacao(){
+  const linha = document.querySelector('#treinoScreen .toprow');
+  if (linha) ['tAcoesTopo','tNotifs'].forEach(function(id){ const e = document.getElementById(id); if (e && e.parentNode !== linha) linha.insertBefore(e, document.getElementById('tReloadBtn')); });
   if (A_MODO === 'personal' || A_MODO === 'coletivas') return;
   const h = new Date().getHours();
   const nomeCompleto = (aAlunoRow && aAlunoRow.nome) ? aAlunoRow.nome.trim() : '';
@@ -1921,12 +1924,27 @@ function aAtualizarWidgetDescanso(){
   const restanteS = Math.ceil(restanteMs/1000);
   const m = Math.floor(restanteS/60), s = restanteS%60;
   try { aAtualizarRelogio(); } catch(e){}
+  const box = document.getElementById('aXoNext');
+  if (box && box.style.display === 'flex') {
+    w.style.display = 'none';
+    let d = box.querySelector('.xn-d');
+    if (!d) {
+      d = document.createElement('div'); d.className = 'xn-d';
+      d.innerHTML = '<span></span><button onclick="aAjustarDescanso(15)">+15s</button><button onclick="aFecharWidgetDescanso()">✕</button>';
+      box.insertBefore(d, box.firstChild); box.classList.add('desc');
+    }
+    d.firstChild.textContent = '💤 ' + m + ':' + String(s).padStart(2,'0');
+    return;
+  }
+  w.style.display = 'flex';
   w.innerHTML = '<span class="dw-tempo">💤 ' + m + ':' + String(s).padStart(2,'0') + '</span>' +
     (aDescansoTimer.nome ? '<span class="dw-nome">' + aEsc(aDescansoTimer.nome) + '</span>' : '') +
     '<button onclick="aAjustarDescanso(15)">+15s</button>' +
     '<button onclick="aFecharWidgetDescanso()">✕</button>';
 }
 function aFecharWidgetDescanso(){
+  const faixa = document.getElementById('aXoNext');
+  if (faixa) { faixa.classList.remove('desc'); const d = faixa.querySelector('.xn-d'); if (d) d.remove(); }
   aWakeLockSoltar();
   clearInterval(aDescansoInterval);
   clearTimeout(aDescansoTimeout);
