@@ -42,7 +42,7 @@ function aAtualizarProgressoSessao(){
   const pct = feitos >= total ? 100 : Math.min(99, Math.round((somaFr/total)*100));
   const fill = document.getElementById('tSpFill');
   const texto = document.getElementById('tSpTexto');
-  if(fill) fill.style.width = pct+'%';
+  if(fill) { fill.style.width = pct+'%'; fill.parentNode.style.setProperty('--n', Math.max(1, total)); }
   var restSeg = 0;
   cards.forEach(function(c){
     if (c.classList.contains('done')) return;
@@ -62,7 +62,7 @@ function aAtualizarProgressoSessao(){
   else if(feitos>0) msg += aLang==='en' ? ' — nice start!' : ' — começou bem!';
   if(texto){
     if (pct >= 100) texto.textContent = msg;
-    else texto.innerHTML = '<span><b>' + aEsc(nomeDia) + '</b>' + (nomeDia ? ' · ' : '') + feitos + ' ' + (aLang==='en'?'of':'de') + ' ' + total + (function(){ var bl = document.querySelectorAll('#tDashConteudo .bloco'); return bl.length > 1 ? ' · ' + (aLang==='en'?'blocks ':'blocos ') + document.querySelectorAll('#tDashConteudo .bloco-concluido').length + '/' + bl.length : ''; })() + '</span><span>~' + Math.max(1, Math.round(restSeg/60)) + ' min ' + (aLang==='en'?'left':'restantes') + '</span>';
+    else texto.innerHTML = '<em class="sp-pct">' + pct + '%</em><span><b>' + aEsc(nomeDia) + '</b>' + (nomeDia ? ' · ' : '') + feitos + ' ' + (aLang==='en'?'of':'de') + ' ' + total + (function(){ var bl = document.querySelectorAll('#tDashConteudo .bloco'); return bl.length > 1 ? ' · ' + (aLang==='en'?'blocks ':'blocos ') + document.querySelectorAll('#tDashConteudo .bloco-concluido').length + '/' + bl.length : ''; })() + '</span><span>~' + Math.max(1, Math.round(restSeg/60)) + ' min ' + (aLang==='en'?'left':'restantes') + '</span>';
   }
   aXoBarraProximo();
   wrap.classList.toggle('sp-completo', pct>=100);
@@ -3953,8 +3953,9 @@ function aMontarColetivas(dados){
   var di = keys.indexOf(aColetivasDiaSel), dSel = datas[di];
   html += '<div style="font-size:15px;font-weight:800;margin:12px 0 8px">' + diasLabel[dSel.getDay()] + ' <span style="font-weight:600;color:var(--t3);font-size:12px">' + fmt(dSel) + (aColetivasDiaSel === hojeKey ? (en ? ' · today' : ' · hoje') : '') + '</span></div>';
   var blocos = (dados && dados[aColetivasDiaSel]) || [];
-  if (blocos.length) html += '<button type="button" class="vksbtn" style="width:auto;margin:0 0 8px;padding:6px 14px" onclick="aTvAbrir()">📺 Modo TV</button>';
+  if (blocos.length) html += '<button type="button" class="vksbtn cl-tv" onclick="aTvAbrir()">📺 Modo TV</button>';
   if (!blocos.length) { html += '<div style="font-size:12px;color:var(--t3);padding:10px 0">' + (en ? 'No group class.' : 'Sem aula coletiva.') + '</div>' + aColLogo(); return html; }
+  html += '<div class="cl-grid">';
   blocos.forEach(function(b){
     var isC = b.tipo === 'condicionamento';
     var titulo = isC ? ('🔥 ' + (en ? 'Conditioning' : 'Condicionamento')) : ('🏋️ ' + (b.nome ? aEsc(b.nome) : (en ? 'Block' : 'Bloco')));
@@ -3972,9 +3973,9 @@ function aMontarColetivas(dados){
       corpo += '<div class="cl-ex-r"><span class="cl-ex-c">' + (sr || '•') + '</span><span class="cl-ex-n"><span>' + aEsc(ex.nome) + '</span>' + pl + '</span></div>';
     });
     if (b.detalhes) corpo += '<div class="cl-det">' + aEsc(b.detalhes) + '</div>';
-    html += '<div class="bloco"' + (cor ? ' data-cor="1" style="--cc:' + cor + ';border-left:4px solid ' + cor + '"' : '') + '><div class="bh" onclick="aColToggle(this)"><div class="dot" style="border-left-color:' + (cor || (isC ? '#D45828' : 'var(--P)')) + '"></div><span class="bt">' + titulo + '</span>' + (meta ? '<span class="bm">' + meta + '</span>' : '') + '<span class="bt-arr">▾</span></div><div class="exl" style="padding:6px 12px 10px' + (cor ? ';background:color-mix(in srgb,' + cor + ' 7%,transparent)' : '') + '">' + corpo + '</div></div>';
+    html += '<div class="bloco cl-card"' + (cor ? ' data-cor="1" style="--cc:' + cor + '"' : ' style="--cc:' + (isC ? '#D45828' : 'var(--P)') + '"') + '><div class="bh" onclick="aColToggle(this)"><div class="dot" style="border-left-color:' + (cor || (isC ? '#D45828' : 'var(--P)')) + '"></div><span class="bt">' + titulo + '</span>' + (meta ? '<span class="bm">' + meta + '</span>' : '') + '<span class="bt-arr">▾</span></div><div class="exl" style="padding:6px 12px 10px' + (cor ? ';background:color-mix(in srgb,' + cor + ' 7%,transparent)' : '') + '">' + corpo + '</div></div>';
   });
-  return html + aColLogo();
+  return html + '</div>' + aColLogo();
 }
 function aColPlay(btn){
   var u = btn.getAttribute('data-u') || '';
@@ -4026,6 +4027,30 @@ function aTvPaint(){
 }
 function aTvTick(){ var s = ATV.steps[ATV.k], el = (ATV.acc + (ATV.rod ? Date.now() - ATV.ini : 0)) / 1000; if (s.d && el >= s.d) { aTvProx(); return; } aTvPaint(); }
 // painel do cronômetro: botões grandes (TV, toque e teclado) no lugar de listas e campos
+// Modo TV: escolhe nº de colunas e o maior tamanho de letra que cabe na tela
+function aTvFit(g, sel, fz){
+  if (!g || innerWidth <= 760 || innerHeight > innerWidth) return;
+  var bl = [].slice.call(g.querySelectorAll(sel)), n = bl.length; if (!n) return;
+  var peso = bl.map(function(x){ return x.querySelectorAll('.atv-ex').length + 1.3; });
+  var parte = function(k){ var best = null, pior = 1e9;
+    (function rec(i, left, acc, mx){ if (left === 1) { var s = peso.slice(i).reduce(function(a, b){ return a + b; }, 0), m = Math.max(mx, s); if (m < pior) { pior = m; best = acc.concat([[i, n]]); } return; }
+      var soma = 0; for (var e = i; e <= n - left; e++) { soma += peso[e]; rec(e + 1, left - 1, acc.concat([[i, e + 1]]), Math.max(mx, soma)); } })(0, k, [], 0);
+    return best; };
+  var H = innerHeight, mount = function(k, sub){
+    g.textContent = ''; g.classList.add('tvfit'); g.style.setProperty('--nc', k);
+    parte(k).forEach(function(r){ var c = document.createElement('div'); c.className = 'tvfit-col'; for (var i = r[0]; i < r[1]; i++) { bl[i].classList.toggle('tvfit-2', sub > 1); bl[i].style.setProperty('--sub', sub); c.appendChild(bl[i]); } g.appendChild(c); });
+  };
+  var cabe = function(u){ g.style.setProperty('--u', u + 'px');
+    var cols = g.children; for (var i = 0; i < cols.length; i++) { var h = 0, ch = cols[i].children; for (var k = 0; k < ch.length; k++) h += ch[k].offsetHeight; if (h + (ch.length - 1) * H * .016 > g.clientHeight - 2 || cols[i].scrollWidth > cols[i].clientWidth + 1) return false; }
+    var sp = g.querySelectorAll('.atv-ex span'), q = 0; for (var m = 0; m < sp.length; m++) if (sp[m].offsetHeight > u * 1.9) q++;
+    quebras = q; return q <= Math.floor(sp.length * .12); };
+  var best = null, quebras = 0;
+  g.classList.add('tvfit-medindo');
+  var op = []; for (var k = 1; k <= Math.min(4, n); k++) op.push([k, 1]); if (n <= 2) { op.push([n, 2]); if (n === 1) op.push([1, 3]); }
+  op.forEach(function(o){ mount(o[0], o[1]); var lo = H * .018, hi = H * .085; for (var i = 0; i < 9; i++) { var md = (lo + hi) / 2; if (cabe(md)) lo = md; else hi = md; } cabe(lo); var nota = lo * (1 - .06 * quebras); if (!best || nota > best.n + .3) best = { k: o[0], sub: o[1], u: lo, n: nota }; });
+  mount(best.k, best.sub); g.classList.remove('tvfit-medindo');
+  g.style.setProperty('--u', (best.u * (fz || 1)).toFixed(1) + 'px');
+}
 function aTvPainel(){
   var V=ATV, mmss=function(v){return v<60?v+'s':Math.floor(v/60)+':'+String(v%60).padStart(2,'0');};
   var bt=function(k,txt,on,fn){return '<button type="button" data-k="'+k+'" class="'+(on?'on':'')+'" onclick="'+fn+'">'+txt+'</button>';};
@@ -4064,10 +4089,11 @@ function aTvRender(){
   var gs = o.querySelector('.atv-grid'), gt = gs ? gs.scrollTop : 0;
   o.style.cssText = '--fz:' + ATV.fz;
   o.innerHTML = '<div class="atv-top"><div class="atv-ti"><h1>Aula coletiva</h1><small>' + aTvDia() + '</small><div class="atv-chips"><button type="button" class="' + (ATV.all ? 'on' : '') + '" onclick="aTvSel(ATV.bi,1)">Aula toda</button>' + ATV.bl.map(function(x, i){ return '<button type="button" class="' + (!ATV.all && i === ATV.bi ? 'on' : '') + '" onclick="aTvSel(' + i + ')">' + aEsc(x.nome || 'Bloco') + '</button>'; }).join('') + '</div></div><div class="atv-cr atv-e-' + ATV.est + '" id="aTvBox"><div class="atv-ph">' + lab + (s.r && ATV.modo !== 'up' ? ' · ' + s.r + '/' + ATV.r : '') + '</div><div class="atv-ring"><div class="atv-clk" id="aTvClk">' + aTvFmt(aTvShow(s, el)) + '</div></div><div class="atv-bar"><i></i></div><div class="atv-cb"><button type="button" class="go ' + (ATV.rod ? '' : 'on') + '" onclick="aTvPlay()">' + (ATV.rod ? '⏸ Pausar' : '▶ Iniciar') + '</button><button type="button" onclick="aTvProx()" aria-label="Próximo">⏭</button><button type="button" onclick="aTvReset();aTvRender()" aria-label="Reiniciar">↺</button></div></div></div><div class="atv-grid" style="--n:' + ncol + (uu ? ';--u:' + uu.toFixed(2) + 'vh' : '') + '">' + cards + '</div>' +
-    '<div class="atv-ctl"><button type="button" onclick="aTvFz(-.1)">A−</button><button type="button" onclick="aTvFz(.1)">A+</button><button type="button" class="' + (ATV.vid ? 'on' : '') + '" onclick="ATV.vid=!ATV.vid;aTvRender()">▶ Vídeos</button><button type="button" class="' + (ATV.cfg ? 'on' : '') + '" onclick="aTvCfg()">⏱ Cronômetro</button>' +
-    '<span class="sp"></span><button type="button" onclick="aTvFechar()">✕ Sair</button></div>' + (ATV.cfg ? aTvPainel() : '');
+    '<div class="atv-ctl"><div class="atv-g"><button type="button" onclick="aTvFz(-.1)">A−</button><button type="button" onclick="aTvFz(.1)">A+</button></div><div class="atv-g"><button type="button" class="' + (ATV.vid ? 'on' : '') + '" onclick="ATV.vid=!ATV.vid;aTvRender()">▶ Vídeos</button><button type="button" class="' + (ATV.cfg ? 'on' : '') + '" onclick="aTvCfg()">⏱ Cronômetro</button></div>' +
+    '<span class="sp"></span><div class="atv-g"><button type="button" onclick="aTvFechar()">✕ Sair</button></div></div>' + (ATV.cfg ? aTvPainel() : '');
   var fk = o.querySelector('[data-k="' + f + '"]'); if (fk) fk.focus();
   aTvPaint();
+  aTvFit(o.querySelector('.atv-grid'), '.atv-b', ATV.fz);
   var g2 = o.querySelector('.atv-grid'); if (g2) { g2.scrollTop = gt; var nw = g2.querySelector('.atv-ex.now'); if (nw && nw.getBoundingClientRect().bottom > g2.getBoundingClientRect().bottom - 4 || nw && nw.getBoundingClientRect().top < g2.getBoundingClientRect().top) nw.scrollIntoView({ block: 'center' }); }
 }
 function aColLogo(){
