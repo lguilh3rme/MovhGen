@@ -4,6 +4,7 @@ Leia ANTES de mexer em qualquer coisa. Dono: LGuilherme (personal trainer, Caria
 Histórico detalhado de cada versão fica no git (`git log`); aqui só o ESTADO e as LIÇÕES.
 
 ## 0. EM ANDAMENTO (atualizar ANTES de cada tarefa; apagar ao concluir)
+- 29/12 (branch `wip/tv-ui`, v75.0): v74.0 (identidade/toque) + Modo TV com espaço cheio e relógio maior, /coletivas em cartões, barras de progresso, identidade do Gerador escolhida em Aparência. [x] código+testes+prints (dono aprovou publicar 29/12; + fix menu lateral espremido `.sb>*{flex-shrink:0}`, barra do app com largura 0, área de toque 40px) · [ ] mesclar Gerador · [ ] publicar app (1 deploy)
 
 - 29/12 consultoria (um caso, sem nome): [ ] 3º ciclo (conjugados, progressão de cardio; perna = escada/elíptico/bike, superior = esteira) · [ ] histórico de ciclos abaixo de Base/Consolidação no Gerador (mostrar print antes) · [ ] definir preço/proposta.
 - 29/12 RETOMAR AQUI (foco do dono: TREINOS): coletivas com mais variabilidade, proposta em `docs/rodadas/2026-12-29-coletivas-bloco2.md` (nada gravado no banco). Falta: [ ] dono dizer como foi a aula de 29/12 · [ ] ajustar S5 · [ ] alinhar macro 12 sem nos 3 módulos (comparado com carrossel Gorila, vistos 2 slides: 3 fases, RPE 6-7/7-8/7-9, potência 1x, 2x Z2; ideia: base 8 = Base+Construção, sem 9-12 = Consolidação; incoerência: Z4 na metade da base x só após 1 fase fácil).
