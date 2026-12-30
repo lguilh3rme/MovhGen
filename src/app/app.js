@@ -2457,6 +2457,46 @@ async function aSolicitarMudancaTreino(){
   }
 }
 
+// Miniatura no botão de vídeo: o professor liga/desliga no Gerador (landing_config.config.video_thumb), sem novo deploy.
+// Desligada (padrão) nada muda na tela. Se a imagem não carregar, fica o botão normal.
+var aThumbLido = false, aThumbFila = false;
+function aThumbOn(){ try { return localStorage.getItem('movh-vthumb') === '1'; } catch(x) { return false; } }
+function aThumbTirar(b){ var i = b.querySelector('.vimg'); if (i) i.remove(); b.classList.remove('vt-on'); }
+function aThumbFalhou(i){ var b = i.parentNode; if (b) { b.dataset.semthumb = '1'; aThumbTirar(b); } }
+function aThumbChecar(i){ if (i.naturalWidth <= 120) aThumbFalhou(i); }
+function aThumbAplicar(){
+  var on = aThumbOn();
+  document.querySelectorAll('.vbtn.vthumb').forEach(function(b){
+    if (!on) { if (b.classList.contains('vt-on')) aThumbTirar(b); return; }
+    if (b.classList.contains('vt-on') || b.dataset.semthumb || b.closest('.bloco-ativ')) return;
+    var m = String(b.dataset.emb || '').match(/embed\/([\w-]+)/); if (!m) return;
+    var i = document.createElement('img');
+    i.className = 'vimg'; i.alt = ''; i.loading = 'lazy';
+    i.onload = function(){ aThumbChecar(i); }; i.onerror = function(){ aThumbFalhou(i); };
+    i.src = 'https://i.ytimg.com/vi/' + m[1] + '/mqdefault.jpg';
+    b.insertBefore(i, b.firstChild); b.classList.add('vt-on');
+  });
+}
+async function aThumbRemoto(){
+  var prof = null;
+  try { prof = (aAlunoRow && aAlunoRow.professor_id) || (aProtocolo && aProtocolo.professor_id) || null; } catch(x) {}
+  if (aThumbLido || !prof) return;
+  aThumbLido = true;
+  try {
+    var r = await aClient.from('landing_config').select('config').eq('professor_id', prof).maybeSingle();
+    if (r.error) throw r.error;
+    var on = !!(r.data && r.data.config && r.data.config.video_thumb);
+    try { localStorage.setItem('movh-vthumb', on ? '1' : '0'); } catch(x) {}
+    aThumbAplicar();
+  } catch(x) { aThumbLido = false; }
+}
+window.addEventListener('load', function(){
+  new MutationObserver(function(){
+    if (aThumbFila) return; aThumbFila = true;
+    requestAnimationFrame(function(){ aThumbFila = false; if (!document.querySelector('.vbtn.vthumb')) return; aThumbRemoto(); if (aThumbOn()) aThumbAplicar(); });
+  }).observe(document.body, { childList: true, subtree: true });
+});
+
 function aToggleVideo(btn, slotId, src){ aAbrirVideoModal(src, btn && btn.dataset.sh == 1); }
 function aAbrirVideoModal(src, sh){
   const m=document.getElementById('a-video-modal');
