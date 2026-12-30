@@ -4,7 +4,7 @@ Leia ANTES de mexer em qualquer coisa. Dono: LGuilherme (personal trainer, Caria
 Histórico detalhado de cada versão fica no git (`git log`); aqui só o ESTADO e as LIÇÕES.
 
 ## 0. EM ANDAMENTO (atualizar ANTES de cada tarefa; apagar ao concluir)
-- 30/12 17h40 (consultoria): próximo ciclo aluno a aluno, começando pelo de PPL+corrida. Proposta entregue no chat, NADA gravado no banco; [ ] dono aprovar → gravar rascunho inativo (início 11/01) · [ ] revisar rascunho de 04/01 do outro caso: está inteiro como deload (2 séries, 8+4 sem) · [ ] preço/mensagem.
+- 30/12 18h (consultoria): [x] rascunhos inativos gravados (PPL+corrida início 11/01; o de 04/01 refeito: retomada 1 sem + 7 + 4) · [ ] dono revisar no Quadro e publicar · [ ] miniatura de vídeo no app: só mock (docs/prints/miniatura-video-3012.png), aguarda OK; publicar = ~15 créditos, fallback p/ botão se a imagem falhar · [ ] preço.
 - 29/12 noite: v75.0 NO AR (PR #187; app build 51eeb46a655a, movh main@559e27b). Substitui o 'parado' do fe7c221acd4a. Falta o dono testar na TV/celular. Lição: coluna flex sem `flex-shrink:0` (menu) e linha com filho `flex:none` sem largura (barra do app).
 
 - 29/12 consultoria (um caso, sem nome): [ ] 3º ciclo (conjugados, progressão de cardio; perna = escada/elíptico/bike, superior = esteira) · [x] faixa de ciclos no Gerador v75.1 (falta testar apagar rascunho no banco real) · [ ] aplicar modelo no rascunho agendado para 04/01 antes da data · [ ] definir preço/proposta.
