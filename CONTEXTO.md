@@ -4,7 +4,7 @@ Leia ANTES de mexer em qualquer coisa. Dono: LGuilherme (personal trainer, Caria
 Histórico detalhado de cada versão fica no git (`git log`); aqui só o ESTADO e as LIÇÕES.
 
 ## 0. EM ANDAMENTO (atualizar ANTES de cada tarefa; apagar ao concluir)
-- 30/12 18h30: [x] interruptor botão/miniatura pronto na branch wip/video-miniatura (11f4cdb, v75.5, suíte OK + video_thumb 12 OK) · [ ] dono dizer 'pode publicar' → merge no main + release do app (~15 créditos); ligar/desligar depois não gasta. [x] rascunho PPL: corrida na rua seg/qui/sáb.
+- 30/12 18h40: PUBLICADO v75.5 (MovhGen 9aec5d9; app build a00cf24aed20, movh main@1eb34f8), miniatura desligada; [ ] dono ligar e conferir no celular. [ ] treino do dono (conta de teste/pessoal, Base acaba 10/01): proposta Construção 8 + Consolidação 4 no chat, gravar só após OK: seg squat 5x4 + supino 4x6-8; ter terra 5x3; qua HÍBRIDO (aquec. 6', 4 voltas corrida 600 m + thruster/lunge/swing/remo, core); qui agacho 4x3 + desenvolvimento 4x6-8 (novo); sex terra 4x4 + cavalinho; + panturrilha 2x, compostos 2'.
 - 30/12 18h (consultoria): [x] rascunhos inativos gravados (PPL+corrida início 11/01; o de 04/01 refeito: retomada 1 sem + 7 + 4) · [ ] dono revisar no Quadro e publicar · [ ] miniatura de vídeo no app: só mock (docs/prints/miniatura-video-3012.png), aguarda OK; publicar = ~15 créditos, fallback p/ botão se a imagem falhar · [ ] preço.
 - 29/12 noite: v75.0 NO AR (PR #187; app build 51eeb46a655a, movh main@559e27b). Substitui o 'parado' do fe7c221acd4a. Falta o dono testar na TV/celular. Lição: coluna flex sem `flex-shrink:0` (menu) e linha com filho `flex:none` sem largura (barra do app).
 
