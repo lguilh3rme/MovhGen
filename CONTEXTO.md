@@ -4,6 +4,7 @@ Leia ANTES de mexer em qualquer coisa. Dono: LGuilherme (personal trainer, Caria
 Histórico detalhado de cada versão fica no git (`git log`); aqui só o ESTADO e as LIÇÕES.
 
 ## 0. EM ANDAMENTO (atualizar ANTES de cada tarefa; apagar ao concluir)
+- 31/12 17h10: wip/assistente-series tem assistente+voltas+descanso único+carga −/+ na linha das séries+cabeçalho com legendas (docs/prints/topo-carga-3112.png na wip). AGUARDA "pode publicar". Selos fase/treino do dia: ainda não feitos. Miniatura no celular dele está boa: não mexer.
 - 31/12 16h35: [x] (branch wip/assistente-series, aguarda OK p/ publicar; docs/prints/assistente.png) assistente "Iniciar" (barra some, não pulsa o próximo; indicar tocar p/ registrar série) · [x] contador de voltas do híbrido no assistente · [x] próximos ciclos: 6 rascunhos inativos gravados (Construção 8 + Consolidação 4); falta 1 caso antigo de corrida (confirmar se segue treinando) e revisão do dono · [x] "Agacho" = front 2x + back 2x.
 - 30/12 23h10 (dono): APROVADO o híbrido em estações como padrão. PRÓXIMA SESSÃO: aplicar no app (topo docs/prints/icones-topo-v2.png; selos fase/treino do dia e miniatura em pé, ver topo-badges-miniatura-3012.png), 1 deploy após OK; depois botão PT/EN só exibição. Pendente dele: nome do "Agacho".
 - 30/12 23h15: ícones do topo = mesma linha, menores, legenda miúda (docs/prints/icones-topo-v2.png, aguarda OK; selos/miniatura do mock anterior sem objeção). Híbrido do dono refeito em estações (bloco tipo Híbrido + metconExs; NUNCA em texto corrido na desc). Thruster no banco.
