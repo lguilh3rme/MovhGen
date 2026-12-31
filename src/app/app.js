@@ -1738,8 +1738,8 @@ function aHeaderFit(){
   const itens = ['#tRegistroBtn','#banner-renovar','#tNotifs .nt-bt','#tInstBtn','#tReloadBtn','#themeBtn','#tNomesBtn','#tSairBtn'].reduce(function(a, q){ return a.concat([].slice.call(row.querySelectorAll(q))); }, []);
   itens.forEach(function(e){ e.classList.remove('hd-off'); const x = e.nextElementSibling; if (x && x.classList.contains('nt-bx')) x.classList.remove('hd-off'); });
   const vis = itens.filter(function(e){ return getComputedStyle(e).display !== 'none'; });
-  vis.forEach(function(e, i){ e.style.order = i + 1; const x = e.nextElementSibling; if (x && x.classList.contains('nt-bx')) x.style.order = i + 1; });
-  mais.style.order = 90;
+  vis.forEach(function(e, i){ e.style.order = i + 2; const x = e.nextElementSibling; if (x && x.classList.contains('nt-bx')) x.style.order = i + 2; });
+  mais.style.order = 1;
   const r = document.createRange(); r.selectNodeContents(tit);
   const sobra = row.clientWidth - 24 - r.getBoundingClientRect().width - 8, cabe = Math.max(1, Math.floor(sobra / 34));
   const aberto = row.classList.contains('hd-open'), precisa = vis.length > cabe;
