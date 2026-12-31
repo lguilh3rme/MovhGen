@@ -1668,13 +1668,33 @@ function aXoInfo(eid){
   const vb = card.querySelector('.vbtn');
   return { card: card, total: total, nome: nome, reps: reps, rest: ch ? ch.dataset.tempo : '', emb: vb ? vb.dataset.emb : '', sh: !!(vb && vb.dataset.sh == 1) };
 }
+function aVoltasChave(bid){ const d = new Date(); return 'movh-voltas-' + d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate() + '-' + bid; }
+function aVoltasLer(bid){ window._aVoltas = window._aVoltas || {}; const k = aVoltasChave(bid); if (window._aVoltas[k] == null) { let v = 0; try { v = parseInt(localStorage.getItem(k), 10) || 0; } catch(e){} window._aVoltas[k] = v; } return window._aVoltas[k]; }
+function aVolta(bid, d){
+  const el = document.getElementById(bid); if (!el) return;
+  const k = aVoltasChave(bid), v = Math.max(0, Math.min(parseInt(el.dataset.voltas, 10) || 0, aVoltasLer(bid) + d));
+  window._aVoltas[k] = v;
+  if (!window._movhPreview) { try { localStorage.setItem(k, String(v)); } catch(e){} }
+  if (navigator.vibrate) { try { navigator.vibrate(15); } catch(e){} }
+  aXoBarraProximo();
+}
 function aXoBarraProximo(){
   const box = document.getElementById('aXoNext');
   if (!box) return;
   const todos = [].slice.call(document.querySelectorAll('#tDashConteudo .ec'));
-  const prox = todos.find(function(c){ return !c.classList.contains('done'); });
-  if (!prox || !todos.length || document.getElementById('aXi')) { box.style.display = 'none'; box.innerHTML = ''; document.body.classList.remove('xo-bar'); return; }
-  todos.forEach(function(c){ c.classList.toggle('ec-prox', c === prox); });
+  // ordem da tela: exercícios e o condicionamento híbrido (contador de voltas)
+  const itens = [].slice.call(document.querySelectorAll('#tDashConteudo .ec, #tDashConteudo .bloco-cond[data-voltas]'));
+  const aberto = document.getElementById('aXi') && aXoEid ? document.getElementById(aXoEid) : null;
+  const prox = (aberto && !aberto.classList.contains('done')) ? aberto : itens.find(function(c){ return c.dataset.voltas ? aVoltasLer(c.id) < Number(c.dataset.voltas) : !c.classList.contains('done'); });
+  if (!prox) { box.style.display = 'none'; box.innerHTML = ''; document.body.classList.remove('xo-bar'); todos.forEach(function(c){ c.classList.remove('ec-prox','ec-agora'); }); return; }
+  todos.forEach(function(c){ c.classList.toggle('ec-prox', c === prox); c.classList.toggle('ec-agora', c === prox && c === aberto); });
+  if (prox.dataset.voltas) {
+    const n = Number(prox.dataset.voltas), v = aVoltasLer(prox.id), en = aLang==='en';
+    box.innerHTML = '<div class="xn-t"><b>' + (en?'Round ':'Volta ') + (v+1) + (en?' of ':' de ') + n + '</b><em class="xn-h">' + (en?'Finished the round? Tap to count':'Terminou a volta? Toque para contar') + '</em></div>' +
+      (v ? '<button type="button" class="xn-menos" data-bid="' + prox.id + '" onclick="aVolta(this.dataset.bid,-1)" aria-label="-1">↶</button>' : '') +
+      '<button type="button" class="xo-btn" data-bid="' + prox.id + '" onclick="aVolta(this.dataset.bid,1)">✓ ' + (en?'Round':'Volta') + '</button>';
+    box.style.display = 'flex'; document.body.classList.add('xo-bar'); return;
+  }
   const cont = document.getElementById('tDashConteudo');
   const bAtual = prox.closest ? prox.closest('.bloco') : null;
   if (cont && bAtual) {
@@ -1693,7 +1713,13 @@ function aXoBarraProximo(){
   const i = aXoInfo(prox.id);
   const ult = aUltimaCargaPorExercicio[i.nome];
   const sub = (ult && ult.carga != null) ? ((aLang==='en'?'last load ':'última carga ') + ult.carga + ' kg') : (i.total ? i.total + ' ' + (aLang==='en'?'sets':'séries') : '');
-  box.innerHTML = '<div class="xn-t"><i class="xn-l">' + (aLang==='en'?'Next':'Próximo') + '</i><b>' + aEsc(i.nome) + '</b><span>' + aEsc(sub) + '</span></div><button class="xo-btn" data-eid="' + prox.id + '" onclick="aXoAbrir(this.dataset.eid)">' + (aLang==='en'?'Start':'Iniciar') + '</button>';
+  const feitas = Math.min(aSeriesFeitas[prox.id] || 0, i.total || 1);
+  if (prox === aberto && i.total) {
+    const en = aLang==='en';
+    box.innerHTML = '<div class="xn-t"><b>' + aEsc(i.nome) + '</b><em class="xn-h">' + (i.reps ? (en?'Did ':'Fez ') + aEsc(i.reps) + (en?' reps? Tap':' reps? Toque') : (en?'Finished? Tap':'Terminou? Toque')) + '</em></div><button type="button" class="xo-btn" onclick="aXoConcluir()">✓ ' + (en?'Set ':'Série ') + (feitas+1) + '/' + i.total + '</button>';
+  } else {
+    box.innerHTML = '<div class="xn-t"><i class="xn-l">' + (aLang==='en'?'Next':'Próximo') + '</i><b>' + aEsc(i.nome) + '</b><span>' + aEsc(sub) + '</span></div><button class="xo-btn" data-eid="' + prox.id + '" onclick="aXoAbrir(this.dataset.eid)">' + (aLang==='en'?'Start':'Iniciar') + '</button>';
+  }
   box.style.display = 'flex';
   document.body.classList.add('xo-bar');
 }
@@ -1750,6 +1776,7 @@ function aXoRender(){
     '<button class="xi-b" aria-label="+" onclick="aXoAjustar(2.5)">+</button>' +
     '<button class="xo-btn xi-go' + (completo ? ' ok' : '') + '" onclick="aXoConcluir()">' + rotulo + '</button></div>' +
     (info ? '<div class="xo-info">' + aEsc(info) + '</div>' : '');
+  aXoBarraProximo();
 }
 function aXoTick(){
   const r = document.getElementById('aXoRest');
@@ -2989,10 +3016,12 @@ function aBlocoOut(b, faseAtual, ctxPrefix, bIdx, semanaDentroFase, duracaoSeman
         progHTML = '<div class="ch-l">' + (aLang==='en'?'Today':'Hoje') + '</div><div class="ch-t">' + aEsc(sug.duracaoTxt) + ' · ' + aEsc(sug.zonaTxt) + '</div>' + (sug.obsTxt ? '<div class="ch-o">' + aEsc(sug.obsTxt) + '</div>' : '');
       }
     }
+    const mv = (b.tipo === 'Híbrido') && String(b.formato || '').match(/([0-9]+) *(voltas|rounds|laps)/i);
+    const voltas = mv ? Math.min(30, parseInt(mv[1], 10)) : 0;
     const exsCon = aRenderExercicios(b, faseAtual, bid, semanaDentroFase, duracaoSemanas);
     const condChips = [b.duracao ? '<span class="cond-chip cc-dur">⏱ ' + aEsc(b.duracao) + '</span>' : '', zonaChip, b.tipo ? '<span class="cond-chip cc-tipo">' + aEsc(b.tipo) + '</span>' : ''].join('');
     const condVideo = b.url ? "<button class='cond-vid' data-url='" + aEsc(b.url) + "' onclick='aAbrirVideoModal(this.dataset.url)'>▶ " + (aLang==='en'?'Watch video':'Ver vídeo') + "</button>" : '';
-    return '<div class="bloco bloco-cond" id="bloco-'+bid+'"><div class="bh" data-bid="'+bid+'" onclick="aToggleBloco(this.dataset.bid,this)"><span class="bn">'+((bIdx!=null?bIdx:0)+1)+'</span><div class="dot" style="border-left-color:'+(b.cor||'#999')+'"></div><span class="bt">'+aEsc(b.nome)+'</span><span class="bt-arr">▾</span><button class="bloco-done-btn" id="bdone-'+bid+'" data-bid="'+bid+'" onclick="event.stopPropagation();aBlocoToggleDone(this.dataset.bid)" title="Concluir bloco">✓</button></div><div class="exl cond-body" id="'+bid+'">'
+    return '<div class="bloco bloco-cond" id="bloco-'+bid+'"'+(voltas ? ' data-voltas="'+voltas+'"' : '')+'><div class="bh" data-bid="'+bid+'" onclick="aToggleBloco(this.dataset.bid,this)"><span class="bn">'+((bIdx!=null?bIdx:0)+1)+'</span><div class="dot" style="border-left-color:'+(b.cor||'#999')+'"></div><span class="bt">'+aEsc(b.nome)+'</span><span class="bt-arr">▾</span><button class="bloco-done-btn" id="bdone-'+bid+'" data-bid="'+bid+'" onclick="event.stopPropagation();aBlocoToggleDone(this.dataset.bid)" title="Concluir bloco">✓</button></div><div class="exl cond-body" id="'+bid+'">'
       + (b.titulo ? '<div class="cond-tit">' + aProcessarZonasTexto(aEsc(b.titulo)) + '</div>' : '')
       + (condChips ? '<div class="cond-chips">' + condChips + '</div>' : '')
       + (progHTML ? '<div class="cond-hoje">' + progHTML + '</div>' : '')
