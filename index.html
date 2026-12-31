@@ -16734,6 +16734,28 @@ body #treinoScreen #tLinhaAlertas{background:var(--bg)!important;border:0!import
 body #treinoScreen #tLinhaAlertas .regbtn,body #treinoScreen #tLinhaAlertas #tNotifs>*{min-height:30px!important;padding:4px 10px!important;font-size:11px!important;white-space:nowrap}
 body #treinoScreen .ec-chips .ec-chip-r{flex-direction:column;line-height:1.15;align-items:center}
 body #treinoScreen .ec-chips .ec-chip-r::after{content:"descanso";order:-1;position:static!important;inset:auto!important;width:auto!important;height:auto!important;min-height:0!important;margin:0!important;transform:none!important;font-size:8px;font-weight:700;opacity:.7}
+body #treinoScreen#treinoScreen .ec-chips .ec-chip-r{border:1.5px dashed var(--bd)!important;background:transparent!important;color:var(--t2)!important;opacity:1;animation:none}
+body #treinoScreen#treinoScreen .toprow{display:flex!important;flex-wrap:nowrap;justify-content:flex-end;align-items:flex-start;gap:0!important}
+body #treinoScreen#treinoScreen .toprow #tSaudacaoTitulo{flex:1 1 0;min-width:0;align-self:center;margin-bottom:11px!important;white-space:normal!important;line-height:1.15;overflow:visible}
+body #treinoScreen#treinoScreen .toprow #tAcoesTopo,body #treinoScreen#treinoScreen .toprow #tNotifs,body #treinoScreen#treinoScreen .toprow #tNotifs .nt-b{display:contents!important}
+body #treinoScreen#treinoScreen .toprow .dm,body #treinoScreen#treinoScreen .toprow #tRegistroBtn,body #treinoScreen#treinoScreen .toprow #tInstBtn,body #treinoScreen#treinoScreen .toprow .nt-bt,body #treinoScreen#treinoScreen .toprow #banner-renovar{position:relative;overflow:visible!important;width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;max-height:28px!important;flex:none;padding:0!important;margin:0 5px 12px!important;border-radius:50%!important;justify-content:center;align-items:center;font-size:13px!important;animation:none}
+body #treinoScreen#treinoScreen .toprow #tRegistroBtn,body #treinoScreen#treinoScreen .toprow #tInstBtn,body #treinoScreen#treinoScreen .toprow #banner-renovar{font-size:0!important}
+body #treinoScreen#treinoScreen .toprow #banner-renovar::before{content:"⚠️";font-size:13px}
+body #treinoScreen#treinoScreen .toprow #banner-renovar span{display:none}
+body #treinoScreen#treinoScreen .toprow [data-cap]::after{content:attr(data-cap);position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:2px;font:700 7.5px/1 Poppins,sans-serif;letter-spacing:0;color:var(--t2);white-space:nowrap;text-transform:none;background:none;width:auto;height:auto;border:0}
+body #treinoScreen#treinoScreen .toprow #tRegistroBtn,body #treinoScreen#treinoScreen .toprow #banner-renovar,body #treinoScreen#treinoScreen .toprow .nt-bt{border:1.5px solid #e5484d!important;background:color-mix(in srgb,#e5484d 14%,var(--card))!important}
+body #treinoScreen#treinoScreen .toprow #tRegistroBtn::after,body #treinoScreen#treinoScreen .toprow #banner-renovar::after,body #treinoScreen#treinoScreen .toprow .nt-bt::after{color:#e5484d!important}
+body #treinoScreen#treinoScreen .toprow #tInstBtn{border:1.5px solid var(--P)!important;background:var(--P)!important}
+body #treinoScreen#treinoScreen .toprow .nt-bx{position:absolute!important;margin:-4px 0 0 -12px!important;width:14px!important;height:14px!important;min-height:0!important;font-size:9px!important;z-index:2}
+.xi .xi-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.xi .xi-dots{display:flex;flex-wrap:wrap;gap:4px}
+body #treinoScreen#treinoScreen .xi .xo-dot{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;font-size:12px!important;padding:0!important}
+.xi-carga{display:flex;align-items:center;gap:4px}
+body #treinoScreen#treinoScreen .xi .xi-carga .xi-b{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;font-size:18px!important;padding:0!important;border-radius:9px!important}
+body #treinoScreen#treinoScreen .xi .xi-c{display:flex;align-items:center;gap:2px;width:auto!important;height:30px!important;min-height:30px!important;flex:none;padding:0 6px!important;border-radius:9px;font-size:11px}
+body #treinoScreen#treinoScreen .xi .xi-c input{width:40px!important;min-width:40px;font-size:16px!important;text-align:center}
+body #treinoScreen#treinoScreen .xi .xi-x{flex:none;padding:0!important;width:26px;height:26px;min-height:26px!important}
+.ec.xi-open .ec-chips .cargabox{display:none!important}
 body #treinoScreen #tNotifs .nt-b,body #treinoScreen #tNotifs .nt-bt,body #treinoScreen #tNotifs .nt-bx{height:30px!important;min-height:30px!important;padding-top:0!important;padding-bottom:0!important;font-size:11px!important}
 body.xo-bar .descanso-widget{background:var(--card)!important;color:var(--tx)!important;border:2px solid var(--P)}
 body #treinoScreen .xo-next{padding-top:6px!important;padding-bottom:6px!important;min-height:0!important}
@@ -17304,10 +17326,17 @@ function aFitSaudacao(el){
   } catch(x) {}
 }
 window.addEventListener('resize', function(){ aFitSaudacao(document.getElementById('tSaudacaoTitulo')); });
-setInterval(function(){ aInstallInit(); aFitSaudacao(document.getElementById('tSaudacaoTitulo')); }, 3000);
+setInterval(function(){ aInstallInit(); aCapsHeader(); aFitSaudacao(document.getElementById('tSaudacaoTitulo')); }, 3000);
+// legenda miúda sob cada ícone do cabeçalho (uma palavra)
+function aCapsHeader(){
+  const en = aLang === 'en';
+  const nomes = { tReloadBtn: en?'Refresh':'Atualizar', themeBtn: en?'Theme':'Tema', tSairBtn: en?'Exit':'Sair', tRegistroBtn: en?'Log':'Registrar', tInstBtn: en?'Install':'Instalar', 'banner-renovar': en?'Renew':'Renovar' };
+  Object.keys(nomes).forEach(function(id){ const e = document.getElementById(id); if (e && e.dataset.cap !== nomes[id]) e.dataset.cap = nomes[id]; });
+  document.querySelectorAll('#tNotifs .nt-bt').forEach(function(b){ const t = b.querySelectorAll('span')[1]; const w = t ? String(t.textContent||'').trim().split(/ +/)[0] : ''; if (w && b.dataset.cap !== w) b.dataset.cap = w; });
+}
 function aAtualizarSaudacao(){
   const linha = document.querySelector('#treinoScreen .toprow');
-  if (linha) ['tAcoesTopo','tNotifs'].forEach(function(id){ const e = document.getElementById(id); if (e && e.parentNode !== linha) linha.insertBefore(e, document.getElementById('tReloadBtn')); });
+  if (linha) ['tAcoesTopo','banner-renovar','tNotifs'].forEach(function(id){ const e = document.getElementById(id); if (e && e.parentNode !== linha) linha.insertBefore(e, document.getElementById('tReloadBtn')); });
   if (A_MODO === 'personal' || A_MODO === 'coletivas') return;
   const h = new Date().getHours();
   const nomeCompleto = (aAlunoRow && aAlunoRow.nome) ? aAlunoRow.nome.trim() : '';
@@ -17318,6 +17347,7 @@ function aAtualizarSaudacao(){
   } else {
     msg = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
   }
+  setTimeout(aCapsHeader, 0); setTimeout(aCapsHeader, 800);
   msg = msg + (primeiroNome ? ', ' + primeiroNome : '') + '! 👊';
   const el = document.getElementById('tSaudacaoTitulo');
   if (el) el.textContent = msg;
@@ -18677,7 +18707,6 @@ function aXoRender(){
   if (el.parentNode !== i.card) i.card.appendChild(el);
   const tot = i.total || 1;
   const feitas = Math.min(aSeriesFeitas[aXoEid] || 0, tot);
-  const completo = feitas >= tot;
   let dots = '';
   for (let n = 1; n <= tot; n++) {
     dots += '<button class="xo-dot' + (n <= feitas ? ' on' : (n === feitas + 1 ? ' cur' : '')) + '" data-n="' + n + '" onclick="aXoDot(this.dataset.n)">' + (n <= feitas ? '✓' : n) + '</button>';
@@ -18689,13 +18718,12 @@ function aXoRender(){
   let carga = cin && cin.value !== '' ? cin.value : '';
   if (carga === '' && ult && ult.carga != null) { carga = String(ult.carga); aXoGravarCarga(carga); }
   const info = [ (ult && ult.carga != null) ? ((aLang==='en'?'Last time ':'Última vez ') + ult.carga + ' kg') : '', rec ? ('🏆 ' + (aLang==='en'?'best ':'recorde ') + rec + ' kg') : '' ].filter(Boolean).join(' · ');
-  const rotulo = completo ? (aLang==='en'?'Next exercise':'Próximo exercício') : ((aLang==='en'?'Finish set ':'Concluir série ') + (feitas + 1));
   el.innerHTML =
-    '<div class="xi-top"><div class="xi-dots">' + dots + '</div><button type="button" class="xi-x" onclick="aXoFechar()" aria-label="' + (aLang==='en'?'Exit':'Sair') + '">✕ ' + (aLang==='en'?'Exit':'Sair') + '</button></div>' +
-    '<div class="xi-row"><button class="xi-b" aria-label="-" onclick="aXoAjustar(-2.5)">−</button>' +
-    '<label class="xi-c"><input type="number" inputmode="decimal" step="0.5" min="0" id="aXoCargaIn" placeholder="0" value="' + aEsc(carga) + '" oninput="aXoGravarCarga(this.value)"><span>kg</span></label>' +
-    '<button class="xi-b" aria-label="+" onclick="aXoAjustar(2.5)">+</button>' +
-    '<button class="xo-btn xi-go' + (completo ? ' ok' : '') + '" onclick="aXoConcluir()">' + rotulo + '</button></div>' +
+    '<div class="xi-top"><div class="xi-dots">' + dots + '</div>' +
+    '<div class="xi-carga"><button type="button" class="xi-b" aria-label="-" onclick="aXoAjustar(-2.5)">−</button>' +
+    '<label class="xi-c">🏋️<input type="number" inputmode="decimal" step="0.5" min="0" id="aXoCargaIn" placeholder="0" value="' + aEsc(carga) + '" oninput="aXoGravarCarga(this.value)"><span>kg</span></label>' +
+    '<button type="button" class="xi-b" aria-label="+" onclick="aXoAjustar(2.5)">+</button></div>' +
+    '<button type="button" class="xi-x" onclick="aXoFechar()" aria-label="' + (aLang==='en'?'Exit':'Sair') + '">✕</button></div>' +
     (info ? '<div class="xo-info">' + aEsc(info) + '</div>' : '');
   aXoBarraProximo();
 }
@@ -18966,7 +18994,7 @@ function aExCard(ex, faseAtual, eid, progressaoAuto, semanaDentroFase, duracaoSe
   const serChip = ex.series ? '<span class="ec-chip'+(sugVolume?' ec-chip-fase':' ec-chip-s')+(seriesTotal?' ec-chip-progresso'+(seriesFeitasHoje>=seriesTotal?' ec-chip-completo':''):'')+'" id="'+eid+'-series-badge" data-total="'+seriesTotal+'" title="'+aEsc(seriesExibir)+(seriesTotal?(aLang==='en'?' — tap to count a set':' — toque para contar uma série'):'')+'"'+(seriesTotal?' role="button" data-eid="'+eid+'" onclick="aContarSerieConcluida(this.dataset.eid)" style="--fill:'+seriesFillPct+'%"':'')+'>'+(sugVolume?'🧭 ':'')+seriesBadgeHTML+((seriesTotal && !serieCurtoM)?' <span id="'+eid+'-series-count" style="opacity:.8;font-variant-numeric:tabular-nums">'+(seriesFeitasHoje>=seriesTotal?'✓ ':'')+seriesFeitasHoje+'/'+seriesTotal+'</span>':'')+'</span>' : '';
   const chips = [
     serChip,
-    emConj ? '' : '<span class="ec-chip'+(sugVolume?' ec-chip-fase':' ec-chip-r')+(restExibir?'':' ec-chip-rlivre')+' ec-chip-clicavel" data-tempo="'+aEsc(restExibir||'60s')+'" data-nome="'+aEsc(ex.nome||'')+'" data-eid="'+eid+'" onclick="aIniciarDescanso(this.dataset.tempo,this.dataset.nome,this.dataset.eid)" title="'+(aLang==='en'?'Tap to start a rest timer':'Toque pra iniciar o cronômetro de descanso')+'">💤 '+aEsc(restExibir||'60s')+'</span>',
+    emConj ? '' : '<span class="ec-chip ec-chip-r'+(restExibir?'':' ec-chip-rlivre')+' ec-chip-clicavel" data-tempo="'+aEsc(restExibir||'60s')+'" data-nome="'+aEsc(ex.nome||'')+'" data-eid="'+eid+'" onclick="aIniciarDescanso(this.dataset.tempo,this.dataset.nome,this.dataset.eid)" title="'+(aLang==='en'?'Tap to start a rest timer':'Toque pra iniciar o cronômetro de descanso')+'">💤 '+aEsc(restExibir||'60s')+'</span>',
     mostrarSugestao ? '<span class="ec-chip ec-chip-sug" title="'+aEsc(sugestaoTitle)+'">'+(sugestao.origem==='padrao_movimento'?'🎯 ':'💡 ')+aEsc(sugestao.valor)+'kg</span>' : '',
     cargaBadge
   ].filter(Boolean).join('');

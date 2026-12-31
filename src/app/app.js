@@ -383,10 +383,17 @@ function aFitSaudacao(el){
   } catch(x) {}
 }
 window.addEventListener('resize', function(){ aFitSaudacao(document.getElementById('tSaudacaoTitulo')); });
-setInterval(function(){ aInstallInit(); aFitSaudacao(document.getElementById('tSaudacaoTitulo')); }, 3000);
+setInterval(function(){ aInstallInit(); aCapsHeader(); aFitSaudacao(document.getElementById('tSaudacaoTitulo')); }, 3000);
+// legenda miúda sob cada ícone do cabeçalho (uma palavra)
+function aCapsHeader(){
+  const en = aLang === 'en';
+  const nomes = { tReloadBtn: en?'Refresh':'Atualizar', themeBtn: en?'Theme':'Tema', tSairBtn: en?'Exit':'Sair', tRegistroBtn: en?'Log':'Registrar', tInstBtn: en?'Install':'Instalar', 'banner-renovar': en?'Renew':'Renovar' };
+  Object.keys(nomes).forEach(function(id){ const e = document.getElementById(id); if (e && e.dataset.cap !== nomes[id]) e.dataset.cap = nomes[id]; });
+  document.querySelectorAll('#tNotifs .nt-bt').forEach(function(b){ const t = b.querySelectorAll('span')[1]; const w = t ? String(t.textContent||'').trim().split(/ +/)[0] : ''; if (w && b.dataset.cap !== w) b.dataset.cap = w; });
+}
 function aAtualizarSaudacao(){
   const linha = document.querySelector('#treinoScreen .toprow');
-  if (linha) ['tAcoesTopo','tNotifs'].forEach(function(id){ const e = document.getElementById(id); if (e && e.parentNode !== linha) linha.insertBefore(e, document.getElementById('tReloadBtn')); });
+  if (linha) ['tAcoesTopo','banner-renovar','tNotifs'].forEach(function(id){ const e = document.getElementById(id); if (e && e.parentNode !== linha) linha.insertBefore(e, document.getElementById('tReloadBtn')); });
   if (A_MODO === 'personal' || A_MODO === 'coletivas') return;
   const h = new Date().getHours();
   const nomeCompleto = (aAlunoRow && aAlunoRow.nome) ? aAlunoRow.nome.trim() : '';
@@ -397,6 +404,7 @@ function aAtualizarSaudacao(){
   } else {
     msg = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
   }
+  setTimeout(aCapsHeader, 0); setTimeout(aCapsHeader, 800);
   msg = msg + (primeiroNome ? ', ' + primeiroNome : '') + '! 👊';
   const el = document.getElementById('tSaudacaoTitulo');
   if (el) el.textContent = msg;
@@ -1756,7 +1764,6 @@ function aXoRender(){
   if (el.parentNode !== i.card) i.card.appendChild(el);
   const tot = i.total || 1;
   const feitas = Math.min(aSeriesFeitas[aXoEid] || 0, tot);
-  const completo = feitas >= tot;
   let dots = '';
   for (let n = 1; n <= tot; n++) {
     dots += '<button class="xo-dot' + (n <= feitas ? ' on' : (n === feitas + 1 ? ' cur' : '')) + '" data-n="' + n + '" onclick="aXoDot(this.dataset.n)">' + (n <= feitas ? '✓' : n) + '</button>';
@@ -1768,13 +1775,12 @@ function aXoRender(){
   let carga = cin && cin.value !== '' ? cin.value : '';
   if (carga === '' && ult && ult.carga != null) { carga = String(ult.carga); aXoGravarCarga(carga); }
   const info = [ (ult && ult.carga != null) ? ((aLang==='en'?'Last time ':'Última vez ') + ult.carga + ' kg') : '', rec ? ('🏆 ' + (aLang==='en'?'best ':'recorde ') + rec + ' kg') : '' ].filter(Boolean).join(' · ');
-  const rotulo = completo ? (aLang==='en'?'Next exercise':'Próximo exercício') : ((aLang==='en'?'Finish set ':'Concluir série ') + (feitas + 1));
   el.innerHTML =
-    '<div class="xi-top"><div class="xi-dots">' + dots + '</div><button type="button" class="xi-x" onclick="aXoFechar()" aria-label="' + (aLang==='en'?'Exit':'Sair') + '">✕ ' + (aLang==='en'?'Exit':'Sair') + '</button></div>' +
-    '<div class="xi-row"><button class="xi-b" aria-label="-" onclick="aXoAjustar(-2.5)">−</button>' +
-    '<label class="xi-c"><input type="number" inputmode="decimal" step="0.5" min="0" id="aXoCargaIn" placeholder="0" value="' + aEsc(carga) + '" oninput="aXoGravarCarga(this.value)"><span>kg</span></label>' +
-    '<button class="xi-b" aria-label="+" onclick="aXoAjustar(2.5)">+</button>' +
-    '<button class="xo-btn xi-go' + (completo ? ' ok' : '') + '" onclick="aXoConcluir()">' + rotulo + '</button></div>' +
+    '<div class="xi-top"><div class="xi-dots">' + dots + '</div>' +
+    '<div class="xi-carga"><button type="button" class="xi-b" aria-label="-" onclick="aXoAjustar(-2.5)">−</button>' +
+    '<label class="xi-c">🏋️<input type="number" inputmode="decimal" step="0.5" min="0" id="aXoCargaIn" placeholder="0" value="' + aEsc(carga) + '" oninput="aXoGravarCarga(this.value)"><span>kg</span></label>' +
+    '<button type="button" class="xi-b" aria-label="+" onclick="aXoAjustar(2.5)">+</button></div>' +
+    '<button type="button" class="xi-x" onclick="aXoFechar()" aria-label="' + (aLang==='en'?'Exit':'Sair') + '">✕</button></div>' +
     (info ? '<div class="xo-info">' + aEsc(info) + '</div>' : '');
   aXoBarraProximo();
 }
@@ -2045,7 +2051,7 @@ function aExCard(ex, faseAtual, eid, progressaoAuto, semanaDentroFase, duracaoSe
   const serChip = ex.series ? '<span class="ec-chip'+(sugVolume?' ec-chip-fase':' ec-chip-s')+(seriesTotal?' ec-chip-progresso'+(seriesFeitasHoje>=seriesTotal?' ec-chip-completo':''):'')+'" id="'+eid+'-series-badge" data-total="'+seriesTotal+'" title="'+aEsc(seriesExibir)+(seriesTotal?(aLang==='en'?' — tap to count a set':' — toque para contar uma série'):'')+'"'+(seriesTotal?' role="button" data-eid="'+eid+'" onclick="aContarSerieConcluida(this.dataset.eid)" style="--fill:'+seriesFillPct+'%"':'')+'>'+(sugVolume?'🧭 ':'')+seriesBadgeHTML+((seriesTotal && !serieCurtoM)?' <span id="'+eid+'-series-count" style="opacity:.8;font-variant-numeric:tabular-nums">'+(seriesFeitasHoje>=seriesTotal?'✓ ':'')+seriesFeitasHoje+'/'+seriesTotal+'</span>':'')+'</span>' : '';
   const chips = [
     serChip,
-    emConj ? '' : '<span class="ec-chip'+(sugVolume?' ec-chip-fase':' ec-chip-r')+(restExibir?'':' ec-chip-rlivre')+' ec-chip-clicavel" data-tempo="'+aEsc(restExibir||'60s')+'" data-nome="'+aEsc(ex.nome||'')+'" data-eid="'+eid+'" onclick="aIniciarDescanso(this.dataset.tempo,this.dataset.nome,this.dataset.eid)" title="'+(aLang==='en'?'Tap to start a rest timer':'Toque pra iniciar o cronômetro de descanso')+'">💤 '+aEsc(restExibir||'60s')+'</span>',
+    emConj ? '' : '<span class="ec-chip ec-chip-r'+(restExibir?'':' ec-chip-rlivre')+' ec-chip-clicavel" data-tempo="'+aEsc(restExibir||'60s')+'" data-nome="'+aEsc(ex.nome||'')+'" data-eid="'+eid+'" onclick="aIniciarDescanso(this.dataset.tempo,this.dataset.nome,this.dataset.eid)" title="'+(aLang==='en'?'Tap to start a rest timer':'Toque pra iniciar o cronômetro de descanso')+'">💤 '+aEsc(restExibir||'60s')+'</span>',
     mostrarSugestao ? '<span class="ec-chip ec-chip-sug" title="'+aEsc(sugestaoTitle)+'">'+(sugestao.origem==='padrao_movimento'?'🎯 ':'💡 ')+aEsc(sugestao.valor)+'kg</span>' : '',
     cargaBadge
   ].filter(Boolean).join('');
