@@ -32,6 +32,7 @@ with sync_playwright() as p:
         if 'Volta' in bar(): break
         pg.click('#aXoNext .xo-btn'); pg.wait_for_timeout(900)
     ok('Volta 1 de 4' in bar(),'depois da força vem o contador de voltas: '+bar().replace('\n',' · '))
+    ok('Começar' in bar(),'híbrido começa o cronômetro'); pg.click('#aXoNext .xo-btn'); ok(pg.is_visible('#aHibT'),'cronômetro correndo'); ok(pg.evaluate("aVoltasDaSemana({tipo:'Híbrido',formato:'4 voltas',desc:'Sem 4: 3 voltas · Sem 5-7: 5 voltas'},6)")==5,'voltas da semana'); pg.evaluate("window.aNomesMapa={'Back Squat':{pt:'Agachamento',en:'Back Squat'}}; localStorage.setItem('movh-nomes','pt'); aNomesAplicar()"); ok('Agachamento' in pg.inner_text('#tDashConteudo') and pg.evaluate("aXoInfo(document.querySelector('.ec').id).nome")=='Back Squat','PT só na exibição')
     pg.click('#aXoNext .xo-btn'); ok('Volta 2 de 4' in bar(),'conta volta')
     pg.click('#aXoNext .xn-menos'); ok('Volta 1 de 4' in bar(),'desfaz volta')
     if len(sys.argv)>2: pg.screenshot(path=D+'/../../'+sys.argv[2].replace('.png','-voltas.png'))

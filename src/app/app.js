@@ -29,7 +29,7 @@ function aAtualizarProgressoSessao(){
   if(!wrap || !cont) return;
   const cards = [...cont.querySelectorAll('.ec')];
   const total = cards.length;
-  if(!total){ wrap.style.display='none'; return; }
+  if(!total){ wrap.style.display='none'; aXoBarraProximo(); return; }
   wrap.style.display='flex';
   const titDia = cont.querySelector(':scope > .pt'); if (titDia) titDia.style.display='none';
   const feitos = cards.filter(c=>c.classList.contains('done')).length;
@@ -61,6 +61,8 @@ function aAtualizarProgressoSessao(){
   if(pct>=100) msg = aLang==='en' ? '🏆 All done — don’t forget to log your loads!' : '🏆 Tudo feito — não esquece de registrar as cargas!';
   else if(pct>=50) msg += aLang==='en' ? ' — halfway there, keep going! 💪' : ' — na metade, bora! 💪';
   else if(feitos>0) msg += aLang==='en' ? ' — nice start!' : ' — começou bem!';
+  const hib = [].slice.call(cont.querySelectorAll('.bloco-cond[data-voltas]')).find(function(e){ return aVoltasLer(e.id) < Number(e.dataset.voltas); });
+  if (pct >= 100 && hib) msg = (aLang==='en' ? '🔥 Hybrid left: round ' : '🔥 Falta o híbrido: volta ') + (aVoltasLer(hib.id) + 1) + (aLang==='en' ? ' of ' : ' de ') + hib.dataset.voltas;
   if(texto){
     if (pct >= 100) texto.textContent = msg;
     else texto.innerHTML = '<em class="sp-pct">' + pct + '%</em><span><b>' + aEsc(nomeDia) + '</b>' + (nomeDia ? ' · ' : '') + feitos + ' ' + (aLang==='en'?'of':'de') + ' ' + total + (function(){ var bl = document.querySelectorAll('#tDashConteudo .bloco'); return bl.length > 1 ? ' · ' + (aLang==='en'?'blocks ':'blocos ') + document.querySelectorAll('#tDashConteudo .bloco-concluido').length + '/' + bl.length : ''; })() + '</span><span>~' + Math.max(1, Math.round(restSeg/60)) + ' min ' + (aLang==='en'?'left':'restantes') + '</span>';
@@ -390,6 +392,7 @@ function aCapsHeader(){
   const nomes = { tReloadBtn: en?'Refresh':'Atualizar', themeBtn: en?'Theme':'Tema', tSairBtn: en?'Exit':'Sair', tRegistroBtn: en?'Log':'Registrar', tInstBtn: en?'Install':'Instalar', 'banner-renovar': en?'Renew':'Renovar' };
   Object.keys(nomes).forEach(function(id){ const e = document.getElementById(id); if (e && e.dataset.cap !== nomes[id]) e.dataset.cap = nomes[id]; });
   document.querySelectorAll('#tNotifs .nt-bt').forEach(function(b){ const t = b.querySelectorAll('span')[1]; const w = t ? String(t.textContent||'').trim().split(/ +/)[0] : ''; if (w && b.dataset.cap !== w) b.dataset.cap = w; });
+  aHeaderFit();
 }
 function aAtualizarSaudacao(){
   const linha = document.querySelector('#treinoScreen .toprow');
@@ -1152,7 +1155,7 @@ async function aBoot(sessionParam){
     .eq('aluno_id', aAlunoRow.id)
     .order('created_at', { ascending: false })),
     _sf(aClient.from('exercicios')
-    .select('nome, nome_pt, carga_padrao')
+    .select('nome, nome_pt, nome_en, carga_padrao')
     .eq('professor_id', aAlunoRow.professor_id)),
     _sf(aClient.from('rpe_sessoes')
     .select('criado_em').eq('aluno_id', aAlunoRow.id)
@@ -1167,7 +1170,9 @@ async function aBoot(sessionParam){
     const _sl = String(_sx || '').toLowerCase();
     aSexoAluno = _sl.indexOf('fem') === 0 ? 'f' : (_sl.indexOf('masc') === 0 ? 'm' : null);
     aCargaPadrao = {};
+    window.aNomesMapa = {};
     ((_rCp && _rCp.data) || []).forEach(function(e){
+      if (e.nome_pt || e.nome_en) window.aNomesMapa[e.nome] = { pt: e.nome_pt || '', en: e.nome_en || '' };
       if (!e.carga_padrao) return;
       aCargaPadrao[e.nome] = e.carga_padrao;
       if (e.nome_pt) aCargaPadrao[e.nome_pt] = e.carga_padrao;
@@ -1669,7 +1674,7 @@ function aXoInfo(eid){
   const bd = document.getElementById(eid + '-series-badge');
   const total = bd ? (parseInt(bd.dataset.total, 10) || 0) : 0;
   const n = card.querySelector('.ec-n');
-  const nome = n && n.firstChild ? String(n.firstChild.textContent || '').trim() : '';
+  const nome = n ? String(n.dataset.orig != null ? n.dataset.orig : ((n.firstChild && n.firstChild.textContent) || '')).trim() : '';
   const bs = card.querySelectorAll('.sx-c b');
   const reps = bs.length > 1 ? bs[1].textContent : '';
   const ch = card.querySelector('.ec-chip-clicavel');
@@ -1677,15 +1682,76 @@ function aXoInfo(eid){
   return { card: card, total: total, nome: nome, reps: reps, rest: ch ? ch.dataset.tempo : '', emb: vb ? vb.dataset.emb : '', sh: !!(vb && vb.dataset.sh == 1) };
 }
 function aVoltasChave(bid){ const d = new Date(); return 'movh-voltas-' + d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate() + '-' + bid; }
-function aVoltasLer(bid){ window._aVoltas = window._aVoltas || {}; const k = aVoltasChave(bid); if (window._aVoltas[k] == null) { let v = 0; try { v = parseInt(localStorage.getItem(k), 10) || 0; } catch(e){} window._aVoltas[k] = v; } return window._aVoltas[k]; }
+function aHib(bid){ window._aVoltas = window._aVoltas || {}; const k = aVoltasChave(bid); if (!window._aVoltas[k]) { let o = null; try { o = JSON.parse(localStorage.getItem(k)); } catch(e){} window._aVoltas[k] = (o && typeof o === 'object') ? o : { v: 0, ini: 0, fim: 0 }; } return window._aVoltas[k]; }
+function aHibSalvar(bid){ if (window._movhPreview) return; try { localStorage.setItem(aVoltasChave(bid), JSON.stringify(aHib(bid))); } catch(e){} }
+function aVoltasLer(bid){ return aHib(bid).v; }
+function aTempoTxt(ms){ const t = Math.max(0, Math.round(ms / 1000)); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); }
+function aHibTotal(){ try { return JSON.parse(localStorage.getItem('movh-hib-ultimo')) || null; } catch(e){ return null; } }
 function aVolta(bid, d){
   const el = document.getElementById(bid); if (!el) return;
-  const k = aVoltasChave(bid), v = Math.max(0, Math.min(parseInt(el.dataset.voltas, 10) || 0, aVoltasLer(bid) + d));
-  window._aVoltas[k] = v;
-  if (!window._movhPreview) { try { localStorage.setItem(k, String(v)); } catch(e){} }
+  const h = aHib(bid), n = parseInt(el.dataset.voltas, 10) || 0;
+  if (d > 0 && !h.ini) { h.ini = Date.now(); }
+  else {
+    h.v = Math.max(0, Math.min(n, h.v + d));
+    if (h.v >= n && !h.fim) { h.fim = Date.now(); if (!window._movhPreview) { try { localStorage.setItem('movh-hib-ultimo', JSON.stringify({ ms: h.fim - h.ini, em: h.fim })); } catch(e){} } aToastApp((aLang==='en'?'Hybrid done in ':'Híbrido feito em ') + aTempoTxt(h.fim - h.ini)); }
+    if (h.v < n) h.fim = 0;
+  }
+  aHibSalvar(bid);
   if (navigator.vibrate) { try { navigator.vibrate(15); } catch(e){} }
-  aXoBarraProximo();
+  aAtualizarProgressoSessao(); aXoBarraProximo();
 }
+setInterval(function(){ const t = document.getElementById('aHibT'); if (t) t.textContent = aTempoTxt(Date.now() - Number(t.dataset.ini)); }, 1000);
+// voltas da semana escritas na descrição: "Sem 4: 3 voltas", "Semanas 5-7: 5 voltas"
+function aVoltasDaSemana(b, semana){
+  if (b.tipo !== 'Híbrido') return 0;
+  const m = String(b.formato || '').match(/([0-9]+) *(voltas|rounds|laps)/i); if (!m) return 0;
+  let v = parseInt(m[1], 10);
+  const re = /sem(?:anas?)? *([0-9]+)(?: *[-–] *([0-9]+))? *: *([0-9]+) *voltas/gi; let x;
+  while (semana && (x = re.exec(String(b.desc || '')))) { if (semana >= +x[1] && semana <= +(x[2] || x[1])) v = parseInt(x[3], 10); }
+  return Math.min(30, v);
+}
+// nome exibido em PT ou EN (o registro continua no nome original)
+function aNomesPref(){ try { return localStorage.getItem('movh-nomes') || ''; } catch(e){ return window._aNomes1 || ''; } }
+function aNomeExib(n){ const m = (window.aNomesMapa || {})[n], p = aNomesPref(); return (m && p && m[p]) || n; }
+function aNomesAplicar(){
+  document.querySelectorAll('#tDashConteudo .ec-n, #tDashConteudo .cdl-t').forEach(function(el){
+    const t = el.firstChild; if (!t || t.nodeType !== 3) return;
+    if (el.dataset.orig == null) el.dataset.orig = t.nodeValue;
+    const nv = aNomeExib(el.dataset.orig); if (t.nodeValue !== nv) t.nodeValue = nv;
+  });
+}
+function aNomesTrocar(){
+  const nv = aNomesPref() === 'en' ? 'pt' : 'en';
+  window._aNomes1 = nv; try { localStorage.setItem('movh-nomes', nv); } catch(e){}
+  aNomesAplicar(); aXoBarraProximo(); aCapsHeader();
+  aToastApp(nv === 'en' ? 'Exercise names in English' : 'Nomes dos exercícios em português');
+}
+// cabeçalho: mostra só o que cabe na linha da saudação; ‹ abre o resto
+function aHeaderFit(){
+  const row = document.querySelector('#treinoScreen .toprow'), tit = document.getElementById('tSaudacaoTitulo');
+  if (!row || !tit || !row.clientWidth) return;
+  let mais = document.getElementById('tMaisBtn');
+  if (!mais) { mais = document.createElement('button'); mais.id = 'tMaisBtn'; mais.type = 'button'; mais.className = 'dm'; mais.onclick = function(){ row.classList.toggle('hd-open'); aHeaderFit(); }; row.appendChild(mais); }
+  let nb = document.getElementById('tNomesBtn');
+  if (!nb && Object.keys(window.aNomesMapa || {}).length) { nb = document.createElement('button'); nb.id = 'tNomesBtn'; nb.type = 'button'; nb.className = 'dm'; nb.onclick = aNomesTrocar; row.appendChild(nb); }
+  if (nb) { const tx = aNomesPref() === 'en' ? 'EN' : 'PT'; if (nb.textContent !== tx) nb.textContent = tx; nb.dataset.cap = aLang==='en' ? 'Names' : 'Nomes'; }
+  const itens = ['#tRegistroBtn','#banner-renovar','#tNotifs .nt-bt','#tInstBtn','#tReloadBtn','#themeBtn','#tNomesBtn','#tSairBtn'].reduce(function(a, q){ return a.concat([].slice.call(row.querySelectorAll(q))); }, []);
+  itens.forEach(function(e){ e.classList.remove('hd-off'); const x = e.nextElementSibling; if (x && x.classList.contains('nt-bx')) x.classList.remove('hd-off'); });
+  const vis = itens.filter(function(e){ return getComputedStyle(e).display !== 'none'; });
+  vis.forEach(function(e, i){ e.style.order = i + 1; const x = e.nextElementSibling; if (x && x.classList.contains('nt-bx')) x.style.order = i + 1; });
+  mais.style.order = 90;
+  const r = document.createRange(); r.selectNodeContents(tit);
+  const sobra = row.clientWidth - 24 - r.getBoundingClientRect().width - 8, cabe = Math.max(1, Math.floor(sobra / 34));
+  const aberto = row.classList.contains('hd-open'), precisa = vis.length > cabe;
+  mais.style.setProperty('display', precisa ? 'inline-flex' : 'none', 'important');
+  if (!precisa) row.classList.remove('hd-open');
+  const fora = precisa && !aberto ? vis.slice(Math.max(0, cabe - 1)) : [];
+  fora.forEach(function(e){ e.classList.add('hd-off'); const x = e.nextElementSibling; if (x && x.classList.contains('nt-bx')) x.classList.add('hd-off'); });
+  const tx = aberto ? '›' : '‹'; if (mais.textContent !== tx) mais.textContent = tx;
+  mais.dataset.cap = aberto ? (aLang==='en'?'Less':'Menos') : (aLang==='en'?'More':'Mais');
+  mais.classList.toggle('hd-urg', fora.some(function(e){ return e.matches('#tRegistroBtn,#banner-renovar,.nt-bt'); }));
+}
+window.addEventListener('resize', function(){ aHeaderFit(); });
 function aXoBarraProximo(){
   const box = document.getElementById('aXoNext');
   if (!box) return;
@@ -1697,10 +1763,11 @@ function aXoBarraProximo(){
   if (!prox) { box.style.display = 'none'; box.innerHTML = ''; document.body.classList.remove('xo-bar'); todos.forEach(function(c){ c.classList.remove('ec-prox','ec-agora'); }); return; }
   todos.forEach(function(c){ c.classList.toggle('ec-prox', c === prox); c.classList.toggle('ec-agora', c === prox && c === aberto); });
   if (prox.dataset.voltas) {
-    const n = Number(prox.dataset.voltas), v = aVoltasLer(prox.id), en = aLang==='en';
-    box.innerHTML = '<div class="xn-t"><b>' + (en?'Round ':'Volta ') + (v+1) + (en?' of ':' de ') + n + '</b><em class="xn-h">' + (en?'Finished the round? Tap to count':'Terminou a volta? Toque para contar') + '</em></div>' +
+    const n = Number(prox.dataset.voltas), h = aHib(prox.id), v = h.v, en = aLang==='en', ult = aHibTotal();
+    const sub = h.ini ? '⏱ <strong id="aHibT" data-ini="' + h.ini + '">' + aTempoTxt(Date.now() - h.ini) + '</strong> · ' + (en?'tap when done':'toque ao terminar') : (ult ? (en?'Last time ':'Último tempo ') + aTempoTxt(ult.ms) : (en?'The clock starts now':'O cronômetro começa junto'));
+    box.innerHTML = '<div class="xn-t"><b>' + (en?'Round ':'Volta ') + (v+1) + (en?' of ':' de ') + n + '</b><em class="xn-h">' + sub + '</em></div>' +
       (v ? '<button type="button" class="xn-menos" data-bid="' + prox.id + '" onclick="aVolta(this.dataset.bid,-1)" aria-label="-1">↶</button>' : '') +
-      '<button type="button" class="xo-btn" data-bid="' + prox.id + '" onclick="aVolta(this.dataset.bid,1)">✓ ' + (en?'Round':'Volta') + '</button>';
+      '<button type="button" class="xo-btn" data-bid="' + prox.id + '" onclick="aVolta(this.dataset.bid,1)">' + (h.ini ? '✓ ' + (en?'Round':'Volta') : '▶ ' + (en?'Start':'Começar')) + '</button>';
     box.style.display = 'flex'; document.body.classList.add('xo-bar'); return;
   }
   const cont = document.getElementById('tDashConteudo');
@@ -1724,9 +1791,9 @@ function aXoBarraProximo(){
   const feitas = Math.min(aSeriesFeitas[prox.id] || 0, i.total || 1);
   if (prox === aberto && i.total) {
     const en = aLang==='en';
-    box.innerHTML = '<div class="xn-t"><b>' + aEsc(i.nome) + '</b><em class="xn-h">' + (i.reps ? (en?'Did ':'Fez ') + aEsc(i.reps) + (en?' reps? Tap':' reps? Toque') : (en?'Finished? Tap':'Terminou? Toque')) + '</em></div><button type="button" class="xo-btn" onclick="aXoConcluir()">✓ ' + (en?'Set ':'Série ') + (feitas+1) + '/' + i.total + '</button>';
+    box.innerHTML = '<div class="xn-t"><b>' + aEsc(aNomeExib(i.nome)) + '</b><em class="xn-h">' + (i.reps ? (en?'Did ':'Fez ') + aEsc(i.reps) + (en?' reps? Tap':' reps? Toque') : (en?'Finished? Tap':'Terminou? Toque')) + '</em></div><button type="button" class="xo-btn" onclick="aXoConcluir()">✓ ' + (en?'Set ':'Série ') + (feitas+1) + '/' + i.total + '</button>';
   } else {
-    box.innerHTML = '<div class="xn-t"><i class="xn-l">' + (aLang==='en'?'Next':'Próximo') + '</i><b>' + aEsc(i.nome) + '</b><span>' + aEsc(sub) + '</span></div><button class="xo-btn" data-eid="' + prox.id + '" onclick="aXoAbrir(this.dataset.eid)">' + (aLang==='en'?'Start':'Iniciar') + '</button>';
+    box.innerHTML = '<div class="xn-t"><i class="xn-l">' + (aLang==='en'?'Next':'Próximo') + '</i><b>' + aEsc(aNomeExib(i.nome)) + '</b><span>' + aEsc(sub) + '</span></div><button class="xo-btn" data-eid="' + prox.id + '" onclick="aXoAbrir(this.dataset.eid)">' + (aLang==='en'?'Start':'Iniciar') + '</button>';
   }
   box.style.display = 'flex';
   document.body.classList.add('xo-bar');
@@ -2545,7 +2612,7 @@ async function aThumbRemoto(){
 window.addEventListener('load', function(){
   new MutationObserver(function(){
     if (aThumbFila) return; aThumbFila = true;
-    requestAnimationFrame(function(){ aThumbFila = false; if (!document.querySelector('.vbtn.vthumb')) return; aThumbRemoto(); if (aThumbOn()) aThumbAplicar(); });
+    requestAnimationFrame(function(){ aThumbFila = false; aNomesAplicar(); if (!document.querySelector('.vbtn.vthumb')) return; aThumbRemoto(); if (aThumbOn()) aThumbAplicar(); });
   }).observe(document.body, { childList: true, subtree: true });
 });
 
@@ -3022,8 +3089,7 @@ function aBlocoOut(b, faseAtual, ctxPrefix, bIdx, semanaDentroFase, duracaoSeman
         progHTML = '<div class="ch-l">' + (aLang==='en'?'Today':'Hoje') + '</div><div class="ch-t">' + aEsc(sug.duracaoTxt) + ' · ' + aEsc(sug.zonaTxt) + '</div>' + (sug.obsTxt ? '<div class="ch-o">' + aEsc(sug.obsTxt) + '</div>' : '');
       }
     }
-    const mv = (b.tipo === 'Híbrido') && String(b.formato || '').match(/([0-9]+) *(voltas|rounds|laps)/i);
-    const voltas = mv ? Math.min(30, parseInt(mv[1], 10)) : 0;
+    const voltas = aVoltasDaSemana(b, semanaDentroFase);
     const exsCon = aRenderExercicios(b, faseAtual, bid, semanaDentroFase, duracaoSemanas);
     const condChips = [b.duracao ? '<span class="cond-chip cc-dur">⏱ ' + aEsc(b.duracao) + '</span>' : '', zonaChip, b.tipo ? '<span class="cond-chip cc-tipo">' + aEsc(b.tipo) + '</span>' : ''].join('');
     const condVideo = b.url ? "<button class='cond-vid' data-url='" + aEsc(b.url) + "' onclick='aAbrirVideoModal(this.dataset.url)'>▶ " + (aLang==='en'?'Watch video':'Ver vídeo') + "</button>" : '';
