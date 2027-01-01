@@ -514,8 +514,9 @@ function aPixDesenhar(){
   var pl = null; cfg.planos.forEach(function(p){ if (p.id === aPixEst.plano) pl = p; });
   var sitR = aOfertaSituacao();
   var tituloR = sitR === 'novo' ? (en ? 'Activate access' : 'Ativar acesso') : sitR === 'reativacao' ? (en ? 'Reactivate access' : 'Reativar acesso') : (en ? 'Renew access' : 'Renovar acesso');
+  var ofT = aOfertaAtiva(); if (ofT && /treino/i.test(String(ofT.plano_nome || ''))) tituloR = aOfertaTitulo(ofT);
   var h = '<div class="rn-x" data-rn="fechar">×</div><div class="sc-emoji">💳</div><div class="sc-titulo">' + tituloR + '</div>';
-  if (aOfertaAtiva() && aPixEst.etapa !== 'aguardando') h += '<div class="rn-pend">🔒 ' + (en ? 'Renewal offer' : 'Oferta de renovação') + '</div>';
+  if (aOfertaAtiva() && aOfertaTitulo(aOfertaAtiva()) !== tituloR && aPixEst.etapa !== 'aguardando') h += '<div class="rn-pend">🔒 ' + (en ? 'Renewal offer' : 'Oferta de renovação') + '</div>';
   if (aPixEst.etapa === 'aguardando') {
     h += '<div class="sc-sub">' + (en ? 'Thanks! Your coach was notified and will release your access as soon as the payment is confirmed.' : 'Obrigado! Avisei o professor. Seu acesso é liberado assim que ele confirmar o pagamento.') + '</div>';
     h += '<button class="rpe-enviar" data-rn="zap">' + (en ? '💬 Send receipt on WhatsApp' : '💬 Enviar comprovante no WhatsApp') + '</button>';
@@ -1728,28 +1729,58 @@ function aNomesTrocar(){
 }
 // cabeçalho: mostra só o que cabe na linha da saudação; ‹ abre o resto
 function aHeaderFit(){
-  const row = document.querySelector('#treinoScreen .toprow'), tit = document.getElementById('tSaudacaoTitulo');
-  if (!row || !tit || !row.clientWidth) return;
-  let mais = document.getElementById('tMaisBtn');
-  if (!mais) { mais = document.createElement('button'); mais.id = 'tMaisBtn'; mais.type = 'button'; mais.className = 'dm'; mais.onclick = function(){ row.classList.toggle('hd-open'); aHeaderFit(); }; row.appendChild(mais); }
+  const row = document.querySelector('#treinoScreen .toprow');
+  if (!row) return;
+  const en = aLang === 'en';
+  const svg = function(d){ return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
+  const botao = function(id, icone, nome, fn){ let b = document.getElementById(id); if (!b) { b = document.createElement('button'); b.id = id; b.type = 'button'; b.className = 'tp-bt'; b.innerHTML = svg(icone) + '<b></b>'; b.setAttribute('aria-label', nome); b.onclick = fn; row.appendChild(b); } return b; };
   let nb = document.getElementById('tNomesBtn');
-  if (!nb && Object.keys(window.aNomesMapa || {}).length) { nb = document.createElement('button'); nb.id = 'tNomesBtn'; nb.type = 'button'; nb.className = 'dm'; nb.onclick = aNomesTrocar; row.appendChild(nb); }
-  if (nb) { const tx = aNomesPref() === 'en' ? 'EN' : 'PT'; if (nb.textContent !== tx) nb.textContent = tx; nb.dataset.cap = aLang==='en' ? 'Names' : 'Nomes'; }
-  const itens = ['#tRegistroBtn','#banner-renovar','#tNotifs .nt-bt','#tInstBtn','#tReloadBtn','#themeBtn','#tNomesBtn','#tSairBtn'].reduce(function(a, q){ return a.concat([].slice.call(row.querySelectorAll(q))); }, []);
-  itens.forEach(function(e){ e.classList.remove('hd-off'); const x = e.nextElementSibling; if (x && x.classList.contains('nt-bx')) x.classList.remove('hd-off'); });
-  const vis = itens.filter(function(e){ return getComputedStyle(e).display !== 'none'; });
-  vis.forEach(function(e, i){ e.style.order = i + 2; const x = e.nextElementSibling; if (x && x.classList.contains('nt-bx')) x.style.order = i + 2; });
-  mais.style.order = 1;
-  const r = document.createRange(); r.selectNodeContents(tit);
-  const sobra = row.clientWidth - 24 - r.getBoundingClientRect().width - 8, cabe = Math.max(1, Math.floor(sobra / 34));
-  const aberto = row.classList.contains('hd-open'), precisa = vis.length > cabe;
-  mais.style.setProperty('display', precisa ? 'inline-flex' : 'none', 'important');
-  if (!precisa) row.classList.remove('hd-open');
-  const fora = precisa && !aberto ? vis.slice(Math.max(0, cabe - 1)) : [];
-  fora.forEach(function(e){ e.classList.add('hd-off'); const x = e.nextElementSibling; if (x && x.classList.contains('nt-bx')) x.classList.add('hd-off'); });
-  const tx = aberto ? '›' : '‹'; if (mais.textContent !== tx) mais.textContent = tx;
-  mais.dataset.cap = aberto ? (aLang==='en'?'Less':'Menos') : (aLang==='en'?'More':'Mais');
-  mais.classList.toggle('hd-urg', fora.some(function(e){ return e.matches('#tRegistroBtn,#banner-renovar,.nt-bt'); }));
+  if (!nb && Object.keys(window.aNomesMapa || {}).length) { nb = document.createElement('button'); nb.id = 'tNomesBtn'; nb.type = 'button'; nb.onclick = aNomesTrocar; row.appendChild(nb); }
+  if (!row.dataset.obs && window.MutationObserver) { row.dataset.obs = '1'; new MutationObserver(function(){ clearTimeout(window._aTopoT); window._aTopoT = setTimeout(aHeaderFit, 60); }).observe(row, { subtree:true, childList:true, attributes:true, attributeFilter:['style'] }); }
+  const sino = botao('tSinoBtn', '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>', en ? 'Notices' : 'Avisos', function(){ window.aAvisosAberto = !window.aAvisosVisivel; aHeaderFit(); });
+  botao('tMenuBtn', '<path d="M4 7h16M4 12h16M4 17h16"/>', 'Menu', aTopoMenu);
+  const av = aTopoAvisos();
+  let box = document.getElementById('tAvisos');
+  if (!box) { box = document.createElement('div'); box.id = 'tAvisos'; row.parentNode.insertBefore(box, row.nextSibling); }
+  const urg = av.some(function(x){ return x.urg; });
+  window.aAvisosVisivel = av.length > 0 && (typeof window.aAvisosAberto === 'boolean' ? window.aAvisosAberto : urg);
+  const n = sino.querySelector('b'), qt = av.length ? String(av.length) : '';
+  if (n.textContent !== qt) n.textContent = qt;
+  sino.classList.toggle('on', window.aAvisosVisivel);
+  sino.setAttribute('aria-expanded', window.aAvisosVisivel ? 'true' : 'false');
+  const html = !window.aAvisosVisivel ? '' : av.map(function(x, i){ return '<div class="tp-av' + (x.urg ? ' urg' : '') + '"><button type="button" class="tp-go" data-i="' + i + '"><span>' + x.t + '</span><i>' + x.acao + '</i></button>' + (x.fechar ? '<button type="button" class="tp-x" data-x="' + i + '" aria-label="' + (en ? 'Dismiss' : 'Dispensar') + '">×</button>' : '') + '</div>'; }).join('');
+  if (box.dataset.h !== html) { box.dataset.h = html; box.innerHTML = html; }
+  box.onclick = function(e){ const t = e.target.closest('button'); if (!t) return; const l = aTopoAvisos(); if (t.dataset.i !== undefined) l[t.dataset.i].go(); else { l[t.dataset.x].fechar(); setTimeout(aHeaderFit, 0); } };
+}
+function aTopoLigado(e){ return !!e && e.style.display !== 'none'; }
+// Avisos do topo, em ordem de importância. urg = a lista já abre sozinha.
+function aTopoAvisos(){
+  const en = aLang === 'en', it = [];
+  const of = aOfertaAtiva();
+  if (of) it.push({ urg:true, t: aOfertaTitulo(of), acao: en ? 'View' : 'Ver', go: aAbrirRenovar });
+  const ren = document.getElementById('banner-renovar');
+  if (!of && aTopoLigado(ren)) { const tx = document.getElementById('banner-renovar-txt'); it.push({ urg:true, t: aEsc((tx && tx.textContent) || (en ? 'Renew your access' : 'Renove seu acesso')), acao: en ? 'Renew' : 'Renovar', go: function(){ ren.click(); } }); }
+  const reg = document.getElementById('tRegistroBtn');
+  if (aTopoLigado(reg)) it.push({ t: en ? 'Log your workout' : 'Registrar o treino', acao: '›', go: function(){ reg.click(); } });
+  document.querySelectorAll('#tNotifs .nt-b').forEach(function(w){
+    const bt = w.querySelector('.nt-bt'), x = w.querySelector('.nt-bx');
+    if (!bt || !x || x.dataset.k === 'oferta') return;
+    const s = bt.querySelectorAll('span')[1];
+    it.push({ t: aEsc(s ? s.textContent : ''), acao: '›', go: function(){ bt.click(); }, fechar: function(){ x.click(); } });
+  });
+  return it;
+}
+function aOfertaTitulo(of){
+  if (/treino/i.test(String((of && of.plano_nome) || ''))) return aLang==='en' ? 'Your next workout is ready' : 'Seu próximo treino está pronto';
+  return aLang==='en' ? 'Renewal offer' : 'Oferta de renovação';
+}
+function aTopoMenu(){
+  const en = aLang === 'en';
+  const ov = document.createElement('div'); ov.id = 'tp-menu';
+  const itens = [['tReloadBtn', en?'Refresh workout':'Atualizar treino'], ['themeBtn', en?'Light / dark theme':'Tema claro / escuro'], ['tNomesBtn', (en?'Exercise names: ':'Nomes dos exercícios: ') + (aNomesPref()==='en'?'EN':'PT')], ['tInstBtn', en?'Install app':'Instalar o app'], ['tSairBtn', en?'Sign out':'Sair']].filter(function(x){ return aTopoLigado(document.getElementById(x[0])); });
+  ov.innerHTML = '<div class="tp-folha">' + itens.map(function(x){ return '<button type="button" data-id="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
+  ov.onclick = function(e){ const t = e.target.closest('button'); ov.remove(); if (t) document.getElementById(t.dataset.id).click(); };
+  document.body.appendChild(ov);
 }
 window.addEventListener('resize', function(){ aHeaderFit(); });
 function aXoBarraProximo(){
