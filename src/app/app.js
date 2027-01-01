@@ -231,24 +231,31 @@ function aDiaExibicao(nomePt){
   return aDIAS_EXIBICAO_EN[nomePt] || nomePt;
 }
 
-// tema claro/escuro: preferência puramente visual, guardada no navegador do aluno
-function aApplyTheme(theme){
-  document.documentElement.setAttribute('data-theme', theme);
-  const btn = document.getElementById('themeBtn');
-  if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
-  const authBtn = document.getElementById('authThemeBtn');
-  if (authBtn) authBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
-  try { localStorage.setItem('mova-theme', theme); } catch(e) {}
-  const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.setAttribute('content', theme === 'dark' ? '#111110' : '#F2F1EE');
+// temas do app: preferência visual guardada no navegador do aluno. A base (data-theme) continua dark/light; data-tema é a variação.
+const A_TEMAS = [['escuro','Escuro','Dark'],['preto','Preto','Black'],['claro','Claro','Light'],['areia','Areia','Sand'],['auto','Automático (celular)','Automatic (phone)']];
+function aTemaPref(){
+  let v = ''; try { v = localStorage.getItem('mova-theme') || ''; } catch(e) {}
+  if (v === 'light') return 'claro';
+  return A_TEMAS.some(function(t){ return t[0] === v; }) ? v : 'escuro';
+}
+function aApplyTheme(pref){
+  if (pref === 'dark') pref = 'escuro';
+  if (pref === 'light') pref = 'claro';
+  const sis = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const tema = pref === 'auto' ? (sis ? 'escuro' : 'claro') : pref;
+  const base = (tema === 'claro' || tema === 'areia') ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', base);
+  document.documentElement.setAttribute('data-tema', tema);
+  ['themeBtn','authThemeBtn'].forEach(function(id){ const b = document.getElementById(id); if (b) b.textContent = base === 'dark' ? '☀️' : '🌙'; });
+  try { localStorage.setItem('mova-theme', pref); } catch(e) {}
+  const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.setAttribute('content', { escuro:'#0E1524', preto:'#000000', claro:'#F4F5F7', areia:'#F5F0E6' }[tema]);
 }
 function aToggleTheme(){
-  const atual = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-  aApplyTheme(atual === 'dark' ? 'light' : 'dark');
+  aApplyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'claro' : 'escuro');
 }
 (function aInitTheme(){
-  let saved = 'dark';
-  try { saved = localStorage.getItem('mova-theme') || 'dark'; } catch(e) {}
-  aApplyTheme(saved);
+  aApplyTheme(aTemaPref());
+  try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(){ if (aTemaPref() === 'auto') aApplyTheme('auto'); }); } catch(e) {}
 })();
 
 // ── Hidratação ──
@@ -1777,9 +1784,15 @@ function aOfertaTitulo(of){
 function aTopoMenu(){
   const en = aLang === 'en';
   const ov = document.createElement('div'); ov.id = 'tp-menu';
-  const itens = [['tReloadBtn', en?'Refresh workout':'Atualizar treino'], ['themeBtn', en?'Light / dark theme':'Tema claro / escuro'], ['tNomesBtn', (en?'Exercise names: ':'Nomes dos exercícios: ') + (aNomesPref()==='en'?'EN':'PT')], ['tInstBtn', en?'Install app':'Instalar o app'], ['tSairBtn', en?'Sign out':'Sair']].filter(function(x){ return aTopoLigado(document.getElementById(x[0])); });
+  const itens = [['tReloadBtn', en?'Refresh workout':'Atualizar treino'], ['themeBtn', (en?'Theme: ':'Tema: ') + A_TEMAS.filter(function(t){ return t[0]===aTemaPref(); })[0][en?2:1]], ['tNomesBtn', (en?'Exercise names: ':'Nomes dos exercícios: ') + (aNomesPref()==='en'?'EN':'PT')], ['tInstBtn', en?'Install app':'Instalar o app'], ['tSairBtn', en?'Sign out':'Sair']].filter(function(x){ return aTopoLigado(document.getElementById(x[0])); });
   ov.innerHTML = '<div class="tp-folha">' + itens.map(function(x){ return '<button type="button" data-id="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
-  ov.onclick = function(e){ const t = e.target.closest('button'); ov.remove(); if (t) document.getElementById(t.dataset.id).click(); };
+  ov.onclick = function(e){
+    const t = e.target.closest('button');
+    if (t && t.dataset.id === 'themeBtn') { ov.firstChild.innerHTML = A_TEMAS.map(function(x){ return '<button type="button" data-tm="' + x[0] + '">' + x[en?2:1] + (x[0] === aTemaPref() ? ' ✓' : '') + '</button>'; }).join(''); return; }
+    ov.remove();
+    if (!t) return;
+    if (t.dataset.tm) aApplyTheme(t.dataset.tm); else document.getElementById(t.dataset.id).click();
+  };
   document.body.appendChild(ov);
 }
 window.addEventListener('resize', function(){ aHeaderFit(); });
