@@ -4,6 +4,7 @@ Leia ANTES de mexer em qualquer coisa. Dono: LGuilherme (personal trainer, Caria
 Histórico detalhado de cada versão fica no git (`git log`); aqui só o ESTADO e as LIÇÕES.
 
 ## 0. EM ANDAMENTO (atualizar ANTES de cada tarefa; apagar ao concluir)
+- 01/01 14h55 (pouco token): consolidar parâmetros de periodização POR OBJETIVO com fontes em docs/periodizacao.md e ligar ao agent movh-treino. Sem deploy.
 - 01/01/2027: [x] rascunho do próximo ciclo (consultoria, inativo, início 11/01): sábado 35->40 min nas 2 fases (banco) · [x] docs/periodizacao.md · [ ] ciclo ATIVO: pelo cálculo do app o sábado mostra 52 min (sem 11) e 50 (sem 12), texto diz 25-30: dono decide · [ ] exibição/edição da corrida (proposta no chat, print antes) · [ ] não auditados: volume por músculo dos demais alunos.
 - 31/12 17h50: PUBLICADO v75.8 e v75.9 ("Mais" à esquerda dos ícones). [ ] dono conferir no celular: cabeçalho recolhível, barra da série, voltas/cronômetro, botão Nomes PT/EN, carga −/+. Selos fase/treino do dia seguem pendentes.
 - 31/12 17h10: wip/assistente-series tem assistente+voltas+descanso único+carga −/+ na linha das séries+cabeçalho com legendas (docs/prints/topo-carga-3112.png na wip). AGUARDA "pode publicar" (ícones em cima + saudação colada já feito). Sugestões: voltas por semana, híbrido contar no "tudo feito", cronômetro do híbrido, PT/EN. Selos fase/treino do dia: ainda não feitos. Miniatura no celular dele está boa: não mexer.
