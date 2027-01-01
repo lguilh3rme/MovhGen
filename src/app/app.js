@@ -555,9 +555,9 @@ function aPixDesenhar(){
     } else {
       h += '<div class="rn-lbl">' + (en ? 'Payment method' : 'Forma de pagamento') + '</div><div class="rn-pl">';
       if (itens.length) h += '<button type="button" class="rn-opt" data-rn="pix"><b>💠 Pix</b><span>' + (en ? 'released after confirmation' : 'liberado após confirmação') + '</span></button>';
-      if (A_NETLIFY_URL) h += '<button type="button" class="rn-opt" data-rn="cartao"><b>💳 ' + (en ? 'Card' : 'Cartão') + '</b><span>' + (en ? 'automatic release' : 'liberação automática') + '</span></button>';
+      if (A_NETLIFY_URL && cfg.pix && cfg.pix.cartao) h += '<button type="button" class="rn-opt" data-rn="cartao"><b>💳 ' + (en ? 'Card' : 'Cartão') + '</b><span>' + (en ? 'automatic release' : 'liberação automática') + '</span></button>';
       h += '</div>';
-      if (!itens.length && !A_NETLIFY_URL) h += '<div class="sc-sub">' + (en ? 'Ask your coach how to pay.' : 'Fale com o professor para pagar.') + '</div><button class="rpe-enviar" data-rn="zap0">💬 WhatsApp</button>';
+      if (!itens.length && !(A_NETLIFY_URL && cfg.pix && cfg.pix.cartao)) h += '<div class="sc-sub">' + (en ? 'Ask your coach how to pay.' : 'Fale com o professor para pagar.') + '</div><button class="rpe-enviar" data-rn="zap0">💬 WhatsApp</button>';
       h += '<button class="sc-btn-sec" data-rn="fechar">' + (en ? 'Close' : 'Fechar') + '</button>';
     }
   } else {

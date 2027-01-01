@@ -17510,9 +17510,9 @@ function aPixDesenhar(){
     } else {
       h += '<div class="rn-lbl">' + (en ? 'Payment method' : 'Forma de pagamento') + '</div><div class="rn-pl">';
       if (itens.length) h += '<button type="button" class="rn-opt" data-rn="pix"><b>💠 Pix</b><span>' + (en ? 'released after confirmation' : 'liberado após confirmação') + '</span></button>';
-      if (A_NETLIFY_URL) h += '<button type="button" class="rn-opt" data-rn="cartao"><b>💳 ' + (en ? 'Card' : 'Cartão') + '</b><span>' + (en ? 'automatic release' : 'liberação automática') + '</span></button>';
+      if (A_NETLIFY_URL && cfg.pix && cfg.pix.cartao) h += '<button type="button" class="rn-opt" data-rn="cartao"><b>💳 ' + (en ? 'Card' : 'Cartão') + '</b><span>' + (en ? 'automatic release' : 'liberação automática') + '</span></button>';
       h += '</div>';
-      if (!itens.length && !A_NETLIFY_URL) h += '<div class="sc-sub">' + (en ? 'Ask your coach how to pay.' : 'Fale com o professor para pagar.') + '</div><button class="rpe-enviar" data-rn="zap0">💬 WhatsApp</button>';
+      if (!itens.length && !(A_NETLIFY_URL && cfg.pix && cfg.pix.cartao)) h += '<div class="sc-sub">' + (en ? 'Ask your coach how to pay.' : 'Fale com o professor para pagar.') + '</div><button class="rpe-enviar" data-rn="zap0">💬 WhatsApp</button>';
       h += '<button class="sc-btn-sec" data-rn="fechar">' + (en ? 'Close' : 'Fechar') + '</button>';
     }
   } else {
@@ -22696,7 +22696,7 @@ async function plPixPublicar(){
     const { data, error: e0 } = await mbClient.from('landing_config').select('config, planos').eq('professor_id', mbProfessor.id).maybeSingle();
     if (e0) throw e0;
     const p = plPixObj();
-    const pix = { ativo: !!p.ativo, nome: p.nome || '', cidade: p.cidade || '', msg: p.msg || '', itens: (p.itens || []).filter(x => x && x.chave).map(x => ({ banco: x.banco || '', chave: String(x.chave).trim() })) };
+    const pix = { ativo: !!p.ativo, cartao: !!p.cartao, nome: p.nome || '', cidade: p.cidade || '', msg: p.msg || '', itens: (p.itens || []).filter(x => x && x.chave).map(x => ({ banco: x.banco || '', chave: String(x.chave).trim() })) };
     const row = { professor_id: mbProfessor.id, config: Object.assign({}, (data && data.config) || {}, { pix: pix }), updated_at: new Date().toISOString() };
     if (!data || !Array.isArray(data.planos) || !data.planos.length) row.planos = plPlanos.filter(x => x.ativo).map(x => ({ id: x.id, nome: x.nome, dias: x.dias, precoBR: x.precoBR, precoUK: x.precoUK, tipo: x.tipo || 'novo' }));
     const { error } = await mbClient.from('landing_config').upsert(row, { onConflict: 'professor_id' });
@@ -22715,7 +22715,8 @@ function plPixRender(){
    '<div class="lbl" style="margin:8px 0 3px">Chaves por banco (CPF/CNPJ só números, e-mail, +55DDDNÚMERO ou aleatória)</div>'+
    p.itens.map((x,i)=>'<div class="pix-row"><input class="ie" style="flex:0 0 32%" placeholder="Banco" value="'+escAttr(x.banco||'')+'" oninput="plPixItem('+i+',\'banco\',this.value)"/><input class="ie" style="flex:1" placeholder="Chave Pix" value="'+escAttr(x.chave||'')+'" oninput="plPixItem('+i+',\'chave\',this.value)"/><button class="bic" onclick="plPixDel('+i+')" title="Remover">×</button></div>').join('')+
    '<button class="btn bs" style="font-size:10px;padding:3px 10px;margin-top:2px" onclick="plPixAdd()">+ Banco</button>'+
-   '<div class="fld" style="margin-top:8px"><span class="lbl">Mensagem ao aluno (opcional)</span><input class="ie" value="'+escAttr(p.msg||'')+'" placeholder="Ex.: Envie o comprovante pelo WhatsApp" oninput="plPixSet(\'msg\',this.value)"/></div>';
+   '<div class="fld" style="margin-top:8px"><span class="lbl">Mensagem ao aluno (opcional)</span><input class="ie" value="'+escAttr(p.msg||'')+'" placeholder="Ex.: Envie o comprovante pelo WhatsApp" oninput="plPixSet(\'msg\',this.value)"/></div>'+
+   '<label style="display:flex;align-items:center;gap:6px;margin-top:8px;font-size:11.5px;color:var(--tx)"><input type="checkbox" '+(p.cartao?'checked':'')+' onchange="plPixSet(\'cartao\',this.checked)"/> 💳 Mostrar a opção Cartão no app (hoje só abre a landing, sem levar o valor da oferta)</label>';
 }
 const _plRender0=plRender; plRender=function(){ _plRender0.apply(this,arguments); plPixRender(); };
 function plLoadLanding(){
